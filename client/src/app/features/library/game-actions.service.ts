@@ -13,6 +13,7 @@ import { DialogStateService } from '../dialogs/dialog-state.service';
 import { DonateService } from '../donate/donate.service';
 import { GameSearchService } from '../search/game-search.service';
 import type { LibraryPaths } from './library.models';
+import { CoverStatusService } from './cover-status.service';
 import { LibraryViewService } from './library-view.service';
 
 /** The toast suffix telling which image the game file was built from. */
@@ -35,6 +36,9 @@ export class GameActionsService {
   private readonly dialogs = inject(DialogStateService);
   private readonly donate = inject(DonateService);
   private readonly search = inject(GameSearchService);
+  private readonly covers = inject(CoverStatusService);
+  /** "Find cover online" is running. */
+  readonly findingCover = signal(false);
 
   /** A delete operation is running. */
   readonly busy = signal(false);
@@ -175,6 +179,7 @@ export class GameActionsService {
       t('toasts.gameAdded', { title: result.title })
       + (result.compressed ? t('toasts.gameAddedZip', { name }) : result.mode === 'single' ? '' : t(ADDED_IMAGE_TOASTS[result.mode], { name }))
       + (result.imageName ? t(result.imageGenerated ? 'toasts.gameAddedGeneratedCover' : 'toasts.gameAddedImage') : '')
+      + (result.coverLookup ? t('toasts.gameAddedCoverLookup') : '')
       + (result.csv.mode === 'updated' ? t('toasts.gameAddedCsvUpdated') : ''),
     );
     result.warnings.forEach((warning) => this.notify(warning, 'info'));
@@ -184,6 +189,7 @@ export class GameActionsService {
     this.view.selectedDir.set(null);
     await this.reload();
     this.view.selectedRel.set(result.rel);
+    if (result.coverLookup) this.covers.watch(); // "Looking for cover…" until the background search ends
     // Counted only when everything is done: the support popup then waits for the operations to end (see the dialog host).
     await this.donate.registerActions(1);
   }
@@ -265,6 +271,23 @@ export class GameActionsService {
       await this.reload();
     } finally {
       this.busy.set(false);
+    }
+  }
+
+  /** "Find cover online" for the selected game (the client asks first when the game has a picture). */
+  async findCover(): Promise<void> {
+    const game = this.view.selected();
+    if (!game || this.findingCover()) return;
+    this.findingCover.set(true);
+    this.covers.watch();
+    try {
+      const result = await firstValueFrom(this.api.findCover(game.rel, game.title));
+      this.notify(this.i18n.t(result.found ? 'toasts.coverFound' : 'toasts.coverNotFound', { title: game.title }), result.found ? 'success' : 'info');
+      await this.reload();
+    } catch (e) {
+      this.fail(e);
+    } finally {
+      this.findingCover.set(false);
     }
   }
 

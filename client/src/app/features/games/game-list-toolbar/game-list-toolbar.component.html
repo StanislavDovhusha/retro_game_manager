@@ -1,21 +1,56 @@
-<div class="panel flex flex-wrap items-center gap-3 border-b px-3 py-1.5">
+<div class="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line bg-surface px-3 py-1.5">
   <label class="flex cursor-pointer items-center gap-2">
     <input #master type="checkbox" [checked]="allChecked()" [disabled]="!hasGames()" (change)="toggleAll.emit()" />
     {{ 'gameList.selectAll' | translate }}
   </label>
-  <span class="muted">
+  <span class="text-fg-secondary">
     {{ 'gameList.selected' | translate }} <b class="text-inherit">{{ checkedCount() }}</b>@if (hiddenCount() > 0) { {{ 'gameList.hiddenByFilter' | translate: { count: hiddenCount() } }} }
   </span>
   @if (selectedDir() !== null) {
     <span class="flex items-center gap-1.5">
-      <span class="muted">{{ 'gameList.folder' | translate }}</span><span class="badge">{{ selectedDir() }}</span>
-      <button type="button" class="muted inline-flex items-center gap-1 hover:text-inherit" (click)="clearDir.emit()"><app-icon name="x" [size]="13" /> {{ 'gameList.showAll' | translate }}</button>
+      <span class="text-fg-secondary">{{ 'gameList.folder' | translate }}</span><app-badge>{{ selectedDir() }}</app-badge>
+      <button type="button" class="text-fg-secondary inline-flex items-center gap-1 hover:text-inherit" (click)="clearDir.emit()"><app-icon name="x" size="sm" /> {{ 'gameList.showAll' | translate }}</button>
     </span>
   }
-  <div class="ml-auto flex items-center gap-2">
-    @if (checkedCount() > 0) { <button type="button" class="btn h-7" (click)="clearChecked.emit()">{{ 'gameList.clearSelection' | translate }}</button> }
-    <button data-tour="delete-selected" type="button" class="btn btn-danger h-7" (click)="deleteChecked.emit()" [disabled]="checkedCount() === 0">
-      <app-icon name="trash" [size]="14" /> {{ (checkedCount() > 0 ? 'gameList.deleteSelectedCount' : 'gameList.deleteSelected') | translate: { count: checkedCount() } }}
+  <div class="ml-auto flex flex-wrap items-center gap-2">
+    @if (mode() === 'grid') {
+      <!-- The tiles have no column headers: the same sort as the headers of the table, as a list and a direction button. -->
+      <label class="flex items-center gap-1.5">
+        <span class="text-fg-secondary">{{ 'gameList.sortBy' | translate }}</span>
+        <select class="ui-input is-sm w-auto pr-7" [value]="sort().key" (change)="chooseSortKey($event)">
+          @for (field of sortFields; track field.key) {
+            <option [value]="field.key" [selected]="field.key === sort().key">{{ field.labelKey | translate }}</option>
+          }
+        </select>
+      </label>
+      <button appButton size="sm" iconOnly type="button" (click)="flipDirection()"
+        [appTooltip]="'gameList.sortTitle' | translate: { direction: ((sort().dir === 'asc' ? 'gameList.ascending' : 'gameList.descending') | translate) }"
+        [attr.aria-label]="'gameList.sortTitle' | translate: { direction: ((sort().dir === 'asc' ? 'gameList.ascending' : 'gameList.descending') | translate) }">
+        <app-icon [name]="sort().dir === 'asc' ? 'arrow-up' : 'arrow-down'" size="sm" />
+      </button>
+      <label class="flex items-center gap-1.5" [appTooltip]="'gameList.tileSize' | translate">
+        <app-icon name="image" size="xs" class="text-fg-secondary" />
+        <input type="range" class="tile-size" min="0" [max]="maxTileSize" step="1" [value]="tileSize()" (input)="chooseTileSize($event)"
+          [attr.aria-label]="'gameList.tileSize' | translate" [attr.aria-valuetext]="tileSizeLabel() | translate" />
+        <app-icon name="image" size="md" class="text-fg-secondary" />
+      </label>
+      <span class="divider" aria-hidden="true"></span>
+    }
+    @if (checkedCount() > 0) { <button appButton size="sm" type="button" (click)="clearChecked.emit()">{{ 'gameList.clearSelection' | translate }}</button> }
+    <button appButton variant="danger" size="sm" data-tour="delete-selected" type="button" (click)="deleteChecked.emit()" [disabled]="checkedCount() === 0">
+      <app-icon name="trash" size="sm" /> {{ (checkedCount() > 0 ? 'gameList.deleteSelectedCount' : 'gameList.deleteSelected') | translate: { count: checkedCount() } }}
     </button>
+    <span class="divider" aria-hidden="true"></span>
+    <!-- The view switch: two pressed-state buttons (the choice is saved in the settings). -->
+    <div class="view-switch" role="group" data-tour="view-mode" [attr.aria-label]="'gameList.view.label' | translate">
+      <button type="button" [class.is-active]="mode() === 'list'" [attr.aria-pressed]="mode() === 'list'" (click)="modeChange.emit('list')"
+        [appTooltip]="'gameList.view.listHint' | translate" [attr.aria-label]="'gameList.view.list' | translate">
+        <app-icon name="list" size="md" />
+      </button>
+      <button type="button" [class.is-active]="mode() === 'grid'" [attr.aria-pressed]="mode() === 'grid'" (click)="modeChange.emit('grid')"
+        [appTooltip]="'gameList.view.gridHint' | translate" [attr.aria-label]="'gameList.view.grid' | translate">
+        <app-icon name="layout-grid" size="md" />
+      </button>
+    </div>
   </div>
 </div>

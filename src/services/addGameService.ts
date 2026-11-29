@@ -44,6 +44,7 @@ import { invalidateScan } from './libraryService.ts';
 import { getSettings, patchInternal } from './settingsService.ts';
 import { discardStaged, resolveStaged, stageUpload } from './uploadService.ts';
 import { assertNotMediaFolder, csvReadOptions } from './deviceService.ts';
+import { queueCoverSearch } from './covers/coverService.ts';
 
 /** Parts of disc image sets (.bin/.cue, .ccd/.img/.sub, .ecm): always acceptable, the resulting extension is checked separately (strict mode). */
 const DISC_PARTS = DISC_SET_EXTENSIONS;
@@ -450,6 +451,8 @@ export function addGame({ game, title, image, compress: compressRequested = fals
     // The cover: the picture the user chose or, without one, a generated box with the platform and the title.
     // Either way it is saved as `<title>.png` in the images folder.
     let img: { dir: string; name: string; png: Buffer; generated: boolean; stagedId: string | null } | null = null;
+    /** The cover is looked for online after the game is added (no picture chosen, `covers.autoDownload` on). */
+    let coverLookup = false;
     const imgBase = toSafeFileName(cleanTitle);
     const imagesDir = settings.imagesDir || path.join(settings.gamesDir, 'images');
     const takenImage = async (): Promise<string | undefined> => {
@@ -468,6 +471,11 @@ export function addGame({ game, title, image, compress: compressRequested = fals
         );
       // Every cover is saved as PNG; a picture that cannot be converted stops the addition before anything is copied.
       img = { dir: imagesDir, name: `${imgBase}.png`, png: await convertToPng(info.abs), generated: false, stagedId: info.stagedId };
+    } else if (imgBase && settings.covers.autoDownload && !(await takenImage().catch(() => undefined))) {
+      // No picture chosen and the cover search is on: it runs in the background once the game is added; it draws a
+      // cover itself when it finds none.
+      coverLookup = true;
+      logger.info({ title: cleanTitle, platform: settings.platform }, 'Cover: no image chosen, it will be looked for online');
     } else if (imgBase) {
       // No picture chosen: a cover is drawn. A cover is a nicety — whatever goes wrong here, the game is still added.
       const target = path.join(imagesDir, `${imgBase}.png`);
@@ -606,6 +614,14 @@ export function addGame({ game, title, image, compress: compressRequested = fals
           : '') +
         (write.mode === 'updated' ? t(' (CSV entry updated)') : ''),
     );
+    // In the background, after this operation: the search waits for the lock before it writes the cover.
+    if (coverLookup)
+      queueCoverSearch({
+        rel: fileName,
+        gamesDir: settings.gamesDir,
+        platform: settings.platform || path.basename(settings.gamesDir),
+        title: cleanTitle,
+      });
     return {
       rel: fileName,
       title: cleanTitle,
@@ -613,6 +629,7 @@ export function addGame({ game, title, image, compress: compressRequested = fals
       size: plan.size,
       imageName: img?.name ?? null,
       imageGenerated: img?.generated ?? false,
+      coverLookup,
       mode: plan.mode,
       compressed: compress,
       warnings: plan.warnings,

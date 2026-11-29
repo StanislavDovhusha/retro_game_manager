@@ -1,6 +1,6 @@
 <div #scroller (scroll)="onScroll()" class="relative min-h-0 flex-1 overflow-auto {{ className() }}">
   @if (headerTpl(); as header) {
-    <div class="sticky top-0 z-10" [style.height.px]="headerHeight()" [style.min-width.px]="minWidth()">
+    <div class="sticky top-0 z-sticky" [style.height.px]="headerHeight()" [style.min-width.px]="minWidth()">
       <ng-container [ngTemplateOutlet]="header" />
     </div>
   }

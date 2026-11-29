@@ -48,14 +48,15 @@
     "titleHint": "Uzupełniany na podstawie nazwy pliku; możesz go zmienić. Tytuł musi być unikalny.",
     "titleLabel": "Tytuł gry",
     "titlePipe": "Tytuł nie może zawierać znaku „|”: konsola oddziela nim pola na swoich listach gier.",
-    "titlePlaceholder": "Na przykład: The Legend of Zelda",
+    "titlePlaceholder": "Na przykład: Crystal Quest II",
     "cloneCdTarget": "Plik .img z zestawu CloneCD zostanie zapisany jako",
     "ecmTarget": "Archiwum ECM zostanie rozpakowane do",
     "compressZip": "Skompresuj do .zip",
     "compressZipHint": "Plik gry zostanie spakowany do archiwum o nazwie gry; w środku plik zachowa swoją nazwę.",
     "zipAlready": "Plik jest już archiwum ZIP — nie ma czego kompresować.",
     "zipTarget": "Zostanie spakowany do",
-    "zipInside": "zawierającego"
+    "zipInside": "zawierającego",
+    "legalNote": "Używaj tylko gier i plików BIOS, które posiadasz legalnie."
   },
   "buttons": {
     "add": "Dodaj",
@@ -156,7 +157,7 @@
     },
     "dev": {
       "1": "Każda darowizna to +1 do szybkości rozwoju projektu.",
-      "2": "Pomóż projektowi wbić kolejny poziom: nowe funkcje czekają na następnym etapie.",
+      "2": "Pomóż projektowi wbić kolejny poziom: liczy się każde wsparcie.",
       "3": "Bugi boją się darowizn. Każda z nich finansuje kolejną walkę z bossem w kodzie.",
       "4": "Zapisywanie postępów… Twoje wsparcie chroni ten projekt przed Game Over."
     },
@@ -180,6 +181,11 @@
     "server": "Błąd serwera ({{status}})",
     "upload": "Błąd przesyłania ({{status}})"
   },
+  "findCover": {
+    "confirm": "Znajdź okładkę",
+    "text": "Jeśli okładka „{{title}}” zostanie znaleziona online, zastąpi obecną.",
+    "title": "Szukać okładki online?"
+  },
   "fields": {
     "shortName": "Krótka nazwa"
   },
@@ -194,7 +200,10 @@
       "deleteImage": "Usuń obraz",
       "play": "Graj w emulatorze",
       "rename": "Zmień nazwę gry",
-      "replaceImage": "Zamień obraz"
+      "replaceImage": "Zamień obraz",
+      "preparing": "Przygotowywanie…",
+      "preparingPercent": "Przygotowywanie… {{percent}}%",
+      "findCover": "Znajdź okładkę online"
     },
     "coverAlt": "Okładka: {{title}}",
     "csv": {
@@ -225,7 +234,9 @@
       "auto": "znaleziony automatycznie",
       "manual": "wybrany ręcznie",
       "none": "brak"
-    }
+    },
+    "coverLooking": "Szukanie okładki…",
+    "findCoverHint": "Znajdź okładkę tej gry w bazie OpenVGDB"
   },
   "gameList": {
     "ascending": "rosnąco",
@@ -243,6 +254,7 @@
     "empty": "(puste)",
     "entryWithoutTitles": "Wpis bez tytułów",
     "folder": "Folder:",
+    "gridLabel": "Gry",
     "hiddenByFilter": " (ukryte przez filtr: {{count}})",
     "noData": "brak danych",
     "noGames": "Nie znaleziono gier. Zmień filtr lub wybierz inny folder.",
@@ -255,8 +267,28 @@
     "selected": "Zaznaczono:",
     "showAll": "Pokaż wszystko",
     "sort": "Sortuj",
+    "sortBy": "Sortuj według",
+    "sortFields": {
+      "csv": "Wpisu CSV",
+      "name": "Tytułu",
+      "size": "Rozmiaru"
+    },
     "sortTitle": "Sortowanie: {{direction}} — kliknij, aby zmienić",
-    "unsupportedTitle": "Tytuł zawiera nieobsługiwane znaki. Zmień nazwę gry."
+    "tileSize": "Rozmiar kafelków",
+    "tileSizes": {
+      "huge": "Bardzo duże",
+      "large": "Duże",
+      "medium": "Średnie",
+      "small": "Małe"
+    },
+    "unsupportedTitle": "Tytuł zawiera nieobsługiwane znaki. Zmień nazwę gry.",
+    "view": {
+      "grid": "Kafelki",
+      "gridHint": "Kafelki: okładki w siatce",
+      "label": "Widok",
+      "list": "Lista",
+      "listHint": "Lista: tabela z kolumnami"
+    }
   },
   "gameThumb": {
     "noImage": "Brak obrazu"
@@ -393,6 +425,11 @@
     "title": "Zmień nazwę gry",
     "willBeRenamed": "Nazwa zostanie zmieniona"
   },
+  "replaceImage": {
+    "confirm": "Wybierz nowy obraz",
+    "text": "Obecna okładka gry „{{title}}” zostanie usunięta i zastąpiona obrazem, który wybierzesz w następnym kroku. Tej operacji nie można cofnąć.",
+    "title": "Zastąpić okładkę?"
+  },
   "sdCard": {
     "choosePlatform": "— wybierz platformę —",
     "contents": "Zawartość karty",
@@ -416,7 +453,11 @@
     "about": {
       "license": "Licencja:",
       "source": "Kod źródłowy:",
-      "title": "O aplikacji"
+      "title": "O aplikacji",
+      "thirdParty": "Licencje komponentów zewnętrznych",
+      "warranty": "Ten program jest dostarczany BEZ JAKIEJKOLWIEK GWARANCJI. To wolne oprogramowanie: możesz je rozpowszechniać na warunkach jego licencji.",
+      "legalCopies": "Używaj tylko gier i plików BIOS, które posiadasz legalnie.",
+      "trademarks": "Ten projekt nie jest powiązany z żadnym producentem konsol ani przez niego popierany czy sponsorowany. Wszystkie znaki towarowe należą do ich właścicieli."
     },
     "columns": {
       "auto": {
@@ -452,6 +493,20 @@
       "label": "Model konsoli",
       "title": "Konsola"
     },
+    "appearance": {
+      "dark": "Ciemny",
+      "hint": "„Jak w systemie” podąża za jasnym lub ciemnym trybem komputera. Przycisk ze słońcem / księżycem na górnym pasku przełącza motyw jasny i ciemny.",
+      "light": "Jasny",
+      "system": "Jak w systemie",
+      "theme": "Motyw",
+      "title": "Wygląd"
+    },
+    "covers": {
+      "autoDownload": "Pobieraj okładki automatycznie",
+      "hint": "Gdy gra zostanie dodana bez obrazu, jej okładka jest wyszukiwana w bazie OpenVGDB (po hashu pliku, numerze seryjnym płyty lub nazwie pliku), i pobierana ze strony, na którą wskazuje baza. Jeśli nic nie zostanie znalezione, okładka jest rysowana w kolorach platformy. Baza (około 40 MB) jest pobierana do folderu danych aplikacji przy pierwszym użyciu i sprawdzana pod kątem aktualizacji raz w tygodniu.",
+      "title": "Okładki",
+      "notice": "Okładki i zrzuty ekranu nie są częścią aplikacji. Na polecenie użytkownika są pobierane ze źródeł zewnętrznych (na przykład libretro-thumbnails) i zapisywane wyłącznie na jego urządzeniu. Prawa do obrazów należą do ich właścicieli. Podczas wyszukiwania nazwy twoich gier są wysyłane do tych stron; wyłącz je, jeśli tego nie chcesz."
+    },
     "donate": {
       "title": "Okno wsparcia",
       "autoShow": "Od czasu do czasu automatycznie pokazuj okno wsparcia po działaniach na grach (dodawanie, usuwanie, edycja)"
@@ -462,7 +517,9 @@
       "hint": "Zostaw puste, aby {{emulator}} został znaleziony automatycznie. Wskaż go tutaj, jeśli jest zainstalowany w innym miejscu.",
       "label": "Ścieżka do emulatora ({{emulator}})",
       "placeholder": "Znajdowany automatycznie",
-      "title": "Emulator"
+      "title": "Emulator",
+      "cache": "Przygotowane płyty: {{count}}, {{size}}",
+      "cacheHint": "Płyty PlayStation w formacie .img są przygotowywane dla OpenEmu w folderze danych aplikacji: plik .cue i dowiązanie do obrazu na karcie (kopia tylko wtedy, gdy nie da się utworzyć dowiązania). Foldery nieużywane przez 24 godziny są usuwane, a razem zajmują najwyżej 5 GB."
     },
     "extensions": {
       "hint": "Oddzielone przecinkami. Pusta lista oznacza wszystkie pliki oprócz obrazów.",
@@ -615,7 +672,12 @@
     "syncCsvCreated": "Utworzono plik CSV",
     "syncTagsColumn": "Dodano kolumnę tagów (wiersze: {{count}})",
     "sdRootUnavailable": "Wcześniej wybrana karta SD jest niedostępna. Wybierz ją ponownie.",
-    "sdRootMacAccess": " Zezwól na dostęp w Ustawieniach systemowych → Prywatność i ochrona → Pliki i foldery."
+    "sdRootMacAccess": " Zezwól na dostęp w Ustawieniach systemowych → Prywatność i ochrona → Pliki i foldery.",
+    "emulatorCacheCleared": "Wyczyszczono przygotowane pliki: usunięto {{count}}, zwolniono {{size}}.",
+    "emulatorCacheKept": " Zachowano {{count}}: gra jest uruchomiona.",
+    "coverFound": "Znaleziono okładkę „{{title}}” online.",
+    "coverNotFound": "Nie znaleziono okładki „{{title}}” online.",
+    "gameAddedCoverLookup": " Szukamy jej okładki online…"
   },
   "tour": {
     "back": "Wstecz",
@@ -647,6 +709,10 @@
       "search": {
         "text": "Pole wyszukiwania przeszukuje wszystkie foldery platform na karcie: tytuły, krótkie nazwy, nazwy plików i tagi. ↑ / ↓ wybierają wynik, Enter otwiera jego platformę i zaznacza grę.",
         "title": "Szukaj na wszystkich platformach"
+      },
+      "viewMode": {
+        "text": "Tutaj przełączasz widok między tabelą a kafelkami z okładkami; wybór jest zapamiętywany. W kafelkach suwak zmienia ich rozmiar, a lista obok je sortuje. Kliknij kafelek lub naciśnij Enter, aby otworzyć grę w panelu „Szczegóły” – tam edytujesz tytuł, krótką nazwę i tagi. Strzałki przechodzą między grami, a Delete usuwa zaznaczoną.",
+        "title": "Lista lub kafelki"
       }
     },
     "waitingForCard": "Przewodnik będzie kontynuowany, gdy wybierzesz kartę SD."

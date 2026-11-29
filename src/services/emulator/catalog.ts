@@ -3,7 +3,8 @@
  * Edit the lists here when an emulator learns a new format; nothing else needs to change.
  *
  * OpenEmu (macOS) has one built-in core per system and reads zipped cartridge games itself; it has no arcade (MAME)
- * support in its stable releases and reads PlayStation discs only through a .cue/.ccd/.m3u/.pbp/.chd file.
+ * support in its stable releases and reads PlayStation discs only through a .cue/.ccd/.m3u/.pbp/.chd file — a .img
+ * is prepared for it first (OPENEMU_PREPARED, see emulator/discImage.ts).
  * RetroArch (Windows, Linux) runs a "core" per system; the cores are listed in the order they are preferred, and the
  * first one that is installed and reads the format is used. RetroArch unpacks .zip/.7z itself for any core.
  */
@@ -35,12 +36,23 @@ export const OPENEMU_FORMATS: Readonly<Record<string, readonly string[]>> = {
 };
 
 /**
- * Formats the emulator cannot open yet but the application is going to make it open (OpenEmu reads PlayStation discs
- * only through a .cue; the .img made by "Add game" will get one). The reason under the button then gets a note that
- * the support is coming. Remove the entry when that support is released.
+ * OpenEmu: formats it cannot open itself but can after the application prepares them in its temp folder. A
+ * PlayStation .img (made by "Add game" from BIN/CUE, CloneCD or ECM) gets a .cue next to a link to the image.
+ */
+export const OPENEMU_PREPARED: Readonly<Record<string, readonly string[]>> = {
+  PS: ['img'],
+};
+
+/** The format is opened through a prepared copy (see OPENEMU_PREPARED). */
+export const needsPreparation = (kind: EmulatorKind, platform: string, ext: string): boolean =>
+  kind === 'openemu' && (OPENEMU_PREPARED[platform]?.includes(ext) ?? false);
+
+/**
+ * Formats the emulator cannot open yet but the application is going to make it open. The reason under the button
+ * then gets a note that the support is coming. Remove the entry when that support is released.
  */
 export const PLANNED_FORMATS: Readonly<Record<EmulatorKind, Readonly<Record<string, readonly string[]>>>> = {
-  openemu: { PS: ['img'] },
+  openemu: {},
   retroarch: {},
 };
 
@@ -82,7 +94,7 @@ export const RETROARCH_CORES: Readonly<Record<string, readonly RetroArchCore[]>>
 
 /** Extensions an emulator opens for a platform (empty: the platform is not supported). */
 export function supportedFormats(kind: EmulatorKind, platform: string): string[] {
-  if (kind === 'openemu') return [...(OPENEMU_FORMATS[platform] ?? [])];
+  if (kind === 'openemu') return [...(OPENEMU_FORMATS[platform] ?? []), ...(OPENEMU_PREPARED[platform] ?? [])];
   return [...new Set((RETROARCH_CORES[platform] ?? []).flatMap((core) => core.extensions))];
 }
 

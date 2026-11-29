@@ -3,6 +3,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { prefersReducedMotion } from '../../../shared/utils/dom.utils';
 import { TourService } from '../tour.service';
 import { type Box, type Size, type TipPlacement, blockers, intersect, placeTooltip, spotlight, tourKey } from '../tour.logic';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { BadgeComponent } from '../../../shared/ui/badge/badge.component';
 
 /** How often the highlight follows its element (the table fills in, a panel is resized, the window scrolls…). */
 const FOLLOW_MS = 250;
@@ -42,7 +44,7 @@ function isTyping(target: EventTarget | null): boolean {
  */
 @Component({
   selector: 'app-tour-overlay',
-  imports: [TranslatePipe],
+  imports: [BadgeComponent, ButtonComponent, TranslatePipe],
   templateUrl: './tour-overlay.component.html',
   styleUrl: './tour-overlay.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,7 +53,7 @@ function isTyping(target: EventTarget | null): boolean {
 export class TourOverlayComponent {
   protected readonly tour = inject(TourService);
   private readonly tip = viewChild<ElementRef<HTMLElement>>('tip');
-  private readonly primary = viewChild<ElementRef<HTMLButtonElement>>('primary');
+  private readonly primary = viewChild('primary', { read: ElementRef<HTMLButtonElement> });
 
   protected readonly view = signal<Size>({ width: 0, height: 0 }, { equal: (a, b) => a.width === b.width && a.height === b.height });
   protected readonly hole = signal<Box | null>(null, { equal: sameBox });

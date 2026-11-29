@@ -332,4 +332,18 @@ export const kk: Readonly<Record<string, string>> = {
     'Атауда тек ағылшын әріптері, цифрлар, бос орындар және - _ ( ) [ ] . & # : таңбалары болуы мүмкін',
   'The short name can contain only English letters, digits and the signs - _ ( ) [ ] . & # :':
     'Қысқа атауда тек ағылшын әріптері, цифрлар және - _ ( ) [ ] . & # : таңбалары болуы мүмкін',
+  'Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes':
+    'Бейне пішімі қолдау көрсетілмейді: {file} өлшемі ({size} байт) 2352 немесе 2048 байтқа еселі емес',
+  'The game could not be prepared for {emulator}: {message}': 'Ойынды {emulator} үшін дайындау мүмкін болмады: {message}',
+  'Prepared for {emulator}: {rel}': '{emulator} үшін дайындалды: {rel}',
+  'Emulator files removed: {name} ({size} MB, last used {date})':
+    'Эмулятор файлдары жойылды: {name} ({size} МБ, соңғы рет {date} пайдаланылды)',
+  'Prepared emulator files cleared: {count} folders, {size} MB freed':
+    'Эмулятордың дайындалған файлдары тазаланды: {count} қалта, {size} МБ босатылды',
+  'saving a cover': 'мұқабаны сақтау',
+  'Cover found online for “{title}”': '«{title}» үшін мұқаба интернеттен табылды',
+  'No cover found online for “{title}” — a cover was drawn': '«{title}» үшін мұқаба интернеттен табылмады — ол сызылды',
+  'No cover found online for “{title}”': '«{title}» үшін мұқаба интернеттен табылмады',
+  'The OpenVGDB database was downloaded ({version})': 'OpenVGDB дерекқоры жүктелді ({version})',
+  'The OpenVGDB database could not be downloaded: {message}': 'OpenVGDB дерекқорын жүктеу мүмкін болмады: {message}',
 };

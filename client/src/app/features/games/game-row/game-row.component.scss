@@ -9,18 +9,46 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 0.25rem;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
   opacity: 0;
-  color: inherit;
+  color: rgb(var(--c-fg-secondary));
 }
 .group:hover .edit-button,
 .edit-button:focus-visible {
-  opacity: 0.7;
+  opacity: 1;
 }
 .edit-button:hover,
 .edit-button:focus-visible {
   opacity: 1;
-  background-color: rgb(127 127 127 / 0.2);
+  color: rgb(var(--c-fg));
+  background-color: rgb(var(--c-strong));
+}
+
+/* The click area is 32 × 32 (WCAG target size); the drawn button stays 28 px. */
+.edit-button::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+
+/* Tags that do not fit fade out at the edge of the cell (the full list is in the tooltip). */
+.tags-fade {
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--space-6)), transparent);
+  mask-image: linear-gradient(to right, black calc(100% - var(--space-6)), transparent);
+}
+
+/* The place of the thumbnail while the cover is looked for online. */
+.cover-looking {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-strong));
+  color: rgb(var(--c-fg-secondary));
 }

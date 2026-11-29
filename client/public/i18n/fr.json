@@ -48,14 +48,15 @@
     "titleHint": "Repris du nom du fichier ; tu peux le modifier. Le titre doit être unique.",
     "titleLabel": "Titre du jeu",
     "titlePipe": "Le titre ne peut pas contenir le caractère « | » : la console s’en sert pour séparer les champs de ses listes de jeux.",
-    "titlePlaceholder": "Par exemple : The Legend of Zelda",
+    "titlePlaceholder": "Par exemple : Crystal Quest II",
     "cloneCdTarget": "Le .img de l’ensemble CloneCD sera enregistré sous le nom",
     "ecmTarget": "L’archive ECM sera décompressée dans",
     "compressZip": "Compresser en .zip",
     "compressZipHint": "Le fichier du jeu est placé dans une archive portant le nom du jeu ; à l’intérieur, le fichier garde son nom.",
     "zipAlready": "Le fichier est déjà une archive ZIP : il n’y a rien à compresser.",
     "zipTarget": "Il sera compressé dans",
-    "zipInside": "contenant"
+    "zipInside": "contenant",
+    "legalNote": "N’utilise que des jeux et des fichiers BIOS que tu possèdes légalement."
   },
   "buttons": {
     "add": "Ajouter",
@@ -156,7 +157,7 @@
     },
     "dev": {
       "1": "Chaque don ajoute +1 à la vitesse de développement du projet.",
-      "2": "Aide le projet à monter de niveau : de nouvelles fonctionnalités attendent au prochain stage.",
+      "2": "Aide le projet à monter de niveau : chaque soutien compte.",
       "3": "Les bugs ont peur des dons. Chacun finance un nouveau combat de boss contre le code.",
       "4": "Sauvegarde en cours… Ton soutien évite le Game Over à ce projet."
     },
@@ -180,6 +181,11 @@
     "server": "Erreur du serveur ({{status}})",
     "upload": "Erreur d’envoi ({{status}})"
   },
+  "findCover": {
+    "confirm": "Chercher la jaquette",
+    "text": "Si une jaquette de « {{title}} » est trouvée en ligne, elle remplace l’actuelle.",
+    "title": "Chercher une jaquette en ligne ?"
+  },
   "fields": {
     "shortName": "Nom court"
   },
@@ -194,7 +200,10 @@
       "deleteImage": "Supprimer l’image",
       "play": "Jouer dans l’émulateur",
       "rename": "Renommer le jeu",
-      "replaceImage": "Remplacer l’image"
+      "replaceImage": "Remplacer l’image",
+      "preparing": "Préparation…",
+      "preparingPercent": "Préparation… {{percent}} %",
+      "findCover": "Chercher la jaquette en ligne"
     },
     "coverAlt": "Jaquette : {{title}}",
     "csv": {
@@ -225,7 +234,9 @@
       "auto": "trouvée automatiquement",
       "manual": "choisie manuellement",
       "none": "aucune"
-    }
+    },
+    "coverLooking": "Recherche de la jaquette…",
+    "findCoverHint": "Chercher la jaquette de ce jeu dans la base OpenVGDB"
   },
   "gameList": {
     "ascending": "croissant",
@@ -243,6 +254,7 @@
     "empty": "(vide)",
     "entryWithoutTitles": "Entrée sans titres",
     "folder": "Dossier :",
+    "gridLabel": "Jeux",
     "hiddenByFilter": " (masqués par le filtre : {{count}})",
     "noData": "aucune donnée",
     "noGames": "Aucun jeu trouvé. Modifie le filtre ou choisis un autre dossier.",
@@ -255,8 +267,28 @@
     "selected": "Sélectionnés :",
     "showAll": "Tout afficher",
     "sort": "Trier",
+    "sortBy": "Trier par",
+    "sortFields": {
+      "csv": "Entrée CSV",
+      "name": "Titre",
+      "size": "Taille"
+    },
     "sortTitle": "Tri : {{direction}} — clique pour changer",
-    "unsupportedTitle": "Le titre contient des caractères non pris en charge. Renomme le jeu."
+    "tileSize": "Taille des vignettes",
+    "tileSizes": {
+      "huge": "Très grandes",
+      "large": "Grandes",
+      "medium": "Moyennes",
+      "small": "Petites"
+    },
+    "unsupportedTitle": "Le titre contient des caractères non pris en charge. Renomme le jeu.",
+    "view": {
+      "grid": "Vignettes",
+      "gridHint": "Vignettes : les jaquettes en grille",
+      "label": "Affichage",
+      "list": "Liste",
+      "listHint": "Liste : un tableau avec des colonnes"
+    }
   },
   "gameThumb": {
     "noImage": "Aucune image"
@@ -393,6 +425,11 @@
     "title": "Renommer le jeu",
     "willBeRenamed": "Sera renommé"
   },
+  "replaceImage": {
+    "confirm": "Choisir une nouvelle image",
+    "text": "La jaquette actuelle de « {{title}} » sera supprimée et remplacée par l’image que tu vas choisir. Cette action est irréversible.",
+    "title": "Remplacer la jaquette ?"
+  },
   "sdCard": {
     "choosePlatform": "— choisis une plateforme —",
     "contents": "Contenu de la carte",
@@ -416,7 +453,11 @@
     "about": {
       "license": "Licence :",
       "source": "Code source :",
-      "title": "À propos"
+      "title": "À propos",
+      "thirdParty": "Licences des composants tiers",
+      "warranty": "Ce programme est fourni SANS AUCUNE GARANTIE. C’est un logiciel libre : tu peux le redistribuer selon les termes de sa licence.",
+      "legalCopies": "N’utilise que des jeux et des fichiers BIOS que tu possèdes légalement.",
+      "trademarks": "Ce projet n’est affilié à aucun fabricant de consoles, ni approuvé ou sponsorisé par l’un d’eux. Toutes les marques appartiennent à leurs propriétaires respectifs."
     },
     "columns": {
       "auto": {
@@ -452,6 +493,20 @@
       "label": "Modèle de console",
       "title": "Console"
     },
+    "appearance": {
+      "dark": "Sombre",
+      "hint": "« Comme le système » suit le mode clair ou sombre de ton ordinateur. Le bouton soleil / lune de la barre du haut passe du thème clair au thème sombre.",
+      "light": "Clair",
+      "system": "Comme le système",
+      "theme": "Thème",
+      "title": "Apparence"
+    },
+    "covers": {
+      "autoDownload": "Télécharger les jaquettes automatiquement",
+      "hint": "Quand un jeu est ajouté sans image, sa jaquette est cherchée dans la base OpenVGDB (par le hash du fichier, le numéro de série du disque ou le nom du fichier), puis téléchargée depuis le site indiqué par la base. Si rien n’est trouvé, une jaquette est dessinée aux couleurs de la plateforme. La base (environ 40 Mo) est téléchargée dans le dossier de données de l’application à la première utilisation et ses mises à jour sont vérifiées une fois par semaine.",
+      "title": "Jaquettes",
+      "notice": "Les jaquettes et les captures d’écran ne font pas partie de l’application. À la demande de l’utilisateur, elles sont téléchargées depuis des sources tierces (par exemple libretro-thumbnails) et enregistrées uniquement sur son appareil. Les droits sur les images appartiennent à leurs ayants droit. La recherche envoie les noms de tes jeux à ces sites ; désactive-la si tu ne le souhaites pas."
+    },
     "donate": {
       "title": "Fenêtre de soutien",
       "autoShow": "Afficher automatiquement la fenêtre de soutien de temps en temps, après des actions sur les jeux (ajout, suppression, modification)"
@@ -462,7 +517,9 @@
       "hint": "Laisse vide pour trouver {{emulator}} automatiquement. Choisis-le ici s’il est installé ailleurs.",
       "label": "Chemin de l’émulateur ({{emulator}})",
       "placeholder": "Trouvé automatiquement",
-      "title": "Émulateur"
+      "title": "Émulateur",
+      "cache": "Disques préparés : {{count}}, {{size}}",
+      "cacheHint": "Les disques PlayStation au format .img sont préparés pour OpenEmu dans le dossier de données de l’application : un fichier .cue et un lien vers l’image de la carte (une copie seulement si le lien ne peut pas être créé). Les dossiers inutilisés depuis 24 heures sont supprimés, et l’ensemble reste sous 5 Go."
     },
     "extensions": {
       "hint": "Séparées par des virgules. Une liste vide signifie tous les fichiers sauf les images.",
@@ -615,7 +672,12 @@
     "syncCsvCreated": "Le fichier CSV a été créé",
     "syncTagsColumn": "Colonne de tags ajoutée (lignes : {{count}})",
     "sdRootUnavailable": "La carte SD choisie précédemment n’est pas disponible. Sélectionne-la à nouveau.",
-    "sdRootMacAccess": " Autorise l’accès dans Réglages Système → Confidentialité et sécurité → Fichiers et dossiers."
+    "sdRootMacAccess": " Autorise l’accès dans Réglages Système → Confidentialité et sécurité → Fichiers et dossiers.",
+    "emulatorCacheCleared": "Fichiers préparés effacés : {{count}} supprimés, {{size}} libérés.",
+    "emulatorCacheKept": " {{count}} conservés : le jeu est en cours.",
+    "coverFound": "Jaquette de « {{title}} » trouvée en ligne.",
+    "coverNotFound": "Aucune jaquette de « {{title}} » trouvée en ligne.",
+    "gameAddedCoverLookup": " Recherche de sa jaquette en ligne…"
   },
   "tour": {
     "back": "Retour",
@@ -647,6 +709,10 @@
       "search": {
         "text": "Le champ de recherche parcourt tous les dossiers de plateformes de la carte : titres, noms courts, noms de fichiers et tags. ↑ / ↓ choisissent un résultat, Entrée ouvre sa plateforme et sélectionne le jeu.",
         "title": "Rechercher dans toutes les plateformes"
+      },
+      "viewMode": {
+        "text": "Ici, tu passes du tableau aux vignettes avec jaquettes ; ton choix est mémorisé. En vignettes, le curseur règle leur taille et la liste à côté les trie. Clique sur une vignette ou appuie sur Entrée pour l’ouvrir dans « Détails » : tu y modifies le titre, le nom court et les tags. Les flèches passent d’un jeu à l’autre, Suppr supprime le jeu sélectionné.",
+        "title": "Liste ou vignettes"
       }
     },
     "waitingForCard": "La visite reprendra dès que tu auras choisi la carte SD."

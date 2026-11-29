@@ -1,0 +1,13 @@
+<div class="modal-backdrop fixed inset-0 z-modal flex items-center justify-center bg-backdrop/50 p-4" (mousedown)="onBackdrop($event)">
+  <div #dialog role="dialog" aria-modal="true" tabindex="-1" [attr.aria-label]="title()" (keydown)="onKeydown($event)"
+    class="modal-window flex max-h-full w-full flex-col rounded-xl border border-line bg-surface shadow-lg {{ full() ? 'max-w-6xl h-full' : wide() ? 'max-w-3xl' : 'max-w-lg' }}">
+    <header class="flex items-center justify-between gap-3 border-b border-line py-3 pl-6 pr-3">
+      <h2 class="text-lg font-semibold">{{ title() }}</h2>
+      <button appButton variant="ghost" iconOnly type="button" (click)="closed.emit()" [attr.aria-label]="'buttons.close' | translate">
+        <app-icon name="x" />
+      </button>
+    </header>
+    <div class="min-h-0 flex-1 overflow-auto px-6 py-4"><ng-content /></div>
+    <footer class="flex flex-wrap justify-end gap-2 border-t border-line px-6 py-3 empty:hidden"><ng-content select="[footer]" /></footer>
+  </div>
+</div>

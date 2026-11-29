@@ -1,16 +1,16 @@
 @if (settingsStore.error(); as error) {
   <div class="grid h-full place-items-center p-8 text-center">
     <div>
-      <app-icon name="alert" [size]="24" class="mx-auto mb-3 text-red-500" />
+      <app-icon name="alert" size="xl" class="mx-auto mb-3 text-danger" />
       <p>{{ error }}</p>
-      <p class="muted mt-1">{{ 'main.startCommand' | translate }} <code>npm run dev</code></p>
+      <p class="text-fg-secondary mt-1">{{ 'main.startCommand' | translate }} <code>npm run dev</code></p>
     </div>
   </div>
 } @else if (settingsStore.settings(); as settings) {
   <app-shell [rightHidden]="panels.rightHidden()" (rightPanelToggle)="panels.toggleRight()">
     <app-update-banner top [release]="updates.banner()" (dismiss)="updates.dismiss()" />
     <app-header top [gamesDir]="settings.gamesDir" [sdRoot]="settings.sdRoot" [scanning]="libraryStore.scanning()" [syncing]="actions.syncing()"
-      [theme]="settings.theme" [lang]="preferences.lang()" (selectSdCard)="actions.pickSdRoot()"
+      [theme]="settingsStore.shownTheme()" [lang]="preferences.lang()" (selectSdCard)="actions.pickSdRoot()"
       (addGame)="dialogs.addGame.set(true)" (scan)="actions.scan()" (sync)="dialogs.sync.set(true)" (openSettings)="dialogs.settings.set(true)"
       (toggleTheme)="preferences.toggleTheme()" (languageChange)="preferences.changeLanguage($event)">
       <app-global-search search />
@@ -19,10 +19,13 @@
     <app-folders-panel left />
     <app-games-workspace center [settings]="settings" />
 
-    <app-game-card right [game]="view.selected()" [csvReady]="view.csvReady()" [version]="view.version()" [busy]="actions.busy()"
+    <app-game-details right [game]="view.selected()" [csvReady]="view.csvReady()" [version]="view.version()" [busy]="actions.busy()"
       (renameGame)="dialogs.renameGame.set(true)" (deleteGame)="requestDelete('game')"
-      (deleteImage)="requestDelete('image')" (chooseImage)="actions.chooseImage()"
-      [emulator]="emulator.card()" (play)="emulator.launch()" />
+      (deleteImage)="requestDelete('image')" (chooseImage)="chooseImage()"
+      [coverPending]="covers.pending().has(view.selectedRel() ?? '')" [findingCover]="actions.findingCover()" (findCover)="findCover()"
+      [emulator]="emulator.card()" (play)="emulator.launch()"
+      [editable]="view.mode() === 'grid' && view.csvReady()" [edit]="view.mode() === 'grid' ? edits.active() : null"
+      (editStart)="startDetailsEdit($event)" (editDraft)="edits.setDraft($event)" (editCommit)="edits.commit($event)" (editCancel)="edits.cancel()" />
 
     @if (log.open()) { <app-log-panel drawer /> }
 
@@ -33,6 +36,6 @@
   <app-dialog-host [settings]="settings" />
   <app-tour-overlay />
 } @else {
-  <div class="muted grid h-full place-items-center">{{ 'common.loading' | translate }}</div>
+  <div class="text-fg-secondary grid h-full place-items-center">{{ 'common.loading' | translate }}</div>
 }
 <app-toasts />

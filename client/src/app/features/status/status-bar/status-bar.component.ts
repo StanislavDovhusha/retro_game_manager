@@ -5,11 +5,15 @@ import { FormatService } from '../../../core/services/format.service';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { DonateIconComponent } from '../../donate/donate-icon/donate-icon.component';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
+import { ElapsedComponent } from '../../../shared/ui/elapsed/elapsed.component';
 
 /** Status line: library counters, last sync result and the log button. Presentational. */
 @Component({
   selector: 'app-status-bar',
-  imports: [IconComponent, DonateIconComponent, TranslatePipe],
+  imports: [ElapsedComponent, SpinnerComponent, TooltipDirective, ButtonComponent, IconComponent, DonateIconComponent, TranslatePipe],
   templateUrl: './status-bar.component.html',
   styleUrl: './status-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

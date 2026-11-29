@@ -4,7 +4,8 @@ import type { ColumnKey } from '@shared/models';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import type { IconName } from '../../../shared/components/icon/icons';
 import type { SortKey, SortState } from '../../../shared/models/ui.models';
-import { COLUMNS, DEFAULT_WIDTHS, MIN_WIDTHS, clampWidth } from '../game-list/game-columns';
+import { COLUMNS, DEFAULT_WIDTHS, MIN_WIDTHS, clampWidth } from '../game-list-table/game-columns';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
 
 const LABEL_KEYS: Record<ColumnKey, string> = {
   name: 'gameList.columns.game',
@@ -17,7 +18,7 @@ const LABEL_KEYS: Record<ColumnKey, string> = {
 /** Column headers of the game table: sorting and column resizing (mouse and keyboard). Presentational. */
 @Component({
   selector: 'app-game-list-header',
-  imports: [IconComponent, TranslatePipe],
+  imports: [TooltipDirective, IconComponent, TranslatePipe],
   templateUrl: './game-list-header.component.html',
   styleUrl: './game-list-header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

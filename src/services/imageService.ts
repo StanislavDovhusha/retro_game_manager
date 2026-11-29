@@ -95,45 +95,52 @@ export async function deleteImage({ rel }: { rel: string }): Promise<DeleteImage
  */
 export function setImage({ rel, imagePath }: { rel: string; imagePath: string }): Promise<SetImageResponse> {
   return runExclusive(t('changing a cover'), async () => {
-    const settings = await getSettings();
-    const gameAbs = await safeResolveExisting(settings.gamesDir, rel);
     const image = assertAbsoluteInside(imagePath, null, t('Image'));
     await assertFile(image, t('Image'));
     if (!isImageFile(image)) throw new ValidationError(t('Supported formats: png, jpg, jpeg, bmp, gif, webp'));
     await assertImageFile(image);
-
-    const stem = baseNoExt(path.basename(gameAbs));
-    const known = await resolveImagesDir(settings);
-    const imagesDir = known?.path ?? (settings.imagesDir || path.join(settings.gamesDir, 'images'));
-    const oldCover = await getImagePath(rel);
-    // A cover that already lives in a subfolder of the images folder keeps its place; otherwise the cover goes to the folder itself.
-    const dir = oldCover && isInside(imagesDir, oldCover) ? path.dirname(oldCover) : imagesDir;
-    const target = path.join(dir, `${stem}.png`);
-    assertNotProtected(target);
-
     const png = await convertToPng(image); // nothing is touched when the picture cannot be converted
-    await fsp.mkdir(dir, { recursive: true });
-    await writePng(target, png);
-
-    // The new cover is saved: now the old ones go.
-    const old = new Set<string>(oldCover ? [oldCover] : []);
-    for (const name of await fsp.readdir(dir).catch(() => [] as string[])) {
-      if (baseNoExt(name).toLowerCase() === stem.toLowerCase() && isImageFile(name)) old.add(path.join(dir, name));
-    }
-    const roots = [settings.gamesDir, imagesDir];
-    for (const file of old) {
-      try {
-        if (await isSameFile(file, target)) continue;
-        if (await deleteInsideRoots(file, roots)) journal('info', t('The old cover was removed: {file}', { file }));
-      } catch (err) {
-        journal('warn', t('The old cover could not be removed: {file} ({message})', { file, message: errorMessage(err) }));
-      }
-    }
-    await patchInternal((s) => {
-      delete s.imageOverrides[rel]; // the cover is now found by the name of the game
-    });
-    invalidateScan();
-    journal('success', t('Cover saved as PNG for the game “{rel}”: {imagePath}', { rel, imagePath: target }));
-    return { rel, imagePath: target };
+    return storeCover(rel, png);
   });
+}
+
+/**
+ * Saves PNG bytes as the cover of a game of the open folder (`<game file name>.png` in the images folder, or where its
+ * cover already is) and removes its old covers in other formats. Run it inside an exclusive operation.
+ */
+export async function storeCover(rel: string, png: Buffer): Promise<SetImageResponse> {
+  const settings = await getSettings();
+  const gameAbs = await safeResolveExisting(settings.gamesDir, rel);
+  const stem = baseNoExt(path.basename(gameAbs));
+  const known = await resolveImagesDir(settings);
+  const imagesDir = known?.path ?? (settings.imagesDir || path.join(settings.gamesDir, 'images'));
+  const oldCover = await getImagePath(rel);
+  // A cover that already lives in a subfolder of the images folder keeps its place; otherwise the cover goes to the folder itself.
+  const dir = oldCover && isInside(imagesDir, oldCover) ? path.dirname(oldCover) : imagesDir;
+  const target = path.join(dir, `${stem}.png`);
+  assertNotProtected(target);
+
+  await fsp.mkdir(dir, { recursive: true });
+  await writePng(target, png);
+
+  // The new cover is saved: now the old ones go.
+  const old = new Set<string>(oldCover ? [oldCover] : []);
+  for (const name of await fsp.readdir(dir).catch(() => [] as string[])) {
+    if (baseNoExt(name).toLowerCase() === stem.toLowerCase() && isImageFile(name)) old.add(path.join(dir, name));
+  }
+  const roots = [settings.gamesDir, imagesDir];
+  for (const file of old) {
+    try {
+      if (await isSameFile(file, target)) continue;
+      if (await deleteInsideRoots(file, roots)) journal('info', t('The old cover was removed: {file}', { file }));
+    } catch (err) {
+      journal('warn', t('The old cover could not be removed: {file} ({message})', { file, message: errorMessage(err) }));
+    }
+  }
+  await patchInternal((s) => {
+    delete s.imageOverrides[rel]; // the cover is now found by the name of the game
+  });
+  invalidateScan();
+  journal('success', t('Cover saved as PNG for the game “{rel}”: {imagePath}', { rel, imagePath: target }));
+  return { rel, imagePath: target };
 }

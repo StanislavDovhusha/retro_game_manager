@@ -48,14 +48,15 @@
     "titleHint": "根据文件名自动填写，可以修改。名称不能重复。",
     "titleLabel": "游戏名称",
     "titlePipe": "名称不能包含“|”字符：游戏机用它来分隔游戏列表中的字段。",
-    "titlePlaceholder": "例如：The Legend of Zelda",
+    "titlePlaceholder": "例如：Crystal Quest II",
     "cloneCdTarget": "CloneCD 文件组中的 .img 将保存为",
     "ecmTarget": "ECM 压缩包将解压为",
     "compressZip": "压缩为 .zip",
     "compressZipHint": "游戏文件会被打包成以游戏名称命名的压缩包，包内的文件名保持不变。",
     "zipAlready": "该文件已经是 ZIP 压缩包，无需再压缩。",
     "zipTarget": "将打包为",
-    "zipInside": "内含"
+    "zipInside": "内含",
+    "legalNote": "请只使用你合法拥有的游戏和 BIOS 文件。"
   },
   "buttons": {
     "add": "添加",
@@ -156,7 +157,7 @@
     },
     "dev": {
       "1": "每一笔捐赠，都会让项目的开发速度 +1。",
-      "2": "帮项目升个级吧：新功能就在下一关等着。",
+      "2": "帮助项目升级：每一份支持都很重要。",
       "3": "Bug 最怕捐赠。每一笔都是又一场和代码的 Boss 战的经费。",
       "4": "正在存档……有你的支持，这个项目就不会 Game Over。"
     },
@@ -180,6 +181,11 @@
     "server": "服务器错误（{{status}}）",
     "upload": "上传出错（{{status}}）"
   },
+  "findCover": {
+    "confirm": "查找封面",
+    "text": "如果在网上找到“{{title}}”的封面，它将替换当前封面。",
+    "title": "在线查找封面？"
+  },
   "fields": {
     "shortName": "短名称"
   },
@@ -194,7 +200,10 @@
       "deleteImage": "删除图片",
       "play": "在模拟器中运行",
       "rename": "重命名游戏",
-      "replaceImage": "更换图片"
+      "replaceImage": "更换图片",
+      "preparing": "正在准备…",
+      "preparingPercent": "正在准备… {{percent}}%",
+      "findCover": "在线查找封面"
     },
     "coverAlt": "封面：{{title}}",
     "csv": {
@@ -225,7 +234,9 @@
       "auto": "自动找到",
       "manual": "手动选择",
       "none": "无"
-    }
+    },
+    "coverLooking": "正在查找封面…",
+    "findCoverHint": "在 OpenVGDB 数据库中查找此游戏的封面"
   },
   "gameList": {
     "ascending": "升序",
@@ -243,6 +254,7 @@
     "empty": "（空）",
     "entryWithoutTitles": "没有名称的条目",
     "folder": "文件夹：",
+    "gridLabel": "游戏",
     "hiddenByFilter": "（被筛选隐藏：{{count}}）",
     "noData": "无数据",
     "noGames": "没有找到游戏。请更改筛选条件或选择其他文件夹。",
@@ -255,8 +267,28 @@
     "selected": "已选择：",
     "showAll": "显示全部",
     "sort": "排序",
+    "sortBy": "排序方式",
+    "sortFields": {
+      "csv": "CSV 条目",
+      "name": "名称",
+      "size": "大小"
+    },
     "sortTitle": "排序：{{direction}}，点击切换",
-    "unsupportedTitle": "名称包含不支持的字符。请重命名游戏。"
+    "tileSize": "图块大小",
+    "tileSizes": {
+      "huge": "特大",
+      "large": "大",
+      "medium": "中",
+      "small": "小"
+    },
+    "unsupportedTitle": "名称包含不支持的字符。请重命名游戏。",
+    "view": {
+      "grid": "平铺",
+      "gridHint": "平铺：以网格显示封面",
+      "label": "视图",
+      "list": "列表",
+      "listHint": "列表：带列的表格"
+    }
   },
   "gameThumb": {
     "noImage": "无图片"
@@ -393,6 +425,11 @@
     "title": "重命名游戏",
     "willBeRenamed": "将被重命名"
   },
+  "replaceImage": {
+    "confirm": "选择新图片",
+    "text": "“{{title}}”的当前封面将被删除，并替换为你接下来选择的图片。此操作无法撤销。",
+    "title": "替换封面？"
+  },
   "sdCard": {
     "choosePlatform": "— 选择平台 —",
     "contents": "卡内容",
@@ -416,7 +453,11 @@
     "about": {
       "license": "许可证：",
       "source": "源代码：",
-      "title": "关于"
+      "title": "关于",
+      "thirdParty": "第三方许可证",
+      "warranty": "本程序不提供任何担保。这是自由软件：你可以按照其许可证的条款再分发它。",
+      "legalCopies": "请只使用你合法拥有的游戏和 BIOS 文件。",
+      "trademarks": "本项目与任何游戏机制造商均无关联，也未获得其认可或赞助。所有商标均归其各自所有者所有。"
     },
     "columns": {
       "auto": {
@@ -452,6 +493,20 @@
       "label": "游戏机型号",
       "title": "游戏机"
     },
+    "appearance": {
+      "dark": "深色",
+      "hint": "“跟随系统”会跟随电脑的浅色或深色模式。顶部栏的太阳 / 月亮按钮可在浅色和深色之间切换。",
+      "light": "浅色",
+      "system": "跟随系统",
+      "theme": "主题",
+      "title": "外观"
+    },
+    "covers": {
+      "autoDownload": "自动下载封面",
+      "hint": "添加没有图片的游戏时，会在 OpenVGDB 数据库中查找它的封面（依次按文件哈希、光盘序列号、文件名），并从数据库指向的网站下载。如果找不到，就用平台的颜色绘制封面。数据库（约 40 MB）会在首次使用时下载到应用的数据文件夹，并每周检查一次更新。",
+      "title": "封面",
+      "notice": "封面和截图不包含在应用中。它们按用户的指令从第三方来源（例如 libretro-thumbnails）下载，并仅保存在用户的设备上。图片的权利归其权利人所有。搜索时会把你的游戏名称发送给这些网站；如不希望如此，请关闭此功能。"
+    },
     "donate": {
       "title": "支持弹窗",
       "autoShow": "在对游戏进行操作（添加、删除、编辑）后，偶尔自动显示支持弹窗"
@@ -462,7 +517,9 @@
       "hint": "留空则自动查找 {{emulator}}。如果它安装在其他位置，请在这里指定。",
       "label": "模拟器路径（{{emulator}}）",
       "placeholder": "自动查找",
-      "title": "模拟器"
+      "title": "模拟器",
+      "cache": "已准备的光盘：{{count}} 个，{{size}}",
+      "cacheHint": "PlayStation 的 .img 光盘会在应用的数据文件夹中为 OpenEmu 准备：一个 .cue 文件和一个指向卡上镜像的链接（仅在无法创建链接时才复制）。24 小时未使用的文件夹会被删除，总大小保持在 5 GB 以内。"
     },
     "extensions": {
       "hint": "以逗号分隔。列表为空表示除图片外的所有文件。",
@@ -615,7 +672,12 @@
     "syncCsvCreated": "已创建 CSV 文件",
     "syncTagsColumn": "已为 {{count}} 行添加标签列",
     "sdRootUnavailable": "之前选择的 SD 卡不可用。请重新选择。",
-    "sdRootMacAccess": "请在“系统设置 → 隐私与安全性 → 文件和文件夹”中允许访问。"
+    "sdRootMacAccess": "请在“系统设置 → 隐私与安全性 → 文件和文件夹”中允许访问。",
+    "emulatorCacheCleared": "已清除准备的文件：删除 {{count}} 个，释放 {{size}}。",
+    "emulatorCacheKept": " 保留 {{count}} 个：游戏正在运行。",
+    "coverFound": "已在网上找到“{{title}}”的封面。",
+    "coverNotFound": "网上没有找到“{{title}}”的封面。",
+    "gameAddedCoverLookup": " 正在网上查找它的封面…"
   },
   "tour": {
     "back": "上一步",
@@ -647,6 +709,10 @@
       "search": {
         "text": "搜索框会在卡上的所有平台文件夹中查找：名称、短名称、文件名和标签。用 ↑ / ↓ 选择结果，按 Enter 打开对应平台并选中该游戏。",
         "title": "搜索所有平台"
+      },
+      "viewMode": {
+        "text": "在这里切换表格和带封面的平铺视图，选择会被记住。在平铺视图中，滑块调整图块大小，旁边的列表用于排序。点击图块或按 Enter 会在“详情”中打开游戏，可在那里编辑名称、短名称和标签。方向键在游戏之间移动，Delete 删除所选游戏。",
+        "title": "列表或平铺"
       }
     },
     "waitingForCard": "选择 SD 卡后，引导会继续。"

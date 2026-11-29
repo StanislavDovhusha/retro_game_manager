@@ -2,18 +2,77 @@
 
 Retro Game Manager is licensed under the GNU General Public License v3.0 or later (see [LICENSE.md](LICENSE.md)). It ships the third-party components listed below. All of them are under licenses compatible with GPL-3.0: MIT, ISC, BSD (2-/3-clause, 0BSD), Apache-2.0 (compatible with GPLv3) and LGPL-3.0-or-later.
 
-The full license texts are in each package (`LICENSE` files inside the application's `resources/app.asar` and `resources/app.asar.unpacked`).
+The license texts of the npm packages are in each package (`LICENSE` files inside the application's `resources/app.asar` and `resources/app.asar.unpacked`). This file, `LICENSE.md` and the `licenses/` folder (the texts of the libraries bundled in libvips and of the interface icons, which their packages do not ship as files) also lie next to the program, in its `resources` folder.
 
 ## Runtime and native binaries
 
-| Component                                     | Version | License           | Notes                                                                                                                                                                                                                             |
-| --------------------------------------------- | ------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Electron                                      | 43.8.9  | MIT               | The desktop shell. It includes Chromium, Node.js, FFmpeg and other components under their own licenses (BSD, MIT, LGPL-2.1 and others); their texts ship with the application as `LICENSES.chromium.html` next to the executable. |
-| `sharp`                                       | 0.35.5  | Apache-2.0        | Image conversion (covers).                                                                                                                                                                                                        |
-| `@img/sharp-<system>-<cpu>`                   | 0.35.5  | Apache-2.0        | The prebuilt native module of sharp for each system (`darwin-x64`, `darwin-arm64`, `win32-x64`, `linux-x64`).                                                                                                                     |
-| `@img/sharp-libvips-<system>-<cpu>` (libvips) | 1.3.4   | LGPL-3.0-or-later | The libvips image library, a shared library loaded by sharp (unpacked next to the archive, so it can be replaced). Source: <https://github.com/libvips/libvips>.                                                                  |
+| Component                                     | Version | License                                  | Notes                                                                                                                                                                                                                             |
+| --------------------------------------------- | ------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Electron                                      | 43.8.9  | MIT                                      | The desktop shell. It includes Chromium, Node.js, FFmpeg and other components under their own licenses (BSD, MIT, LGPL-2.1 and others); their texts ship with the application as `LICENSES.chromium.html` next to the executable. |
+| `sharp`                                       | 0.35.5  | Apache-2.0                               | Image conversion (covers).                                                                                                                                                                                                        |
+| `@img/sharp-<system>-<cpu>`                   | 0.35.5  | Apache-2.0                               | The prebuilt native module of sharp for each system (`darwin-x64`, `darwin-arm64`, `win32-x64`, `linux-x64`).                                                                                                                     |
+| `@img/sharp-libvips-<system>-<cpu>` (libvips) | 1.3.4   | LGPL-3.0-or-later and others (see below) | The libvips image library and the libraries it is built with, a shared library loaded by sharp (unpacked next to the archive, so it can be replaced).                                                                             |
+
+### Libraries inside `@img/sharp-libvips-<system>-<cpu>` 1.3.4
+
+The prebuilt libvips of sharp is one shared library that contains the libraries below (versions from the package's `versions.json`; licenses from its `README.md`, which ships next to the program as `licenses/sharp-libvips-README.md`). The texts that the package does not ship as files are in `licenses/`. The libraries under the LGPL are used under LGPL-3.0 through the "any later version" clause of LGPL-2.1, as the package states.
+
+**Source code.** The source of the shipped build — the build scripts and the exact source version of every library below — is published by the sharp project at <https://github.com/lovell/sharp-libvips/releases/tag/v1.3.4> (and the tag `v1.3.4` of <https://github.com/lovell/sharp-libvips>). libvips itself: <https://github.com/libvips/libvips>.
+
+| Library       | Version | License                                                   | Text in `licenses/`                              |
+| ------------- | ------- | --------------------------------------------------------- | ------------------------------------------------ |
+| libvips       | 8.18.7  | LGPL-3.0                                                  | `LGPL-3.0.txt` (+ GPL-3.0 in `LICENSE.md`)       |
+| glib          | 2.90.0  | LGPL-3.0                                                  | `LGPL-3.0.txt`                                   |
+| fribidi       | 1.0.17  | LGPL-3.0                                                  | `LGPL-3.0.txt`                                   |
+| libexif       | 0.6.26  | LGPL-3.0                                                  | `LGPL-3.0.txt`                                   |
+| libheif       | 1.23.5  | LGPL-3.0                                                  | `LGPL-3.0.txt`                                   |
+| librsvg       | 2.63.2  | LGPL-3.0                                                  | `LGPL-3.0.txt`                                   |
+| pango         | 1.58.2  | LGPL-3.0                                                  | `LGPL-3.0.txt`                                   |
+| proxy-libintl | 0.5     | LGPL-3.0                                                  | `LGPL-3.0.txt`                                   |
+| cairo         | 1.18.6  | MPL-1.1                                                   | `MPL-1.1.txt`                                    |
+| aom           | 3.15.1  | BSD-2-Clause + Alliance for Open Media Patent License 1.0 | `aom-BSD-2-Clause.txt`, `aom-PATENT-LICENSE.txt` |
+| freetype      | 2.14.3  | FreeType License (BSD-like)                               | `FreeType-FTL.txt`                               |
+| fontconfig    | 2.18.3  | fontconfig License (BSD-like)                             | `fontconfig.txt`                                 |
+| libpng        | 1.6.58  | libpng License                                            | `libpng.txt`                                     |
+| libtiff       | 4.7.2   | libtiff License (BSD-like)                                | `libtiff.md`                                     |
+| mozjpeg       | 0826579 | zlib License, IJG License, BSD-3-Clause                   | `mozjpeg.md`                                     |
+| zlib-ng       | 2.3.3   | zlib License                                              | `zlib-ng.md`                                     |
+| libimagequant | 2.4.1   | BSD-2-Clause                                              | `libimagequant.txt`                              |
+| highway       | 1.4.0   | BSD-3-Clause                                              | —                                                |
+| libarchive    | 3.8.9   | BSD-2-Clause                                              | —                                                |
+| libwebp       | 1.6.0   | BSD-3-Clause (New BSD)                                    | —                                                |
+| cgif          | 0.5.4   | MIT                                                       | —                                                |
+| expat         | 2.8.5   | MIT                                                       | —                                                |
+| harfbuzz      | 14.5.0  | MIT                                                       | —                                                |
+| lcms          | 2.19.1  | MIT                                                       | —                                                |
+| libffi        | 3.8.0   | MIT                                                       | —                                                |
+| libnsgif      | —       | MIT                                                       | —                                                |
+| libultrahdr   | 2.0.2   | MIT (as stated by the package)                            | —                                                |
+| libxml2       | 2.15.4  | MIT                                                       | —                                                |
+| pixman        | 0.46.4  | MIT                                                       | —                                                |
 
 No other binaries are included. Disc images (`.bin`/`.cue`, CloneCD, `.ecm`) and ZIP archives are handled by the application's own TypeScript code.
+
+## Code derived from other projects
+
+| What                                                                                             | Origin                                                                                             | License                                                                                        |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| The ECM decoder (`src/services/fs/ecm.ts`)                                                       | Based on `unecm` (ECM 1.0), Copyright (C) 2002 Neill Corlett                                       | GPL-2.0-or-later, used under GPL-3.0-or-later (the license of this project, `LICENSE.md`)      |
+| The interface icons (`client/src/app/shared/components/icon/icons.ts`), outlines of Lucide icons | Lucide, Copyright (c) Lucide Icons and Contributors; partly from Feather, Copyright (c) Cole Bemis | ISC (Lucide) and MIT (the icons derived from Feather); both texts in `licenses/Lucide-ISC.txt` |
+
+## Data downloaded at run time (not shipped)
+
+These are not part of the application or its installers. They are downloaded on the user's computer only when the cover search is used ("Download covers automatically" in the settings, or "Find cover online" in Details) and are never written to the SD card. The pictures are copyrighted by their owners; one picture is saved per game, as that game's cover on the user's own card, for the user's personal use.
+
+| Data                                                                       | Source                                                                                                                                                                                                                    | License                                                                                                                                | Notes                                                                                                                                                                                                                |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OpenVGDB (game database: ROM hashes, serials, titles, regions, cover URLs) | <https://github.com/OpenVGDB/OpenVGDB> (releases, `openvgdb.zip`)                                                                                                                                                         | **Not stated.** The repository has no license file and its README states no terms (checked for release v29.0, November 2021).          | Downloaded into the application's data folder (`openvgdb/openvgdb.sqlite`) on first use and checked for a newer release at most once a week. It is the database OpenEmu uses.                                        |
+| Cover pictures                                                             | The sites the OpenVGDB entries point to (`raw.githubusercontent.com`, `art.gametdb.com`). Links to `gamefaqs.gamespot.com` (most console entries) are skipped: that site refuses automated requests, so it is never asked | The pictures belong to their copyright holders.                                                                                        | One picture is downloaded per game when the user's game is identified, converted to PNG and saved as that game's cover on the user's own SD card. The application does not ship or redistribute any of them.         |
+| libretro-thumbnails (box art named after the No-Intro / Redump names)      | <https://github.com/libretro-thumbnails> (`raw.githubusercontent.com/libretro-thumbnails/<system>/master/Named_Boxarts/`)                                                                                                 | The pictures belong to their copyright holders; the project collects them for RetroArch and states no separate terms for the pictures. | Used when the OpenVGDB entry of an identified game has no usable link or its link gives no picture. One picture per game, saved as that game's cover on the user's own SD card; nothing is shipped or redistributed. |
+
+The order of the lookup (hash, disc serial, file name) follows OpenEmu (`GameInfoHelper.swift`, <https://github.com/OpenEmu/OpenEmu>); no OpenEmu code is included — the lookup is written anew in the application's own TypeScript.
+
+The cover search can be switched off in Settings → Covers. The requests it makes name the user's games (the picture addresses contain the game names); see "Privacy" in `README.md`.
 
 ## Server and desktop dependencies
 

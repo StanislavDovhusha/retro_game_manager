@@ -5,7 +5,7 @@ import type { PublicSettings } from '@shared/models';
 import { SettingsStore } from '../../../core/state/settings.store';
 import { EmulatorService } from '../../emulator/emulator.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
-import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { inputChecked, inputValue } from '../../../shared/utils/dom.utils';
 import { CsvEditorDialogComponent } from '../csv-editor-dialog/csv-editor-dialog.component';
 import { CsvPreviewComponent } from '../csv-preview/csv-preview.component';
@@ -14,12 +14,14 @@ import { SettingsDraftService } from './settings-draft.service';
 import { TourService } from '../../tour/tour.service';
 import { UpdateService } from '../../update/update.service';
 import { DeviceStore } from '../../../core/state/device.store';
-import { COPYRIGHT, LICENSE_NAME, LICENSE_URL, REPOSITORY_URL } from '@shared/app-info';
+import { COPYRIGHT, LICENSE_NAME, LICENSE_URL, REPOSITORY_URL, THIRD_PARTY_URL } from '@shared/app-info';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { FormatService } from '../../../core/services/format.service';
 
 /** Settings: game file extensions, CSV parameters with a preview of the file, backups, the emulator, the support popup. */
 @Component({
   selector: 'app-settings-dialog',
-  imports: [PresentDirective, ModalComponent, IconComponent, CsvSettingsFormComponent, CsvPreviewComponent, CsvEditorDialogComponent, TranslatePipe],
+  imports: [ButtonComponent, PresentDirective, ModalComponent, IconComponent, CsvSettingsFormComponent, CsvPreviewComponent, CsvEditorDialogComponent, TranslatePipe],
   providers: [SettingsDraftService],
   templateUrl: './settings-dialog.component.html',
   styleUrl: './settings-dialog.component.scss',
@@ -33,8 +35,15 @@ export class SettingsDialogComponent implements OnInit {
   private readonly tour = inject(TourService);
   protected readonly updates = inject(UpdateService);
   protected readonly devices = inject(DeviceStore);
+  protected readonly fmt = inject(FormatService);
   /** The "About" section: copyright, license and source code. */
-  protected readonly about = { copyright: COPYRIGHT, license: LICENSE_NAME, licenseUrl: LICENSE_URL, repository: REPOSITORY_URL };
+  protected readonly about = {
+    copyright: COPYRIGHT,
+    license: LICENSE_NAME,
+    licenseUrl: LICENSE_URL,
+    repository: REPOSITORY_URL,
+    thirdPartyUrl: THIRD_PARTY_URL,
+  };
 
   readonly settings = input.required<PublicSettings>();
   readonly closed = output<void>();
@@ -45,6 +54,7 @@ export class SettingsDialogComponent implements OnInit {
 
   ngOnInit(): void {
     this.state.start(this.settings());
+    if (this.emulator.enabled) void this.emulator.refreshCache();
   }
 
   /** While the CSV editor is open (it has its own close confirmation) the outer window does not close. */

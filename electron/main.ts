@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { app, BrowserWindow, dialog, ipcMain, Menu, session, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, session, shell } from 'electron';
 import type { IpcMainInvokeEvent } from 'electron';
 import { createDesktopHandlers } from './desktopApi.ts';
 import { macMenuTemplate } from './menu.ts';
@@ -74,7 +74,10 @@ function setUpMacApp(): void {
     applicationName: name,
     applicationVersion: app.getVersion(),
     copyright: COPYRIGHT,
-    credits: `License: ${LICENSE_NAME} (${LICENSE_ID})\n${REPOSITORY_URL}`,
+    // GPL-3.0 section 0 ("Appropriate Legal Notices"): the copyright, that there is no warranty, and where the license is.
+    credits:
+      `License: ${LICENSE_NAME} (${LICENSE_ID})\n${REPOSITORY_URL}\n\n` +
+      'This program comes with ABSOLUTELY NO WARRANTY. It is free software: you may redistribute it under the terms of its license.',
     website: REPOSITORY_URL,
   });
   Menu.setApplicationMenu(Menu.buildFromTemplate(macMenuTemplate({ name, dev: !app.isPackaged })));
@@ -88,7 +91,8 @@ function createWindow(url: string): BrowserWindow {
     minWidth: 900,
     minHeight: 600,
     show: false, // shown when the first frame is ready: no white flash
-    backgroundColor: '#0f172a',
+    // The window background until the page paints: the app background of the system theme (`--c-app` in tokens.css).
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#101218' : '#eceef2',
     title: app.getName(),
     icon: path.join(APP_ROOT, 'resources', 'icon.png'),
     webPreferences: createWebPreferences({ preloadPath: path.join(APP_ROOT, 'electron', 'preload.cjs'), devTools: !app.isPackaged }),

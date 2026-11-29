@@ -306,4 +306,16 @@ export const zhCN: Readonly<Record<string, string>> = {
     '名称只能包含英文字母、数字、空格和符号 - _ ( ) [ ] . & # :',
   'The short name can contain only English letters, digits and the signs - _ ( ) [ ] . & # :':
     '简称只能包含英文字母、数字和符号 - _ ( ) [ ] . & # :',
+  'Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes':
+    '不支持的镜像格式：{file} 的大小（{size} 字节）不是 2352 或 2048 字节的整数倍',
+  'The game could not be prepared for {emulator}: {message}': '无法为 {emulator} 准备游戏：{message}',
+  'Prepared for {emulator}: {rel}': '已为 {emulator} 准备：{rel}',
+  'Emulator files removed: {name} ({size} MB, last used {date})': '已删除模拟器文件：{name}（{size} MB，上次使用 {date}）',
+  'Prepared emulator files cleared: {count} folders, {size} MB freed': '已清除模拟器的预备文件：{count} 个文件夹，释放 {size} MB',
+  'saving a cover': '保存封面',
+  'Cover found online for “{title}”': '已在网上找到“{title}”的封面',
+  'No cover found online for “{title}” — a cover was drawn': '网上未找到“{title}”的封面，已绘制封面',
+  'No cover found online for “{title}”': '网上未找到“{title}”的封面',
+  'The OpenVGDB database was downloaded ({version})': '已下载 OpenVGDB 数据库（{version}）',
+  'The OpenVGDB database could not be downloaded: {message}': '无法下载 OpenVGDB 数据库：{message}',
 };

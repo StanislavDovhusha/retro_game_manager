@@ -37,14 +37,14 @@ const { TOUR_STEPS } = (await import(pathToFileURL(path.join(tourDir, 'tour.conf
 const view = { width: 1200, height: 800 };
 const tip = { width: 320, height: 160 };
 
-test('tour steps: the six steps in order; only the first works without a card', () => {
+test('tour steps: the seven steps in order; only the first works without a card', () => {
   assert.deepEqual(
     TOUR_STEPS.map((step) => step.id),
-    ['sdCard', 'platform', 'addGame', 'edit', 'delete', 'search'],
+    ['sdCard', 'platform', 'addGame', 'viewMode', 'edit', 'delete', 'search'],
   );
   assert.deepEqual(
     TOUR_STEPS.map((step) => step.needsCard),
-    [false, true, true, true, true, true],
+    [false, true, true, true, true, true, true],
   );
 });
 

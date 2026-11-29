@@ -5,5 +5,5 @@
   flex: 1 1 0%;
   flex-direction: column;
   justify-content: center;
-  gap: 0.125rem;
+  gap: calc(var(--space-1) / 2);
 }

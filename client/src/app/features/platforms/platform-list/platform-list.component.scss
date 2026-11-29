@@ -2,9 +2,9 @@
   display: block;
 }
 
-// As many columns as fit: at least 10rem each, sharing the rest of the width.
+// As many columns as fit: at least 13rem each, sharing the rest of the width.
 .platform-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--space-3);
 }

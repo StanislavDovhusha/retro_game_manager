@@ -12,8 +12,8 @@ $first-after: 6s;
 .donate {
   // `.btn` animates its colors; the scale on hover is added to them.
   transition-property: color, background-color, border-color, transform;
-  transition-duration: 150ms;
-  transition-timing-function: ease-out;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
 
   &:hover {
     transform: scale(1.06);
@@ -61,10 +61,10 @@ $first-after: 6s;
   0%,
   8%,
   100% {
-    box-shadow: 0 0 0 0 rgb(245 158 11 / 0);
+    box-shadow: 0 0 0 0 rgb(var(--c-warning) / 0);
   }
   3% {
-    box-shadow: 0 0 0 4px rgb(245 158 11 / 0.35);
+    box-shadow: 0 0 0 4px rgb(var(--c-warning) / 0.35);
   }
 }
 
@@ -80,5 +80,18 @@ $first-after: 6s;
   .donate-nudge,
   .donate-nudge .donate-icon {
     animation: none;
+  }
+}
+
+/* Narrow windows: the support button keeps its icon, its label stays for screen readers and in the tooltip, so the
+   status bar keeps one row down to the minimum window. */
+@media (max-width: 1279px) {
+  .action-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

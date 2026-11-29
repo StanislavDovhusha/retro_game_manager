@@ -3,7 +3,10 @@ import '../helpers/desktop.ts';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
+import fs from 'node:fs/promises';
 import { coreDirFromConfig, setEmulatorHost, setEmulatorSpawner } from '../../src/services/emulatorService.ts';
+import { setOpenFilesProbe } from '../../src/services/emulator/emulatorTemp.ts';
+import { dataPaths } from '../../src/utils/dataPaths.ts';
 import { write } from '../helpers/fs.ts';
 import { startApi } from '../helpers/server.ts';
 
@@ -15,7 +18,8 @@ const p = (...parts: string[]): string => path.join(sd, ...parts);
 
 await write(p('GBA', 'Mario.gba'), 'rom');
 await write(p('SFC', 'Zelda.sfc'), 'rom');
-await write(p('PS', 'Disc.img'), 'img');
+await write(p('PS', 'Disc.img'), 'img'); // 3 bytes: no sector size fits
+await fs.writeFile(p('PS', 'Final Fantasy - VII (Disc 1).img'), Buffer.alloc(2352 * 10));
 await write(p('PS', 'Other.cue'), 'cue');
 await write(p('MAME', 'pacman.zip'), 'zip');
 assert.equal((await api('PUT', '/api/sd/root', { body: { root: sd } })).status, 200);
@@ -27,7 +31,7 @@ interface Status {
   source: string | null;
   downloadUrl: string;
   settingsError: string | null;
-  game: { launchable: boolean; reason: string | null; note: string | null; core: string | null } | null;
+  game: { launchable: boolean; reason: string | null; note: string | null; core: string | null; prepares: boolean } | null;
 }
 const status = async (rel?: string): Promise<Status> => {
   const res = await api('GET', `/api/emulator${rel ? `?rel=${encodeURIComponent(rel)}` : ''}`);
@@ -39,8 +43,10 @@ const platform = async (name: string): Promise<void> => {
 };
 
 const launched: string[][] = [];
-setEmulatorSpawner(async (command, args) => {
+const cwds: (string | undefined)[] = [];
+setEmulatorSpawner(async (command, args, options) => {
   launched.push([command, ...args]);
+  cwds.push(options?.cwd);
 });
 const linux = (): void => setEmulatorHost({ os: 'linux', home, env: { PATH: bin }, findApp: async () => null });
 
@@ -64,7 +70,7 @@ test('RetroArch in PATH with an installed core: the game starts with -L <core> "
   const result = await status('Mario.gba');
   assert.equal(result.path, path.join(bin, 'retroarch'));
   assert.equal(result.source, 'auto');
-  assert.deepEqual(result.game, { launchable: true, reason: null, note: null, core: 'mgba' });
+  assert.deepEqual(result.game, { launchable: true, reason: null, note: null, core: 'mgba', prepares: false });
 
   launched.length = 0;
   const res = await api('POST', '/api/emulator/launch', { body: { rel: 'Mario.gba' } });
@@ -94,7 +100,7 @@ test('the cores folder of retroarch.cfg is used (":" — the program folder, "~"
   await write(path.join(home, 'custom-cores', 'snes9x_libretro.so'), 'core');
   linux();
   await platform('SFC');
-  assert.deepEqual((await status('Zelda.sfc')).game, { launchable: true, reason: null, note: null, core: 'snes9x' });
+  assert.deepEqual((await status('Zelda.sfc')).game, { launchable: true, reason: null, note: null, core: 'snes9x', prepares: false });
 });
 
 test('macOS: OpenEmu found by its bundle id starts with open -a; unsupported platforms and formats are explained', async () => {
@@ -112,23 +118,54 @@ test('macOS: OpenEmu found by its bundle id starts with open -a; unsupported pla
   assert.equal(result.emulator, 'OpenEmu');
   assert.equal(result.downloadUrl, 'https://openemu.org');
   assert.equal(result.path, app);
-  assert.deepEqual(result.game, { launchable: true, reason: null, note: null, core: null });
+  assert.deepEqual(result.game, { launchable: true, reason: null, note: null, core: null, prepares: false });
   launched.length = 0;
   assert.equal((await api('POST', '/api/emulator/launch', { body: { rel: 'Mario.gba' } })).status, 200);
   assert.deepEqual(launched, [['open', '-a', app, p('GBA', 'Mario.gba')]]);
 
   await platform('PS');
-  const img = await status('Disc.img');
-  assert.equal(img.game?.launchable, false);
-  assert.match(img.game?.reason ?? '', /\.img.*\.cue/);
-  assert.equal(img.game?.note, 'Support for .img files is coming in a future release.', 'a second, separate line');
-  assert.doesNotMatch(img.game?.reason ?? '', /future release/);
+  // A .img whose size fits no sector size cannot become a disc: the reason says so, nothing about a future release.
+  const odd = await status('Disc.img');
+  assert.equal(odd.game?.launchable, false);
+  assert.match(odd.game?.reason ?? '', /Unsupported image format/);
+  assert.equal(odd.game?.note, null);
+  assert.equal((await api('POST', '/api/emulator/launch', { body: { rel: 'Disc.img' } })).status, 400);
   assert.equal((await status('Other.cue')).game?.launchable, true);
+
+  // A PlayStation .img: launchable, prepared first; OpenEmu opens the .cue made in temp/emulator, from its folder.
+  const rel = 'Final Fantasy - VII (Disc 1).img';
+  const img = await status(rel);
+  assert.deepEqual(img.game, { launchable: true, reason: null, note: null, core: null, prepares: true });
+  launched.length = 0;
+  cwds.length = 0;
+  const res = await api('POST', '/api/emulator/launch', { body: { rel } });
+  assert.equal(res.status, 200, res.text);
+  const cue = launched[0]?.[3] ?? '';
+  assert.deepEqual(launched[0]?.slice(0, 3), ['open', '-a', app]);
+  assert.ok(cue.startsWith(dataPaths.emulatorTemp + path.sep), `the .cue is in temp/emulator: ${cue}`);
+  assert.equal(path.basename(cue), 'Final Fantasy - VII (Disc 1).cue');
+  assert.equal(cwds[0], path.dirname(cue), 'started from the folder of the game');
+  assert.match(await fs.readFile(cue, 'utf8'), /^FILE "Final Fantasy - VII \(Disc 1\)\.bin" BINARY\r\n {2}TRACK 01 MODE2\/2352/);
+  assert.equal(await fs.readlink(path.join(path.dirname(cue), 'Final Fantasy - VII (Disc 1).bin')), p('PS', rel));
+  // The second launch reuses the folder.
+  await api('POST', '/api/emulator/launch', { body: { rel } });
+  assert.equal(launched[1]?.[3], cue);
+  assert.deepEqual((await api('GET', '/api/emulator/progress')).body, { preparing: false, percent: null });
+
+  // The settings: the size of the prepared games, and "Clear" (nothing runs: the probe says no file is open).
+  const cache = (await api('GET', '/api/emulator/cache')).body as { bytes: number; games: number };
+  assert.equal(cache.games, 1);
+  setOpenFilesProbe(async () => []);
+  const cleared = (await api('POST', '/api/emulator/cache/clear', { body: {} })).body as { removed: number; kept: number };
+  setOpenFilesProbe(null);
+  assert.equal(cleared.removed, 1);
+  assert.equal(cleared.kept, 0);
+  assert.deepEqual((await api('GET', '/api/emulator/cache')).body, { bytes: 0, games: 0 });
 
   await platform('MAME');
   const mame = (await status('pacman.zip')).game;
   assert.match(mame?.reason ?? '', /OpenEmu does not support MAME/);
-  assert.equal(mame?.note, null, 'only planned formats get the note');
+  assert.equal(mame?.note, null);
 });
 
 test('the emulator chosen in the settings wins; a path that does not exist is refused', async () => {

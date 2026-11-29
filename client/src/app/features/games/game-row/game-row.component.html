@@ -1,5 +1,5 @@
-<div role="row" [attr.aria-selected]="selected()" (click)="rowSelect.emit(game().rel)" [style.grid-template-columns]="gridTemplate()"
-  class="grid h-full cursor-pointer items-center gap-x-2 px-2 border-b border-shell-200/70 dark:border-shell-800/70 {{ tone() }}">
+<div role="row" [attr.id]="rowId()" [attr.aria-selected]="selected()" (click)="rowSelect.emit(game().rel)" [style.grid-template-columns]="gridTemplate()"
+  class="grid h-full cursor-pointer items-center gap-x-2 px-2 border-b border-line/70 {{ tone() }}">
   <span class="flex justify-center" (click)="$event.stopPropagation()">
     <input type="checkbox" [checked]="checked()" (change)="noop()" (click)="checkClick.emit($event)"
       [attr.aria-label]="'gameList.selectRow' | translate: { title: game().title }" />
@@ -7,22 +7,26 @@
 
   <!-- Game title (editable) -->
   <div class="group flex min-w-0 items-center gap-2.5">
-    <app-game-thumb [rel]="game().rel" [hasImage]="game().hasImage" [version]="version()" [size]="34" />
+    @if (coverPending()) {
+      <span class="cover-looking" role="img" [appTooltip]="'gameCard.coverLooking' | translate" [attr.aria-label]="'gameCard.coverLooking' | translate"><app-spinner size="sm" /></span>
+    } @else {
+      <app-game-thumb [rel]="game().rel" [hasImage]="game().hasImage" [version]="version()" [size]="34" />
+    }
     @if (editingField() === 'name') {
       <app-inline-input class="min-w-0 flex-1" [latin]="true" [value]="edit()?.draft ?? ''" [label]="labelKey('name') | translate" [hint]="hintKey('name') | translate"
         [error]="edit()?.error ?? null" [saving]="edit()?.saving ?? false" (draftChange)="editDraft.emit($event)"
         (commit)="editCommit.emit($event)" (cancel)="editCancel.emit()" />
     } @else {
-      <span class="min-w-0 flex-1 truncate font-medium" [title]="game().title" (dblclick)="begin('name', $event)"><app-highlight [text]="game().title" [query]="nameQuery()" /></span>
+      <span class="min-w-0 flex-1 truncate font-medium" [appTooltip]="game().title" (dblclick)="begin('name', $event)"><app-highlight [text]="game().title" [query]="nameQuery()" /></span>
       @if (unsupportedTitle()) {
         <!-- An old title in another alphabet: it is kept, but the game has to be renamed before it can be edited. -->
-        <span class="unsupported-title shrink-0 text-amber-600 dark:text-amber-400" role="img" tabindex="0"
-          [title]="'gameList.unsupportedTitle' | translate" [attr.aria-label]="'gameList.unsupportedTitle' | translate"><app-icon name="alert" [size]="14" /></span>
+        <span class="unsupported-title shrink-0 text-warning" role="img" tabindex="0"
+          [appTooltip]="'gameList.unsupportedTitle' | translate" [attr.aria-label]="'gameList.unsupportedTitle' | translate"><app-icon name="alert" size="sm" /></span>
       }
       @if (editable()) {
         <button type="button" class="edit-button" (click)="begin('name', $event)"
           [attr.aria-label]="'inlineEdit.edit' | translate: { field: (labelKey('name') | translate) }"
-          [title]="'inlineEdit.edit' | translate: { field: (labelKey('name') | translate) }"><app-icon name="pencil" [size]="12" /></button>
+          [appTooltip]="'inlineEdit.edit' | translate: { field: (labelKey('name') | translate) }"><app-icon name="pencil" size="xs" /></button>
       }
     }
   </div>
@@ -34,22 +38,21 @@
         [hint]="hintKey('tags') | translate" [error]="edit()?.error ?? null" [saving]="edit()?.saving ?? false"
         (draftChange)="editDraft.emit($event)" (commit)="editCommit.emit($event)" (cancel)="editCancel.emit()" />
     } @else {
-      <div class="flex min-w-0 flex-1 items-center gap-1 overflow-hidden" [title]="tagsText()" (dblclick)="begin('tags', $event)">
+      <div class="tags-fade flex min-w-0 flex-1 items-center gap-1 overflow-hidden" [appTooltip]="tagsText()" (dblclick)="begin('tags', $event)">
         @for (tag of game().tags; track tag) {
-          <span class="badge shrink-0"><app-highlight [text]="tag" [query]="tagsQuery()" /></span>
+          <app-badge class="shrink-0"><app-highlight [text]="tag" [query]="tagsQuery()" /></app-badge>
         } @empty {
-          <span class="muted text-xs">{{ 'gameList.noTags' | translate }}</span>
+          <span class="text-fg-secondary text-xs">{{ 'gameList.noTags' | translate }}</span>
         }
       </div>
       @if (editable()) {
         <button type="button" class="edit-button" (click)="begin('tags', $event)"
           [attr.aria-label]="'inlineEdit.edit' | translate: { field: (labelKey('tags') | translate) }"
-          [title]="'inlineEdit.edit' | translate: { field: (labelKey('tags') | translate) }"><app-icon name="pencil" [size]="12" /></button>
+          [appTooltip]="'inlineEdit.edit' | translate: { field: (labelKey('tags') | translate) }"><app-icon name="pencil" size="xs" /></button>
       }
     }
   </div>
   
-  <span class="muted truncate font-mono text-xs" [title]="game().rel"><app-highlight [text]="game().rel" [query]="pathQuery()" /></span>
   <span class="text-right tabular-nums">{{ fmt.size(game().size) }}</span>
 
   <!-- Short name from the CSV (editable) -->
@@ -61,22 +64,23 @@
     } @else {
       <div class="min-w-0 flex-1" (dblclick)="begin('short', $event)">
         @if (!csvReady()) {
-          <span class="muted inline-flex items-center gap-1"><app-icon name="minus" [size]="13" /> {{ 'gameList.noData' | translate }}</span>
+          <span class="text-fg-secondary inline-flex items-center gap-1"><app-icon name="minus" size="sm" /> {{ 'gameList.noData' | translate }}</span>
         } @else if (!game().inCsv) {
-          <span class="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400"><app-icon name="x" [size]="13" /> {{ 'gameList.notInCsv' | translate }}</span>
+          <span class="inline-flex items-center gap-1 text-warning"><app-icon name="x" size="sm" /> {{ 'gameList.notInCsv' | translate }}</span>
         } @else {
-          <span class="inline-flex min-w-0 max-w-full items-center gap-1 text-emerald-600 dark:text-emerald-400" [title]="csvTitle()">
-            <app-icon name="check" [size]="13" />
-            <span class="truncate font-mono text-xs {{ game().csvShort ? 'text-shell-700 dark:text-shell-200' : 'muted' }}">{{ game().csvShort || ('gameList.empty' | translate) }}</span>
+          <span class="inline-flex min-w-0 max-w-full items-center gap-1 text-success" [appTooltip]="csvTitle()">
+            <app-icon name="check" size="sm" />
+            <span class="truncate font-mono text-xs {{ game().csvShort ? 'text-fg' : 'text-fg-secondary' }}">{{ game().csvShort || ('gameList.empty' | translate) }}</span>
           </span>
         }
       </div>
       @if (editable()) {
         <button type="button" class="edit-button" (click)="begin('short', $event)"
           [attr.aria-label]="'inlineEdit.edit' | translate: { field: (labelKey('short') | translate) }"
-          [title]="'inlineEdit.edit' | translate: { field: (labelKey('short') | translate) }"><app-icon name="pencil" [size]="12" /></button>
+          [appTooltip]="'inlineEdit.edit' | translate: { field: (labelKey('short') | translate) }"><app-icon name="pencil" size="xs" /></button>
       }
     }
   </div>
 
+  <span class="text-fg-secondary truncate font-mono text-xs" [appTooltip]="game().rel"><app-highlight [text]="game().rel" [query]="pathQuery()" /></span>
 </div>

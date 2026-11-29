@@ -48,14 +48,15 @@
     "titleHint": "파일 이름에서 자동으로 채워지며, 바꿀 수 있어요. 제목은 중복되면 안 돼요.",
     "titleLabel": "게임 제목",
     "titlePipe": "제목에는 ‘|’ 문자를 쓸 수 없어요. 게임기가 게임 목록의 항목을 구분하는 데 쓰는 문자예요.",
-    "titlePlaceholder": "예: The Legend of Zelda",
+    "titlePlaceholder": "예: Crystal Quest II",
     "cloneCdTarget": "CloneCD 세트의 .img 저장 이름:",
     "ecmTarget": "ECM 압축 파일을 풀 위치:",
     "compressZip": ".zip으로 압축",
     "compressZipHint": "게임 파일을 게임 이름으로 된 압축 파일에 담아요. 압축 파일 안의 파일 이름은 그대로 유지돼요.",
     "zipAlready": "이미 ZIP 압축 파일이라 압축할 필요가 없어요.",
     "zipTarget": "압축 파일 이름:",
-    "zipInside": "안에 들어갈 파일:"
+    "zipInside": "안에 들어갈 파일:",
+    "legalNote": "합법적으로 소유한 게임과 BIOS 파일만 사용하세요."
   },
   "buttons": {
     "add": "추가",
@@ -156,7 +157,7 @@
     },
     "dev": {
       "1": "후원 한 번마다 프로젝트 개발 속도가 +1 올라가요.",
-      "2": "프로젝트의 레벨 업을 도와주세요. 다음 스테이지에서 새로운 기능이 기다리고 있어요.",
+      "2": "프로젝트의 레벨업을 도와주세요. 작은 응원도 큰 힘이 됩니다.",
       "3": "버그는 후원을 무서워해요. 후원 한 번이 코드와 벌이는 보스전 한 판의 자금이 돼요.",
       "4": "진행 상황 저장 중… 여러분의 후원이 이 프로젝트를 게임 오버에서 지켜 줘요."
     },
@@ -180,6 +181,11 @@
     "server": "서버 오류({{status}})",
     "upload": "업로드 오류({{status}})"
   },
+  "findCover": {
+    "confirm": "커버 찾기",
+    "text": "온라인에서 ‘{{title}}’의 커버를 찾으면 지금 커버를 바꿔요.",
+    "title": "온라인에서 커버를 찾을까요?"
+  },
   "fields": {
     "shortName": "짧은 이름"
   },
@@ -194,7 +200,10 @@
       "deleteImage": "이미지 삭제",
       "play": "에뮬레이터에서 플레이",
       "rename": "게임 이름 바꾸기",
-      "replaceImage": "이미지 바꾸기"
+      "replaceImage": "이미지 바꾸기",
+      "preparing": "준비 중…",
+      "preparingPercent": "준비 중… {{percent}}%",
+      "findCover": "온라인에서 커버 찾기"
     },
     "coverAlt": "커버: {{title}}",
     "csv": {
@@ -225,7 +234,9 @@
       "auto": "자동으로 찾음",
       "manual": "직접 선택함",
       "none": "없음"
-    }
+    },
+    "coverLooking": "커버를 찾는 중…",
+    "findCoverHint": "OpenVGDB 데이터베이스에서 이 게임의 커버를 찾아요"
   },
   "gameList": {
     "ascending": "오름차순",
@@ -243,6 +254,7 @@
     "empty": "(비어 있음)",
     "entryWithoutTitles": "제목이 없는 항목",
     "folder": "폴더:",
+    "gridLabel": "게임",
     "hiddenByFilter": " (필터로 숨겨짐: {{count}})",
     "noData": "데이터 없음",
     "noGames": "게임을 찾지 못했어요. 필터를 바꾸거나 다른 폴더를 선택해 주세요.",
@@ -255,8 +267,28 @@
     "selected": "선택됨:",
     "showAll": "모두 보기",
     "sort": "정렬",
+    "sortBy": "정렬 기준",
+    "sortFields": {
+      "csv": "CSV 항목",
+      "name": "제목",
+      "size": "크기"
+    },
     "sortTitle": "정렬: {{direction}} — 클릭하면 바뀌어요",
-    "unsupportedTitle": "제목에 지원하지 않는 문자가 있어요. 게임 이름을 바꿔 주세요."
+    "tileSize": "타일 크기",
+    "tileSizes": {
+      "huge": "아주 크게",
+      "large": "크게",
+      "medium": "보통",
+      "small": "작게"
+    },
+    "unsupportedTitle": "제목에 지원하지 않는 문자가 있어요. 게임 이름을 바꿔 주세요.",
+    "view": {
+      "grid": "타일",
+      "gridHint": "타일: 커버를 격자로 표시",
+      "label": "보기",
+      "list": "목록",
+      "listHint": "목록: 열이 있는 표"
+    }
   },
   "gameThumb": {
     "noImage": "이미지 없음"
@@ -393,6 +425,11 @@
     "title": "게임 이름 바꾸기",
     "willBeRenamed": "이름이 바뀔 항목"
   },
+  "replaceImage": {
+    "confirm": "새 이미지 고르기",
+    "text": "‘{{title}}’의 현재 커버가 삭제되고 다음에 고르는 이미지로 바뀌어요. 되돌릴 수 없어요.",
+    "title": "커버를 바꿀까요?"
+  },
   "sdCard": {
     "choosePlatform": "— 플랫폼 선택 —",
     "contents": "카드 내용",
@@ -416,7 +453,11 @@
     "about": {
       "license": "라이선스:",
       "source": "소스 코드:",
-      "title": "정보"
+      "title": "정보",
+      "thirdParty": "타사 라이선스",
+      "warranty": "이 프로그램은 어떠한 보증도 없이 제공됩니다. 자유 소프트웨어이며, 라이선스 조건에 따라 재배포할 수 있습니다.",
+      "legalCopies": "합법적으로 소유한 게임과 BIOS 파일만 사용하세요.",
+      "trademarks": "이 프로젝트는 어떤 콘솔 제조사와도 제휴하지 않았으며 승인이나 후원을 받지 않았습니다. 모든 상표는 해당 소유자에게 있습니다."
     },
     "columns": {
       "auto": {
@@ -452,6 +493,20 @@
       "label": "게임기 모델",
       "title": "게임기"
     },
+    "appearance": {
+      "dark": "어둡게",
+      "hint": "‘시스템과 같게’는 컴퓨터의 밝은 모드나 어두운 모드를 따라가요. 위쪽 막대의 해 / 달 버튼으로 밝은 테마와 어두운 테마를 바꿀 수 있어요.",
+      "light": "밝게",
+      "system": "시스템과 같게",
+      "theme": "테마",
+      "title": "모양"
+    },
+    "covers": {
+      "autoDownload": "커버 자동으로 내려받기",
+      "hint": "이미지 없이 게임을 추가하면 OpenVGDB 데이터베이스에서 커버를 찾고(파일 해시, 디스크 시리얼 번호, 파일 이름 순), 데이터베이스가 가리키는 사이트에서 내려받아요. 찾지 못하면 플랫폼 색으로 커버를 그려요. 데이터베이스(약 40MB)는 처음 쓸 때 앱 데이터 폴더로 내려받고, 일주일에 한 번 업데이트를 확인해요.",
+      "title": "커버",
+      "notice": "커버와 스크린샷은 앱에 포함되어 있지 않습니다. 사용자의 명령에 따라 외부 출처(예: libretro-thumbnails)에서 다운로드되며 사용자의 기기에만 저장됩니다. 이미지에 대한 권리는 해당 권리자에게 있습니다. 검색 시 게임 이름이 이 사이트들로 전송됩니다. 원하지 않으면 끄세요."
+    },
     "donate": {
       "title": "후원 안내 창",
       "autoShow": "게임 작업(추가, 삭제, 편집) 후에 가끔 후원 안내 창을 자동으로 표시"
@@ -462,7 +517,9 @@
       "hint": "비워 두면 {{emulator}}를 자동으로 찾아요. 다른 곳에 설치했다면 여기에서 지정해 주세요.",
       "label": "에뮬레이터 경로({{emulator}})",
       "placeholder": "자동으로 찾아요",
-      "title": "에뮬레이터"
+      "title": "에뮬레이터",
+      "cache": "준비된 디스크: {{count}}개, {{size}}",
+      "cacheHint": "PlayStation .img 디스크는 앱의 데이터 폴더에서 OpenEmu용으로 준비돼요: .cue 파일과 카드에 있는 이미지로 가는 링크(링크를 만들 수 없을 때만 복사). 24시간 동안 쓰지 않은 폴더는 삭제되고, 전체 크기는 5GB를 넘지 않아요."
     },
     "extensions": {
       "hint": "쉼표로 구분해요. 목록이 비어 있으면 이미지를 제외한 모든 파일이 대상이에요.",
@@ -615,7 +672,12 @@
     "syncCsvCreated": "CSV 파일을 만들었어요",
     "syncTagsColumn": "태그 열을 추가했어요({{count}}개 행)",
     "sdRootUnavailable": "이전에 선택한 SD 카드를 사용할 수 없어요. 다시 선택해 주세요.",
-    "sdRootMacAccess": " 시스템 설정 → 개인정보 보호 및 보안 → 파일 및 폴더에서 접근을 허용해 주세요."
+    "sdRootMacAccess": " 시스템 설정 → 개인정보 보호 및 보안 → 파일 및 폴더에서 접근을 허용해 주세요.",
+    "emulatorCacheCleared": "준비된 파일을 지웠어요: {{count}}개 삭제, {{size}} 확보.",
+    "emulatorCacheKept": " {{count}}개는 남겼어요: 게임이 실행 중이에요.",
+    "coverFound": "온라인에서 ‘{{title}}’의 커버를 찾았어요.",
+    "coverNotFound": "온라인에서 ‘{{title}}’의 커버를 찾지 못했어요.",
+    "gameAddedCoverLookup": " 온라인에서 커버를 찾는 중…"
   },
   "tour": {
     "back": "이전",
@@ -647,6 +709,10 @@
       "search": {
         "text": "검색란은 카드의 모든 플랫폼 폴더에서 제목, 짧은 이름, 파일 이름, 태그를 찾아요. ↑ / ↓로 결과를 고르고, Enter를 누르면 해당 플랫폼이 열리면서 게임이 선택돼요.",
         "title": "모든 플랫폼에서 검색하기"
+      },
+      "viewMode": {
+        "text": "여기서 표와 커버 타일 보기를 전환해요. 선택한 보기는 기억돼요. 타일 보기에서는 슬라이더로 크기를, 옆의 목록으로 정렬 순서를 바꿔요. 타일을 클릭하거나 Enter를 누르면 ‘상세 정보’에서 열리고, 거기서 제목, 짧은 이름, 태그를 편집해요. 화살표 키로 게임 사이를 이동하고, Delete로 선택한 게임을 삭제해요.",
+        "title": "목록 또는 타일"
       }
     },
     "waitingForCard": "SD 카드를 선택하면 둘러보기가 이어져요."

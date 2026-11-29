@@ -1,0 +1,184 @@
+/*
+ * Design tokens: the only place where colors, spacing, type, radii, shadows, motion and layers are defined.
+ * Components use them through Tailwind utilities (tailwind.config.js maps every scale to these variables) or
+ * directly as var(--…) in their .scss files. Never write a raw color, size or duration in a component.
+ *
+ * Colors are stored as RGB channels ("37 42 54") so Tailwind can add opacity: `bg-accent/15`.
+ * The light theme is the default; `.dark` on <html> switches to the dark one (SettingsStore sets it from the
+ * `theme` setting: light, dark or system — the latter follows `prefers-color-scheme`).
+ *
+ * Contrast (WCAG 2.1, checked by tests/unit/designTokens.test.ts): text ≥ 4.5:1 and icons / control borders ≥ 3:1 against every
+ * surface they are used on, in both themes.
+ */
+
+:root {
+  /* ── Primitive palette (not used by components directly) ─────────────────────────────── */
+  /* Neutral: the console's shell (light) and screen (dark). */
+  --shell-50: 244 245 247;
+  --shell-100: 236 238 242;
+  --shell-200: 221 224 231;
+  --shell-300: 198 202 212;
+  --shell-400: 154 161 177;
+  --shell-500: 111 119 138;
+  --shell-600: 81 88 105;
+  --shell-700: 58 64 80;
+  --shell-800: 37 42 54;
+  --shell-900: 24 27 36;
+  --shell-950: 16 18 24;
+  /* Accent: the colour of the A/B buttons. */
+  --pink-300: 234 115 153;
+  --pink-400: 224 81 127;
+  --pink-500: 207 47 98;
+  --pink-600: 176 34 83;
+  --pink-700: 143 27 68;
+  /* Status and focus. */
+  --red-300: 252 165 165;
+  --red-600: 220 38 38;
+  --red-700: 185 28 28;
+  --amber-400: 251 191 36;
+  --amber-800: 146 64 14;
+  --emerald-400: 52 211 153;
+  --emerald-700: 4 120 87;
+  --blue-400: 96 165 250;
+  --blue-600: 37 99 235;
+  --white: 255 255 255;
+  --black: 0 0 0;
+
+  /* ── Spacing: a 4 px scale ──────────────────────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ── Typography ─────────────────────────────────────────────────────────────────────── */
+  --font-sans: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: 'Cascadia Mono', ui-monospace, Menlo, Consolas, 'Hiragino Sans', 'Yu Gothic UI', 'Microsoft YaHei UI', 'PingFang SC',
+    'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK JP', monospace;
+  /* Six sizes: micro (tags, counters), caption (labels, hints), body, emphasis, title, heading. */
+  --text-2xs: 11px;
+  --leading-2xs: 16px;
+  --text-xs: 12px;
+  --leading-xs: 16px;
+  --text-sm: 13px;
+  --leading-sm: 20px;
+  --text-md: 14px;
+  --leading-md: 20px;
+  --text-lg: 16px;
+  --leading-lg: 24px;
+  --text-xl: 20px;
+  --leading-xl: 28px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ── Shape ──────────────────────────────────────────────────────────────────────────── */
+  --radius-sm: 4px; /* badges, small chips, thumbnails */
+  --radius-md: 6px; /* buttons, fields, menus */
+  --radius-lg: 8px; /* cards, panels inside a page, tiles */
+  --radius-xl: 12px; /* dialogs, popovers */
+  --radius-full: 9999px;
+
+  /* ── Icons: one set (icons.ts), five sizes ─────────────────────────────────────────── */
+  --icon-xs: 12px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --icon-xl: 24px;
+  --icon-2xl: 40px;
+
+  /* ── Motion ─────────────────────────────────────────────────────────────────────────── */
+  --duration-fast: 120ms; /* hover, colour changes */
+  --duration-base: 200ms; /* small movements, fades */
+  --duration-slow: 300ms; /* dialogs, panels */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* entering */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1); /* leaving */
+
+  /* ── Layers ─────────────────────────────────────────────────────────────────────────── */
+  --z-sticky: 10; /* sticky table headers */
+  --z-dropdown: 20; /* menus, search results */
+  --z-drawer: 30; /* log panel, side tabs */
+  --z-modal: 40; /* dialogs and their backdrop */
+  --z-tour: 45; /* the start-up tour: above dialogs, below the notifications */
+  --z-toast: 50; /* notifications */
+  --z-tooltip: 60; /* notes that must stay above dialogs */
+
+  /* ── Semantic colours: light theme ──────────────────────────────────────────────────── */
+  color-scheme: light;
+  --c-app: var(--shell-100); /* the window background */
+  --c-surface: var(--white); /* panels, cards, dialogs */
+  --c-canvas: var(--shell-50); /* the work area in the middle: the game list, the platform cards */
+  --c-sunken: var(--shell-100); /* inset areas inside a surface */
+  --c-tint: var(--shell-100); /* a light tint over a surface: hovered rows, ghost buttons, chips */
+  --c-strong: var(--shell-200); /* placeholders, pressed state, scrollbar */
+  --c-control: var(--white); /* secondary buttons */
+  --c-control-hover: var(--shell-100);
+  --c-field: var(--white); /* text fields, selects */
+  --c-fg: var(--shell-800); /* main text */
+  --c-fg-strong: var(--shell-900); /* headings */
+  --c-fg-secondary: 89 96 115; /* labels, hints, secondary text: 5.4:1 on --c-sunken */
+  --c-fg-subtle: 118 125 144; /* icons, placeholders of pictures (not text): 3.1:1 on --c-strong */
+  --c-line: var(--shell-200); /* dividers and card borders (decorative) */
+  --c-control-border: 128 135 154; /* borders that identify a control: 3.1:1 on --c-sunken */
+  --c-accent: var(--pink-500); /* primary fill: white text 5:1 */
+  --c-accent-hover: var(--pink-600);
+  --c-accent-text: var(--pink-600); /* links and accent text: 5.6:1 on --c-sunken */
+  --c-on-accent: var(--white);
+  --c-danger: var(--red-700); /* danger text and outlines */
+  --c-danger-solid: var(--red-700); /* destructive confirmation fill: white text 6.5:1 */
+  --c-danger-solid-hover: var(--red-600);
+  --c-warning: var(--amber-800);
+  --c-success: var(--emerald-700);
+  --c-focus: var(--blue-600);
+  --c-backdrop: var(--black);
+  --shadow-sm: 0 1px 2px rgb(var(--black) / 0.08);
+  --shadow-md: 0 4px 12px rgb(var(--black) / 0.12);
+  --shadow-lg: 0 12px 32px rgb(var(--black) / 0.18);
+}
+
+/* ── Semantic colours: dark theme ─────────────────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+  --c-app: var(--shell-950);
+  --c-surface: var(--shell-900);
+  --c-canvas: var(--shell-950);
+  --c-sunken: var(--shell-950);
+  --c-tint: var(--shell-800);
+  --c-strong: var(--shell-800);
+  --c-control: var(--shell-800);
+  --c-control-hover: var(--shell-700);
+  --c-field: var(--shell-950);
+  --c-fg: var(--shell-200);
+  --c-fg-strong: var(--shell-100);
+  --c-fg-secondary: var(--shell-400); /* 5.5:1 on --c-tint */
+  --c-fg-subtle: 133 140 158; /* 4.3:1 on --c-strong */
+  --c-line: var(--shell-800);
+  --c-control-border: var(--shell-500); /* 3.2:1 on --c-control */
+  --c-accent: var(--pink-600); /* white text 6.6:1 */
+  --c-accent-hover: var(--pink-500);
+  --c-accent-text: var(--pink-300); /* 4.7:1 on --c-tint */
+  --c-on-accent: var(--white);
+  --c-danger: var(--red-300);
+  --c-danger-solid: var(--red-700);
+  --c-danger-solid-hover: var(--red-600);
+  --c-warning: var(--amber-400);
+  --c-success: var(--emerald-400);
+  --c-focus: var(--blue-400);
+  --c-backdrop: var(--black);
+  --shadow-sm: 0 1px 2px rgb(var(--black) / 0.3);
+  --shadow-md: 0 6px 16px rgb(var(--black) / 0.35);
+  --shadow-lg: 0 12px 32px rgb(var(--black) / 0.45);
+}
+
+/* Less motion: every transition and animation that uses the duration tokens becomes instant. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

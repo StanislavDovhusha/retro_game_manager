@@ -8,6 +8,12 @@
   (confirmed)="actions.deleteChecked($event)" (cancelled)="dialogs.deleteMany.set(false)" />
 <app-delete-game-dialog *appPresent="dialogs.deleteRequest() as request" [request]="request" [csvReady]="view.csvReady()" [busy]="actions.busy()"
   (confirmed)="actions.deleteSelected($event)" (cancelled)="dialogs.deleteRequest.set(null)" />
+<app-confirm-dialog *appPresent="dialogs.replaceImage() && view.selected() as game" [heading]="'replaceImage.title' | translate"
+  [message]="'replaceImage.text' | translate: { title: game.title }" [confirmLabel]="'replaceImage.confirm' | translate" confirmIcon="image-plus"
+  (confirmed)="replaceImage()" (cancelled)="dialogs.replaceImage.set(false)" />
+<app-confirm-dialog *appPresent="dialogs.findCover() && view.selected() as game" [heading]="'findCover.title' | translate"
+  [message]="'findCover.text' | translate: { title: game.title }" [confirmLabel]="'findCover.confirm' | translate" confirmIcon="search"
+  [danger]="false" (confirmed)="findCover()" (cancelled)="dialogs.findCover.set(false)" />
 <app-tips-dialog *appPresent="dialogs.tips()" (closed)="dialogs.tips.set(false)" />
 
 <app-donate-popup *appPresent="donate.open()" (closed)="donate.close()" />

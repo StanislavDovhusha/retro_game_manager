@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import type { SearchGame } from '@shared/models';
 import { searchKey } from '@shared/search';
 import { HighlightComponent } from '../../../shared/components/highlight/highlight.component';
+import { BadgeComponent } from '../../../shared/ui/badge/badge.component';
 
 /**
  * One game found by the global search: the title, the platform (folder and full name) and the tags, with the query
@@ -10,7 +11,7 @@ import { HighlightComponent } from '../../../shared/components/highlight/highlig
  */
 @Component({
   selector: 'app-search-result',
-  imports: [HighlightComponent],
+  imports: [BadgeComponent, HighlightComponent],
   templateUrl: './search-result.component.html',
   styleUrl: './search-result.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

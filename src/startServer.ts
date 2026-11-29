@@ -6,6 +6,7 @@ import { t } from './i18n/index.ts';
 import { migrateBackupsInBackground } from './services/backupService.ts';
 import { journal, moveOldJournal } from './services/journalService.ts';
 import { initTemp } from './services/tempService.ts';
+import { scheduleEmulatorTempCleanup } from './services/emulator/emulatorTemp.ts';
 import { initStaging } from './services/uploadService.ts';
 import { errorMessage } from './utils/guards.ts';
 import { waitForIdle } from './utils/lock.ts';
@@ -91,11 +92,14 @@ export async function startServer({
   journal('info', t('Server started'));
   // Backups that older versions left on the card are moved to the data folder (in the background: a big card takes a while).
   void migrateBackupsInBackground();
+  // Games prepared for the emulator that were not used for a day (or do not fit the size limit) go now and every hour.
+  const stopEmulatorCleanup = scheduleEmulatorTempCleanup();
 
   let closing: Promise<void> | null = null;
   const close = ({ graceMs = 5_000, operationMs = 30_000 }: CloseOptions = {}): Promise<void> => {
     closing ??= (async () => {
       logger.info('Shutting down');
+      stopEmulatorCleanup();
       const stopped = new Promise<void>((resolve) => server.close(() => resolve())); // also resolves if it was not running
       server.closeIdleConnections();
       const cutter = setTimeout(() => server.closeAllConnections(), graceMs);

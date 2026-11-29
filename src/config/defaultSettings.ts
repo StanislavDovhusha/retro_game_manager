@@ -1,5 +1,5 @@
 import { DEFAULT_DEVICE_ID, deviceById } from '../services/devices/registry.ts';
-import { AUTO_LANG } from '../../shared/constants.ts';
+import { AUTO_LANG, DEFAULT_TILE_SIZE } from '../../shared/constants.ts';
 import { defaultDonate } from '../../shared/donate.ts';
 import type { Settings } from '../models/index.ts';
 
@@ -29,7 +29,7 @@ export const createDefaultSettings = (): Settings => {
     extensions: [...device.extensions],
     /** The emulator chosen by hand; empty — found automatically. */
     emulatorPath: '',
-    theme: 'dark',
+    theme: 'system',
     ui: {
       columnWidths: {},
       hiddenPanels: { left: false, games: false, right: false },
@@ -39,6 +39,12 @@ export const createDefaultSettings = (): Settings => {
       donate: defaultDonate(),
       compressZip: false,
       tourDone: false,
+      libraryView: 'list',
+      tileSize: DEFAULT_TILE_SIZE,
+    },
+    covers: {
+      // On by default: the cover of an added game is looked for in OpenVGDB first, a cover is drawn when none is found.
+      autoDownload: true,
     },
     updates: {
       checkOnStartup: true,

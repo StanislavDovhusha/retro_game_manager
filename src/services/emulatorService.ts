@@ -6,11 +6,22 @@ import { platformInfo } from '../../shared/devices.ts';
 import { deviceById } from './devices/registry.ts';
 import { config } from '../config/index.ts';
 import { t } from '../i18n/index.ts';
-import type { EmulatorGameCheck, EmulatorLaunchResponse, EmulatorStatusResponse, Settings } from '../models/index.ts';
-import { BadRequestError, ForbiddenError, InternalError } from '../utils/errors.ts';
+import type {
+  EmulatorCacheClearResponse,
+  EmulatorCacheResponse,
+  EmulatorGameCheck,
+  EmulatorLaunchResponse,
+  EmulatorProgressResponse,
+  EmulatorStatusResponse,
+  Settings,
+} from '../models/index.ts';
+import { AppError, BadRequestError, ForbiddenError, InternalError } from '../utils/errors.ts';
+import { dataPaths } from '../utils/dataPaths.ts';
 import { errorMessage } from '../utils/guards.ts';
 import { safeResolveExisting, statOrNull } from '../utils/paths.ts';
-import { EMULATORS, type EmulatorKind, coresFor, isPlannedFormat, supportedFormats } from './emulator/catalog.ts';
+import { EMULATORS, type EmulatorKind, coresFor, isPlannedFormat, needsPreparation, supportedFormats } from './emulator/catalog.ts';
+import { type DiscIo, prepareDisc, siblingCcd, trackMode } from './emulator/discImage.ts';
+import { clearEmulatorTemp, emulatorTempUsage } from './emulator/emulatorTemp.ts';
 import { journal } from './journalService.ts';
 import { getSettings } from './settingsService.ts';
 
@@ -22,6 +33,9 @@ import { getSettings } from './settingsService.ts';
  * Applications folders and by its bundle id (Spotlight); RetroArch in PATH and the usual install folders. For
  * RetroArch the core is chosen by the platform of the game and its format, among the cores that are installed.
  * The emulator runs as a separate process: the application does not wait for it.
+ *
+ * A PlayStation .img is not opened by OpenEmu: it is prepared first in `<data>/temp/emulator/<id>/` (a .cue and a
+ * link to the image, see emulator/discImage.ts) and OpenEmu opens the .cue from there.
  */
 
 // ── The computer (replaceable in tests) ────────────────────────────────────────────────────────────
@@ -37,7 +51,7 @@ export interface EmulatorHost {
 }
 
 /** Starts a program and resolves once it is running (or has finished well); rejects with what went wrong. */
-export type EmulatorSpawner = (command: string, args: string[]) => Promise<void>;
+export type EmulatorSpawner = (command: string, args: string[], options?: { cwd?: string }) => Promise<void>;
 
 function findAppBySpotlight(bundleId: string): Promise<string | null> {
   return new Promise((resolve) => {
@@ -63,9 +77,9 @@ const SETTLE_MS = 1500;
  * `open` that cannot open the file) is reported with its error output; one that is still running after a moment is
  * left alone.
  */
-export const systemSpawner: EmulatorSpawner = (command, args) =>
+export const systemSpawner: EmulatorSpawner = (command, args, options) =>
   new Promise((resolve, reject) => {
-    const child = spawn(command, args, { detached: true, stdio: ['ignore', 'ignore', 'pipe'], windowsHide: false });
+    const child = spawn(command, args, { cwd: options?.cwd, detached: true, stdio: ['ignore', 'ignore', 'pipe'], windowsHide: false });
     let stderr = '';
     let settled = false;
     const settle = (finish: () => void): void => {
@@ -88,6 +102,12 @@ export const systemSpawner: EmulatorSpawner = (command, args) =>
 
 let host: EmulatorHost = systemHost();
 let spawner: EmulatorSpawner = systemSpawner;
+let discIo: DiscIo | undefined;
+
+/** Tests: a different way to link and copy images while a disc is prepared; `null` brings the real one back. */
+export function setDiscIo(next: DiscIo | null): void {
+  discIo = next ?? undefined;
+}
 
 /** Tests: a different computer (operating system, home folder, PATH…); `null` brings the real one back. */
 export function setEmulatorHost(next: Partial<EmulatorHost> | null): void {
@@ -263,6 +283,7 @@ async function planGame(settings: Settings, rel: string, emulatorPath: string | 
     reason,
     note,
     core: null,
+    prepares: false,
     abs,
     coreFile: null,
   });
@@ -284,7 +305,22 @@ async function planGame(settings: Settings, rel: string, emulatorPath: string | 
       isPlannedFormat(kind, platform, ext) ? t('Support for .{ext} files is coming in a future release.', { ext }) : null,
     );
   }
-  if (kind === 'openemu') return { launchable: true, reason: null, note: null, core: null, abs, coreFile: null };
+  if (needsPreparation(kind, platform, ext)) {
+    // A CloneCD set next to the image is opened as it is; otherwise the size must fit a sector size for the .cue.
+    if (!(await siblingCcd(abs))) {
+      const size = (await statOrNull(abs))?.size ?? 0;
+      if (!trackMode(size)) {
+        return no(
+          t('Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes', {
+            file: path.basename(abs),
+            size,
+          }),
+        );
+      }
+    }
+    return { launchable: true, reason: null, note: null, core: null, prepares: true, abs, coreFile: null };
+  }
+  if (kind === 'openemu') return { launchable: true, reason: null, note: null, core: null, prepares: false, abs, coreFile: null };
 
   const wanted = coresFor(platform, ext);
   const core = await findCore(emulatorPath, wanted);
@@ -296,7 +332,7 @@ async function planGame(settings: Settings, rel: string, emulatorPath: string | 
       }),
     );
   }
-  return { launchable: true, reason: null, note: null, core: core.core, abs, coreFile: core.file };
+  return { launchable: true, reason: null, note: null, core: core.core, prepares: false, abs, coreFile: core.file };
 }
 
 // ── API ────────────────────────────────────────────────────────────
@@ -311,7 +347,7 @@ export async function emulatorStatus(rel?: string): Promise<EmulatorStatusRespon
   let game: EmulatorGameCheck | null = null;
   if (rel) {
     const plan = await planGame(settings, rel, found.path);
-    game = { launchable: plan.launchable, reason: plan.reason, note: plan.note, core: plan.core };
+    game = { launchable: plan.launchable, reason: plan.reason, note: plan.note, core: plan.core, prepares: plan.prepares };
   }
   return { ...base, enabled: true, path: found.path, source: found.source, settingsError: found.settingsError, game };
 }
@@ -326,14 +362,40 @@ export async function launchGame(rel: string): Promise<EmulatorLaunchResponse> {
   const plan = await planGame(settings, rel, found.path);
   if (!found.path || !plan.launchable) throw new BadRequestError(plan.reason ?? t('{emulator} is not installed', { emulator: name }));
 
+  // A PlayStation .img for OpenEmu: the .cue (or the CloneCD .ccd next to it) is made first, then opened from its folder.
+  let target = plan.abs;
+  let cwd: string | undefined;
+  if (plan.prepares) {
+    progress = { preparing: true, percent: null };
+    try {
+      const disc = await prepareDisc(plan.abs, {
+        root: dataPaths.emulatorTemp,
+        io: discIo,
+        onProgress: (fraction) => {
+          progress = { preparing: true, percent: Math.round(fraction * 100) };
+        },
+      });
+      target = disc.launchPath;
+      cwd = disc.dir ?? path.dirname(disc.launchPath);
+      if (!disc.reused) journal('info', t('Prepared for {emulator}: {rel}', { emulator: name, rel }));
+    } catch (err) {
+      const message = t('The game could not be prepared for {emulator}: {message}', { emulator: name, message: errorMessage(err) });
+      journal('error', message);
+      if (err instanceof AppError) throw err;
+      throw new InternalError(message, { expose: true, cause: err });
+    } finally {
+      progress = { preparing: false, percent: null };
+    }
+  }
+
   const [command, args] =
     kind === 'openemu'
       ? found.path.endsWith('.app')
-        ? ['open', ['-a', found.path, plan.abs]]
-        : [found.path, [plan.abs]]
-      : [found.path, ['-L', plan.coreFile ?? '', plan.abs]];
+        ? ['open', ['-a', found.path, target]]
+        : [found.path, [target]]
+      : [found.path, ['-L', plan.coreFile ?? '', target]];
   try {
-    await spawner(command, args);
+    await spawner(command, args, cwd ? { cwd } : undefined);
   } catch (err) {
     located = null; // the emulator may have been removed: look again next time
     const message = t('{emulator} could not be started: {message}', { emulator: name, message: errorMessage(err) });
@@ -342,4 +404,20 @@ export async function launchGame(rel: string): Promise<EmulatorLaunchResponse> {
   }
   journal('info', t('Started in {emulator}: {rel}', { emulator: name + (plan.core ? ` (${plan.core})` : ''), rel }));
   return { emulator: name, core: plan.core };
+}
+
+/** The preparation of a game (polled by the client while the button says "Preparing…"). */
+let progress: EmulatorProgressResponse = { preparing: false, percent: null };
+
+export const emulatorProgress = (): EmulatorProgressResponse => progress;
+
+/** The size of the games prepared for the emulator (the settings). */
+export async function emulatorCache(): Promise<EmulatorCacheResponse> {
+  return emulatorTempUsage();
+}
+
+/** "Clear" in the settings: the prepared games go, except the one that is running. */
+export async function clearEmulatorCache(): Promise<EmulatorCacheClearResponse> {
+  const result = await clearEmulatorTemp();
+  return { removed: result.removed.length, freedBytes: result.freedBytes, kept: result.keptGames, keptBytes: result.keptBytes };
 }

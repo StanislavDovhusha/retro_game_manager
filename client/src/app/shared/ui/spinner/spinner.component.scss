@@ -1,0 +1,24 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  animation: spinner-turn 0.8s linear infinite;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* No turning: a slow change of opacity still shows that the app is working. */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: spinner-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes spinner-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

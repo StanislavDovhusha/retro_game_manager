@@ -10,19 +10,19 @@
     <div class="dim"></div>
   }
 
-  <div #tip class="tip panel" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-text" [attr.data-side]="place().side"
+  <div #tip class="tip bg-surface border-line" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-text" [attr.data-side]="place().side"
     [style.left.px]="place().x" [style.top.px]="place().y" [class.tip-placed]="place().x > -10000" [class.tip-moving]="settled()">
     <div class="flex items-center justify-between gap-3">
-      <span class="badge tabular-nums">{{ tour.index() + 1 }} / {{ tour.steps.length }}</span>
-      <button type="button" class="muted text-xs underline-offset-2 hover:underline" (click)="tour.finish()">{{ 'tour.skip' | translate }}</button>
+      <app-badge class="tabular-nums" [mono]="false">{{ tour.index() + 1 }} / {{ tour.steps.length }}</app-badge>
+      <button type="button" class="text-fg-secondary text-xs underline-offset-2 hover:underline" (click)="tour.finish()">{{ 'tour.skip' | translate }}</button>
     </div>
     @let id = tour.step().id;
-    <h2 id="tour-title" class="mt-2 text-sm font-semibold">{{ 'tour.steps.' + id + '.title' | translate }}</h2>
+    <h2 id="tour-title" class="mt-2 text-md font-semibold">{{ 'tour.steps.' + id + '.title' | translate }}</h2>
     <p id="tour-text" class="mt-1 leading-relaxed">{{ 'tour.steps.' + id + '.text' | translate }}</p>
     <p class="sr-only" aria-live="polite">{{ 'tour.position' | translate: { current: tour.index() + 1, total: tour.steps.length } }}</p>
     <div class="mt-3 flex justify-end gap-2">
-      <button type="button" class="btn" (click)="tour.back()" [disabled]="tour.isFirst()">{{ 'tour.back' | translate }}</button>
-      <button #primary type="button" class="btn btn-primary" (click)="tour.next()">{{ (tour.isLast() ? 'tour.done' : 'tour.next') | translate }}</button>
+      <button appButton type="button" (click)="tour.back()" [disabled]="tour.isFirst()">{{ 'tour.back' | translate }}</button>
+      <button appButton variant="primary" #primary type="button" (click)="tour.next()">{{ (tour.isLast() ? 'tour.done' : 'tour.next') | translate }}</button>
     </div>
   </div>
 }

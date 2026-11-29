@@ -1,8 +1,11 @@
 import '../helpers/env.ts';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { RELEASES_URL, setUpdateFetcher } from '../../src/services/updateService.ts';
 import { startApi } from '../helpers/server.ts';
+
+const packageVersion = (JSON.parse(await readFile(new URL('../../package.json', import.meta.url), 'utf8')) as { version: string }).version;
 
 // GitHub is never asked for real here: every answer comes from this stub.
 interface Call {
@@ -51,14 +54,14 @@ test('switched off: the start does not ask GitHub', async () => {
 });
 
 test('a newer release: shown with its version, page and title; the request is the documented one', async () => {
-  answer = release('v1.0.1-rc.1');
+  answer = release('v9.0.1-rc.1');
   const status = await startup();
   assert.equal(status.check, 'checked');
-  assert.equal(status.current, '1.0.0', 'the version of package.json');
+  assert.equal(status.current, packageVersion, 'the version of package.json');
   assert.deepEqual(status.available, {
-    version: '1.0.1',
-    url: 'https://github.com/StanislavDovhusha/retro_game_manager/releases/tag/v1.0.1-rc.1',
-    name: 'Release v1.0.1-rc.1',
+    version: '9.0.1',
+    url: 'https://github.com/StanislavDovhusha/retro_game_manager/releases/tag/v9.0.1-rc.1',
+    name: 'Release v9.0.1-rc.1',
   });
   assert.equal(status.dismissed, false);
   assert.equal(calls.length, 1);
@@ -72,21 +75,21 @@ test('at most once a day on start: the stored result is used; "Check now" asks a
   const before = calls.length;
   const again = await startup();
   assert.equal(again.check, 'skipped');
-  assert.equal(again.available?.version, '1.0.1', 'the result of the last check is kept');
+  assert.equal(again.available?.version, '9.0.1', 'the result of the last check is kept');
   assert.equal(calls.length, before);
-  answer = release('v1.0.2');
+  answer = release('v9.0.2');
   const now = await checkNow();
   assert.equal(now.check, 'checked');
-  assert.equal(now.available?.version, '1.0.2');
+  assert.equal(now.available?.version, '9.0.2');
   assert.equal(calls.length, before + 1);
 });
 
 test('a closed notice stays closed for that version and comes back for a newer one', async () => {
-  await settings({ updates: { dismissedVersion: '1.0.2' } });
+  await settings({ updates: { dismissedVersion: '9.0.2' } });
   assert.equal((await startup()).dismissed, true);
-  answer = release('v1.0.10');
+  answer = release('v9.0.10');
   const newer = await checkNow();
-  assert.equal(newer.available?.version, '1.0.10', '1.0.10 is newer than 1.0.2 (semver, not strings)');
+  assert.equal(newer.available?.version, '9.0.10', '9.0.10 is newer than 9.0.2 (semver, not strings)');
   assert.equal(newer.dismissed, false);
   await settings({ updates: { dismissedVersion: 'garbage' } });
   assert.equal((await settings()).updates['dismissedVersion'], '', 'only a version can be stored as closed');
@@ -111,7 +114,7 @@ test('no releases yet (404): nothing to show', async () => {
 });
 
 test('limit (403, 429), server error, no connection: failed quietly, the last answer is kept', async () => {
-  answer = release('v1.0.5');
+  answer = release('v9.0.5');
   await checkNow();
   const { lastCheckAt } = (await settings()).updates;
   for (const fail of [
@@ -126,7 +129,7 @@ test('limit (403, 429), server error, no connection: failed quietly, the last an
     answer = fail;
     const status = await checkNow();
     assert.equal(status.check, 'failed');
-    assert.equal(status.available?.version, '1.0.5', 'the release found before is still known');
+    assert.equal(status.available?.version, '9.0.5', 'the release found before is still known');
   }
   assert.equal((await settings()).updates['lastCheckAt'], lastCheckAt, 'a failed check does not count as a check');
 });

@@ -4,6 +4,8 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { copyText } from '../../../shared/utils/clipboard.utils';
 import type { CryptoRequisite } from '../donate.config';
 import { DRAG_START_PX, qrShape, swipeStep, wrapIndex } from './crypto-slider.logic';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
 
 /** How long the button shows "Copied!". */
 const COPIED_MS = 1600;
@@ -25,7 +27,7 @@ interface Drag {
  */
 @Component({
   selector: 'app-crypto-slider',
-  imports: [IconComponent, TranslatePipe],
+  imports: [TooltipDirective, ButtonComponent, IconComponent, TranslatePipe],
   templateUrl: './crypto-slider.component.html',
   styleUrl: './crypto-slider.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

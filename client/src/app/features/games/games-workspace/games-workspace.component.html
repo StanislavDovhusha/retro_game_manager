@@ -9,7 +9,7 @@
   <!-- my-auto centres the block while it fits and lets it scroll from the top when the tips are opened. -->
   <div class="flex min-h-0 flex-1 flex-col overflow-auto">
     <div class="my-auto w-full">
-      <app-empty-state (selectGamesFolder)="dialogs.libraryPaths.set(true)" (selectSdCard)="actions.pickSdRoot()" />
+      <app-library-empty (selectGamesFolder)="dialogs.libraryPaths.set(true)" (selectSdCard)="actions.pickSdRoot()" />
       @if (!settings().sdRoot) {
         <app-start-tips class="px-4 pb-8" [device]="devices.active()" />
       }
@@ -22,11 +22,25 @@
   }
   <app-library-banners [folderProblem]="view.folderProblem()" [gamesDir]="settings().gamesDir" [libraryError]="libraryStore.error()"
     [library]="view.library()" [csvPath]="settings().csvPath" />
-  <app-game-list [games]="view.sorted()" [query]="view.term()" [scope]="view.scope()" [sort]="view.sort()" [checked]="view.checked()"
-    [selectedRel]="view.selectedRel()" [selectedDir]="view.selectedDir()" [csvReady]="view.csvReady()" [version]="view.version()"
-    [columnWidths]="settings().ui.columnWidths" (columnWidthsChange)="preferences.saveColumnWidths($event)" (sortBy)="view.changeSort($event)"
-    (rowSelect)="view.selectedRel.set($event)" (setCheckedRels)="view.setChecked($event.rels, $event.value)"
-    (clearChecked)="view.clearChecked()" (deleteChecked)="dialogs.deleteMany.set(true)" (clearDir)="view.selectedDir.set(null)"
-    [edit]="edits.active()" (editStart)="startEdit($event)" (editDraft)="edits.setDraft($event)" (editCommit)="edits.commit($event)"
-    (editCancel)="edits.cancel()" />
+  <app-game-list-toolbar [hasGames]="view.sorted().length > 0" [allChecked]="view.allChecked()" [partiallyChecked]="view.partiallyChecked()"
+    [checkedCount]="view.checked().size" [hiddenCount]="view.hiddenChecked()" [selectedDir]="view.selectedDir()" [mode]="view.mode()"
+    [sort]="view.sort()" [tileSize]="view.tileSize()" (toggleAll)="view.toggleAllListed()" (clearDir)="view.selectedDir.set(null)"
+    (clearChecked)="view.clearChecked()" (deleteChecked)="dialogs.deleteMany.set(true)" (modeChange)="switchMode($event)"
+    (sortChange)="view.sort.set($event)" (tileSizeChange)="preferences.setTileSize($event)" />
+  <!-- Both views show the same filtered and sorted list and share the selection; the one shown opens where the other was. -->
+  @if (view.mode() === 'grid') {
+    <app-game-list-grid [games]="view.sorted()" [selectedRel]="view.selectedRel()" [coverPending]="covers.pending()" [checked]="view.checked()" [version]="view.version()"
+      [tileSize]="view.tileSize()" [coverAspect]="coverAspect()" [palette]="palette()" [resetKey]="view.resetKey()"
+      [anchorRel]="openAt()" [label]="'gameList.gridLabel' | translate" (gameSelect)="view.selectedRel.set($event)"
+      (open)="openDetails($event)" (remove)="requestDelete($event)" />
+  } @else {
+    <app-game-list-table [games]="view.sorted()" [query]="view.term()" [scope]="view.scope()" [sort]="view.sort()" [checked]="view.checked()"
+      [selectedRel]="view.selectedRel()" [coverPending]="covers.pending()" [csvReady]="view.csvReady()" [version]="view.version()" [resetKey]="view.resetKey()"
+      [anchorRel]="openAt()" [label]="'gameList.gridLabel' | translate"
+      [columnWidths]="settings().ui.columnWidths" (columnWidthsChange)="preferences.saveColumnWidths($event)" (sortBy)="view.changeSort($event)"
+      (rowSelect)="view.selectedRel.set($event)" (setCheckedRels)="view.setChecked($event.rels, $event.value)"
+      (open)="openDetails($event)" (remove)="requestDelete($event)"
+      [edit]="edits.active()" (editStart)="startEdit($event)" (editDraft)="edits.setDraft($event)" (editCommit)="edits.commit($event)"
+      (editCancel)="edits.cancel()" />
+  }
 }

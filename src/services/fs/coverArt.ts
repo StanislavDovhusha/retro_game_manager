@@ -15,8 +15,8 @@ import { svgToPng } from './imageConvert.ts';
  */
 
 /** The design size of the box. The PNG is rendered at the size of the console's profile (`covers.width/height`). */
-export const COVER_WIDTH = 480;
-export const COVER_HEIGHT = 640;
+export const COVER_WIDTH = 640;
+export const COVER_HEIGHT = 480;
 
 export interface CoverSize {
   width: number;
@@ -211,7 +211,7 @@ export interface CoverContent {
 }
 
 /**
- * Builds the SVG of a cover. It is drawn on the 480×640 design box and scaled to `size`; a size of another shape is
+ * Builds the SVG of a cover. It is drawn on the 640×480 design box and scaled to `size`; a size of another shape is
  * filled edge to edge (the design is centred and cut at the sides).
  */
 export function coverSvg(
@@ -300,6 +300,20 @@ export function withCoverMarker(png: Buffer, marker: CoverMarker): Buffer {
   if (!png.subarray(0, 8).equals(PNG_SIGNATURE) || png.toString('latin1', 12, 16) !== 'IHDR') throw new Error('not a PNG');
   const afterHeader = 8 + 8 + png.readUInt32BE(8) + 4;
   const text = chunk('tEXt', Buffer.from(`${MARKER_KEY}\0${asciiJson({ v: 1, ...marker })}`, 'latin1'));
+  return Buffer.concat([png.subarray(0, afterHeader), text, png.subarray(afterHeader)]);
+}
+
+/** The key of the note on a cover downloaded by the cover search (`{ "v": 1, "source": "openvgdb", "url": … }`). */
+export const DOWNLOADED_KEY = 'retro-game-manager:cover-source';
+
+/**
+ * Notes in the PNG that the cover was downloaded automatically (and from where). It is not the marker of a generated
+ * cover, so renaming the game never redraws it: it is treated like a picture the user chose.
+ */
+export function withDownloadedNote(png: Buffer, url: string): Buffer {
+  if (!png.subarray(0, 8).equals(PNG_SIGNATURE) || png.toString('latin1', 12, 16) !== 'IHDR') throw new Error('not a PNG');
+  const afterHeader = 8 + 8 + png.readUInt32BE(8) + 4;
+  const text = chunk('tEXt', Buffer.from(`${DOWNLOADED_KEY}\0${asciiJson({ v: 1, source: 'openvgdb', url })}`, 'latin1'));
   return Buffer.concat([png.subarray(0, afterHeader), text, png.subarray(afterHeader)]);
 }
 

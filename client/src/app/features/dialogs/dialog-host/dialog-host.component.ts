@@ -15,11 +15,13 @@ import { RenameGameDialogComponent } from '../rename-game-dialog/rename-game-dia
 import { SettingsDialogComponent } from '../settings-dialog/settings-dialog.component';
 import { SyncDialogComponent } from '../sync-dialog/sync-dialog.component';
 import { TipsDialogComponent } from '../../start-tips/tips-dialog/tips-dialog.component';
+import { ConfirmDialogComponent } from '../../../shared/ui/confirm-dialog/confirm-dialog.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /** Renders the dialogs that are open and connects them to the library operations. Smart. */
 @Component({
   selector: 'app-dialog-host',
-  imports: [
+  imports: [TranslatePipe, ConfirmDialogComponent, 
     SettingsDialogComponent, SyncDialogComponent, AddGameDialogComponent, RenameGameDialogComponent, LibraryPathsDialogComponent,
     DeleteGameDialogComponent, DeleteGamesDialogComponent, DonatePopupComponent, TipsDialogComponent, PresentDirective,
   ],
@@ -46,5 +48,17 @@ export class DialogHostComponent {
     });
     // The host exists once the settings are loaded: the start of the application is recorded for the support popup.
     void this.donate.registerLaunch();
+  }
+
+  /** The replacement of a cover was confirmed: the file is chosen next (cancelling the file dialog changes nothing). */
+  protected replaceImage(): void {
+    this.dialogs.replaceImage.set(false);
+    void this.actions.chooseImage();
+  }
+
+  /** "Find cover online" was confirmed for a game that has a cover. */
+  protected findCover(): void {
+    this.dialogs.findCover.set(false);
+    void this.actions.findCover();
   }
 }

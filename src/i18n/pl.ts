@@ -328,4 +328,17 @@ export const pl: Readonly<Record<string, string>> = {
     'Tytuł może zawierać tylko angielskie litery, cyfry, spacje i znaki - _ ( ) [ ] . & # :',
   'The short name can contain only English letters, digits and the signs - _ ( ) [ ] . & # :':
     'Krótka nazwa może zawierać tylko angielskie litery, cyfry i znaki - _ ( ) [ ] . & # :',
+  'Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes':
+    'Nieobsługiwany format obrazu: rozmiar {file} ({size} B) nie jest wielokrotnością 2352 ani 2048 bajtów',
+  'The game could not be prepared for {emulator}: {message}': 'Nie udało się przygotować gry dla {emulator}: {message}',
+  'Prepared for {emulator}: {rel}': 'Przygotowano dla {emulator}: {rel}',
+  'Emulator files removed: {name} ({size} MB, last used {date})': 'Usunięto pliki emulatora: {name} ({size} MB, ostatnio użyte {date})',
+  'Prepared emulator files cleared: {count} folders, {size} MB freed':
+    'Wyczyszczono przygotowane pliki emulatora: folderów: {count}, zwolniono {size} MB',
+  'saving a cover': 'zapisywanie okładki',
+  'Cover found online for “{title}”': 'Znaleziono okładkę online dla „{title}”',
+  'No cover found online for “{title}” — a cover was drawn': 'Nie znaleziono okładki online dla „{title}” — narysowano okładkę',
+  'No cover found online for “{title}”': 'Nie znaleziono okładki online dla „{title}”',
+  'The OpenVGDB database was downloaded ({version})': 'Pobrano bazę OpenVGDB ({version})',
+  'The OpenVGDB database could not be downloaded: {message}': 'Nie udało się pobrać bazy OpenVGDB: {message}',
 };

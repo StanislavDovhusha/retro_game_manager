@@ -7,6 +7,9 @@ import { KEY_STEP, MAX_SHARE, MIN_FOLDERS_HEIGHT, MIN_GAMES_HEIGHT, MIN_SHARE, s
 import { LibraryViewService } from '../../library/library-view.service';
 import { SdCardPanelComponent } from '../../sd-card/sd-card-panel/sd-card-panel.component';
 import { GamesPanelComponent } from '../games-panel/games-panel.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
+import { BadgeComponent } from '../../../shared/ui/badge/badge.component';
+import { PathComponent } from '../../../shared/ui/path/path.component';
 
 /**
  * The left column: the "Folders" block (the SD card and the games folder), under it the "All games" panel.
@@ -15,7 +18,7 @@ import { GamesPanelComponent } from '../games-panel/games-panel.component';
  */
 @Component({
   selector: 'app-folders-panel',
-  imports: [TranslatePipe, IconComponent, SdCardPanelComponent, GamesPanelComponent],
+  imports: [PathComponent, BadgeComponent, TooltipDirective, TranslatePipe, IconComponent, SdCardPanelComponent, GamesPanelComponent],
   templateUrl: './folders-panel.component.html',
   styleUrl: './folders-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

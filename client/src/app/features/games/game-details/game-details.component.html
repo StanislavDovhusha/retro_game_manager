@@ -1,0 +1,136 @@
+@if (game(); as g) {
+  <div class="flex h-full flex-col overflow-auto p-4">
+    <div class="game-image relative mb-3 aspect-[4/3] w-full shrink-0 overflow-hidden rounded-lg bg-sunken">
+      @if (g.hasImage) {
+        <img [src]="api.imageUrl(g.rel, version())" [alt]="'gameCard.coverAlt' | translate: { title: g.title }" class="h-full w-full object-contain" />
+      } @else {
+        <div class="flex h-full w-full items-center justify-center"><app-game-thumb [rel]="g.rel" [hasImage]="false" [version]="version()" [size]="80" /></div>
+      }
+      @if (coverPending()) {
+        <!-- The cover is being looked for online (in the background, after "Add game" or "Find cover online"). -->
+        <div class="cover-looking" role="status"><app-spinner size="sm" /> {{ 'gameCard.coverLooking' | translate }}</div>
+      }
+    </div>
+
+    @if (editingField() === 'name') {
+      <!-- The note and the error float under the field: the margin keeps them off the lines below. -->
+      <app-inline-input class="mb-9 block" [latin]="true" [value]="edit()?.draft ?? ''" [label]="'inlineEdit.labels.name' | translate"
+        [hint]="'inlineEdit.hints.name' | translate" [error]="edit()?.error ?? null" [saving]="edit()?.saving ?? false"
+        (draftChange)="editDraft.emit($event)" (commit)="editCommit.emit($event)" (cancel)="editCancel.emit()" />
+    } @else {
+      <div class="group mb-3 flex items-start gap-1">
+        <h2 class="min-w-0 flex-1 break-words text-lg font-semibold leading-snug">{{ g.title }}</h2>
+        @if (editable()) {
+          <button type="button" class="edit-button" (click)="editStart.emit('name')"
+            [attr.aria-label]="'inlineEdit.edit' | translate: { field: ('inlineEdit.labels.name' | translate) }"
+            [appTooltip]="'inlineEdit.edit' | translate: { field: ('inlineEdit.labels.name' | translate) }"><app-icon name="pencil" size="sm" /></button>
+        }
+      </div>
+    }
+
+    <!-- The actions come first, right under the title: the main one (Play) full width, then the others; the destructive
+         ones last, in the danger style (both ask for confirmation). -->
+    <div class="mb-5 flex flex-col gap-2">
+      @if (emulator(); as emu) {
+        @if (emu.installed) {
+          <!-- A disabled button shows no tooltip: the wrapper carries it, and the reason is written under the button. -->
+          <span class="flex flex-col" [appTooltip]="emu.note ? emu.reason + '\n' + emu.note : (emu.reason ?? '')">
+            <button appButton variant="primary" type="button" class="w-full" (click)="play.emit()" [disabled]="!emu.launchable || emu.launching || emu.checking" [loading]="emu.launching">
+              <app-icon name="play" size="md" />
+              @if (emu.launching && emu.prepares) {
+                {{ emu.percent !== null ? ('gameCard.actions.preparingPercent' | translate: { percent: emu.percent }) : ('gameCard.actions.preparing' | translate) }}
+              } @else {
+                {{ 'gameCard.actions.play' | translate }}
+              }
+            </button>
+          </span>
+          @if (emu.reason && !emu.checking) {
+            <div class="space-y-0.5">
+              <p class="text-fg-secondary text-xs leading-snug">{{ emu.reason }}</p>
+              <!-- Secondary: smaller and dimmer, so the reason itself stays the line that is read. -->
+              @if (emu.note) { <p class="text-2xs italic leading-snug text-fg-subtle">{{ emu.note }}</p> }
+            </div>
+          }
+        } @else {
+          <a appButton class="w-full" [href]="emu.downloadUrl" target="_blank" rel="noopener noreferrer">
+            <app-icon name="external-link" size="md" /> {{ 'gameCard.emulator.download' | translate: { emulator: emu.name } }}
+          </a>
+          <p class="text-fg-secondary text-xs leading-snug">{{ 'gameCard.emulator.notInstalled' | translate: { emulator: emu.name } }}</p>
+        }
+      }
+      <div class="flex flex-wrap gap-2">
+        <button appButton type="button" class="min-w-[8.5rem] flex-auto" (click)="renameGame.emit()" [disabled]="busy()"><app-icon name="pencil" /> {{ 'gameCard.actions.rename' | translate }}</button>
+        <button appButton [variant]="g.hasImage ? 'danger' : 'secondary'" type="button" class="min-w-[8.5rem] flex-auto" (click)="chooseImage.emit()" [disabled]="busy()">
+          <app-icon name="image-plus" /> {{ (g.hasImage ? 'gameCard.actions.replaceImage' : 'gameCard.actions.chooseImage') | translate }}
+        </button>
+        <button appButton type="button" class="min-w-[8.5rem] flex-auto" (click)="findCover.emit()" [disabled]="busy() || coverPending()"
+          [loading]="findingCover()" [appTooltip]="'gameCard.findCoverHint' | translate">
+          <app-icon name="search" /> {{ 'gameCard.actions.findCover' | translate }}
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button appButton variant="danger" type="button" class="min-w-[8.5rem] flex-auto" (click)="deleteImage.emit()" [disabled]="busy() || !g.hasImage"><app-icon name="image-off" /> {{ 'gameCard.actions.deleteImage' | translate }}</button>
+        <button appButton variant="danger" type="button" class="min-w-[8.5rem] flex-auto" data-tour="delete-game" (click)="deleteGame.emit()" [disabled]="busy()"><app-icon name="trash" /> {{ 'gameCard.actions.deleteGame' | translate }}</button>
+      </div>
+    </div>
+
+    <h3 class="sr-only">{{ 'panels.details' | translate }}</h3>
+    <dl class="details-grid">
+      <div><dt>{{ 'gameCard.fields.file' | translate }}</dt><dd class="break-all font-mono">{{ g.fileName }}</dd></div>
+      <div><dt>{{ 'gameCard.fields.csvTitle' | translate }}</dt><dd class="break-all font-mono">{{ g.csvName ?? ('gameCard.csvTitleFallback' | translate) }}</dd></div>
+      <div class="group">
+        <dt>{{ 'gameCard.fields.shortName' | translate }}</dt>
+        @if (editingField() === 'short') {
+          <dd class="mb-9"><app-inline-input [mono]="true" [latin]="true" [value]="edit()?.draft ?? ''" [label]="'inlineEdit.labels.short' | translate"
+            [hint]="'inlineEdit.hints.short' | translate" [error]="edit()?.error ?? null" [saving]="edit()?.saving ?? false"
+            (draftChange)="editDraft.emit($event)" (commit)="editCommit.emit($event)" (cancel)="editCancel.emit()" /></dd>
+        } @else {
+          <dd class="flex items-start gap-1 font-mono"><span class="min-w-0 flex-1 break-all">{{ g.csvShort ?? '—' }}</span>
+            @if (editable()) {
+              <button type="button" class="edit-button" (click)="editStart.emit('short')"
+                [attr.aria-label]="'inlineEdit.edit' | translate: { field: ('inlineEdit.labels.short' | translate) }"
+                [appTooltip]="'inlineEdit.edit' | translate: { field: ('inlineEdit.labels.short' | translate) }"><app-icon name="pencil" size="xs" /></button>
+            }
+          </dd>
+        }
+      </div>
+      <div class="group">
+        <dt>{{ 'gameCard.fields.tags' | translate }}</dt>
+        @if (editingField() === 'tags') {
+          <dd class="mb-9"><app-inline-input [mono]="true" [value]="edit()?.draft ?? ''" [label]="'inlineEdit.labels.tags' | translate"
+            [hint]="'inlineEdit.hints.tags' | translate" [error]="edit()?.error ?? null" [saving]="edit()?.saving ?? false"
+            (draftChange)="editDraft.emit($event)" (commit)="editCommit.emit($event)" (cancel)="editCancel.emit()" /></dd>
+        } @else {
+          <dd class="flex items-start gap-1 font-mono"><span class="min-w-0 flex-1 break-words">{{ g.tags.length ? g.tags.join(' ') : '—' }}</span>
+            @if (editable()) {
+              <button type="button" class="edit-button" (click)="editStart.emit('tags')"
+                [attr.aria-label]="'inlineEdit.edit' | translate: { field: ('inlineEdit.labels.tags' | translate) }"
+                [appTooltip]="'inlineEdit.edit' | translate: { field: ('inlineEdit.labels.tags' | translate) }"><app-icon name="pencil" size="xs" /></button>
+            }
+          </dd>
+        }
+      </div>
+      <div><dt>{{ 'gameCard.fields.relativePath' | translate }}</dt><dd><app-path [value]="g.rel" /></dd></div>
+      <div><dt>{{ 'gameCard.fields.fullPath' | translate }}</dt><dd><app-path [value]="g.abs" /></dd></div>
+      <div><dt>{{ 'gameCard.fields.extension' | translate }}</dt><dd class="break-all font-mono">.{{ g.ext }}</dd></div>
+      <div><dt>{{ 'gameCard.fields.size' | translate }}</dt><dd class="break-all font-mono">{{ fmt.size(g.size) }} ({{ fmt.number(g.size) }} {{ 'units.bytes' | translate }})</dd></div>
+      <div><dt>{{ 'gameCard.fields.modified' | translate }}</dt><dd class="break-all font-mono">{{ fmt.dateTime(g.mtime) }}</dd></div>
+      <div><dt>{{ 'gameCard.fields.image' | translate }}</dt><dd class="break-all font-mono">{{ imageText() }}</dd></div>
+      <div>
+        <dt>{{ 'gameCard.fields.csv' | translate }}</dt>
+        <dd class="break-all font-mono">
+          @if (!csvReady()) {
+            {{ 'gameCard.csv.notConfigured' | translate }}
+          } @else if (g.inCsv) {
+            <span class="inline-flex items-center gap-1 text-success"><app-icon name="check" size="xs" /> {{ 'gameCard.csv.present' | translate }}</span>
+          } @else {
+            <span class="inline-flex items-center gap-1 text-warning"><app-icon name="x" size="xs" /> {{ 'gameCard.csv.missing' | translate }}</span>
+          }
+        </dd>
+      </div>
+    </dl>
+
+  </div>
+} @else {
+  <app-empty-state class="h-full" icon="gamepad" [compact]="true" [description]="'gameCard.empty' | translate" />
+}

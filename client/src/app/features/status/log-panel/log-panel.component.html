@@ -1,14 +1,16 @@
-<section class="panel h-52 overflow-hidden border-t" [attr.aria-label]="'log.title' | translate">
+<section class="h-52 overflow-hidden border-t border-line bg-surface" [attr.aria-label]="'log.title' | translate">
   <div class="flex items-center justify-between border-b border-inherit px-3 py-1.5">
-    <h2 class="font-semibold">{{ 'log.title' | translate }}</h2>
-    <button type="button" class="muted" (click)="log.close()" [attr.aria-label]="'log.close' | translate"><app-icon name="x" [size]="14" /></button>
+    <h2 class="text-md font-semibold">{{ 'log.title' | translate }}</h2>
+    <button appButton variant="ghost" size="sm" iconOnly type="button" class="text-fg-secondary" (click)="log.close()" [attr.aria-label]="'log.close' | translate"><app-icon name="x" size="sm" /></button>
   </div>
   <ul class="h-[calc(100%-2rem)] overflow-auto px-3 py-1.5 font-mono text-xs">
-    @if (log.entries().length === 0) { <li class="muted">{{ 'log.empty' | translate }}</li> }
+    @if (log.entries().length === 0) { <li class="text-fg-secondary py-2 font-sans">{{ 'log.empty' | translate }}</li> }
     @for (entry of log.entries(); track entry.id) {
-      <li class="flex gap-3 py-0.5">
-        <span class="muted shrink-0">{{ fmt.time(entry.time) }}</span>
-        <span class="break-all {{ tone[entry.level] }}">{{ entry.message }}</span>
+      <li class="flex items-start gap-2 py-0.5">
+        <span class="text-fg-secondary shrink-0 tabular-nums">{{ fmt.time(entry.time) }}</span>
+        <!-- The level is told by an icon and a colour (not by the colour alone). -->
+        <app-icon [name]="levelIcon[entry.level]" size="xs" class="mt-0.5 {{ entry.level === 'info' ? 'text-fg-secondary' : tone[entry.level] }}" />
+        <span class="min-w-0 break-all {{ tone[entry.level] }}">{{ entry.message }}</span>
       </li>
     }
   </ul>

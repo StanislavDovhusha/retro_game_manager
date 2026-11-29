@@ -1,3 +1,22 @@
 :host {
   display: block;
 }
+
+/*
+ * Secondary actions (scan, sync, settings): icon and label on wide windows; below 1536 px only the icon, the label
+ * stays for screen readers (and in the tooltip), so the header keeps one row down to the minimum window (900 px).
+ */
+@media (max-width: 1535px) {
+  .secondary-action {
+    width: var(--space-8);
+    padding: 0;
+  }
+  .action-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -6,7 +6,7 @@
 // The list unfolds from the field.
 .dropdown {
   transform-origin: top center;
-  animation: search-dropdown-in 120ms ease-out;
+  animation: search-dropdown-in var(--duration-fast) var(--ease-out);
 }
 
 @keyframes search-dropdown-in {

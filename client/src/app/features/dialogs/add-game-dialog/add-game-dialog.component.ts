@@ -3,17 +3,19 @@ import { TranslatePipe } from '@ngx-translate/core';
 import type { AddGameResponse } from '@shared/api';
 import { DropZoneComponent } from '../../../shared/components/drop-zone/drop-zone.component';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
-import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { LatinInputDirective } from '../../../shared/directives/latin-input.directive';
 import { inputChecked, inputValue } from '../../../shared/utils/dom.utils';
 import { fileExt } from '../../../shared/utils/text.utils';
 import type { TargetKind } from './add-game.rules';
 import { AddGameService } from './add-game.service';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
 
 /** Adding a game: the game file(s), the title and an optional image. */
 @Component({
   selector: 'app-add-game-dialog',
-  imports: [ModalComponent, IconComponent, DropZoneComponent, TranslatePipe, LatinInputDirective],
+  imports: [TooltipDirective, ButtonComponent, ModalComponent, IconComponent, DropZoneComponent, TranslatePipe, LatinInputDirective],
   providers: [AddGameService],
   templateUrl: './add-game-dialog.component.html',
   styleUrl: './add-game-dialog.component.scss',

@@ -1,0 +1,6 @@
+<app-empty-state icon="hard-drive" [heading]="'main.empty.title' | translate" [description]="'main.empty.description' | translate">
+  <div actions>
+    <button appButton variant="primary" size="lg" type="button" (click)="selectSdCard.emit()"><app-icon name="hard-drive" /> {{ 'buttons.selectSdCard' | translate }}</button>
+    <button appButton variant="ghost" size="lg" type="button" (click)="selectGamesFolder.emit()"><app-icon name="folder-open" /> {{ 'buttons.selectGamesFolder' | translate }}</button>
+  </div>
+</app-empty-state>

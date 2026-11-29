@@ -3,16 +3,19 @@ import { PresentDirective } from '../../../shared/directives/present.directive';
 import { TranslatePipe } from '@ngx-translate/core';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
-import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { CsvEditorTableComponent } from '../csv-editor-table/csv-editor-table.component';
 import { CsvEditorToolbarComponent } from '../csv-editor-toolbar/csv-editor-toolbar.component';
 import { MissingGamesDialogComponent } from '../missing-games-dialog/missing-games-dialog.component';
 import { CsvEditorService } from './csv-editor.service';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
+import { ElapsedComponent } from '../../../shared/ui/elapsed/elapsed.component';
 
 /** Full-screen editor of the CSV file. */
 @Component({
   selector: 'app-csv-editor-dialog',
-  imports: [PresentDirective, ModalComponent, IconComponent, CsvEditorToolbarComponent, CsvEditorTableComponent, MissingGamesDialogComponent, TranslatePipe],
+  imports: [ElapsedComponent, SpinnerComponent, ButtonComponent, PresentDirective, ModalComponent, IconComponent, CsvEditorToolbarComponent, CsvEditorTableComponent, MissingGamesDialogComponent, TranslatePipe],
   providers: [CsvEditorService],
   templateUrl: './csv-editor-dialog.component.html',
   styleUrl: './csv-editor-dialog.component.scss',

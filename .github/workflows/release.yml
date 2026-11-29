@@ -135,6 +135,12 @@ jobs:
     permissions:
       contents: write # to create the release and attach files (tag runs only)
     steps:
+      # The release notes file (tag runs only).
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+        with:
+          sparse-checkout: docs
+
       - uses: actions/download-artifact@v4
         with:
           pattern: installers-*
@@ -164,7 +170,10 @@ jobs:
         with:
           name: Retro Game Manager ${{ github.ref_name }}
           files: files/*
-          generate_release_notes: true
+          # The text comes from docs/release-notes-v<version>.md. The release is a draft: it is checked and published by
+          # hand on GitHub, and until then the update check in the app does not see it.
+          body_path: docs/release-notes-v${{ needs.plan.outputs.version }}.md
+          draft: true
           fail_on_unmatched_files: true
           # A tag with a suffix (v1.0.1-rc.1) is a pre-release: the update check in the app skips it.
           prerelease: ${{ contains(github.ref_name, '-') }}

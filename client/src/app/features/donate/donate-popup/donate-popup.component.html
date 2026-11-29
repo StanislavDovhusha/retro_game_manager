@@ -2,11 +2,11 @@
   <div class="space-y-4">
     <!-- The joke: its height is reserved so the window does not jump when the text changes. -->
     <!-- The icon stays; only the text fades when it changes. -->
-    <div class="joke rounded-md bg-shell-100 px-4 py-3 text-center dark:bg-shell-950" aria-live="off">
-      <app-donate-icon class="mx-auto mb-2 text-btn-500" [size]="32" />
+    <div class="joke rounded-md bg-sunken px-4 py-3 text-center" aria-live="off">
+      <app-donate-icon class="mx-auto mb-2 text-accent-text" [size]="32" />
       <div class="joke-body" [class.joke-hidden]="hidden()">
-        <p class="muted mb-1 text-xs font-medium">{{ 'donate.kinds.' + kind() | translate }}</p>
-        <p class="joke-text text-sm leading-relaxed">{{ textKey() | translate }}</p>
+        <p class="text-fg-secondary mb-1 text-xs font-medium">{{ 'donate.kinds.' + kind() | translate }}</p>
+        <p class="joke-text text-md leading-relaxed">{{ textKey() | translate }}</p>
       </div>
     </div>
 
@@ -14,8 +14,8 @@
     @if (links.length) {
       <div class="grid gap-2 sm:grid-cols-2">
         @for (link of links; track link.id) {
-          <a class="btn w-full" [class.btn-primary]="$first" [href]="link.url" target="_blank" rel="noopener noreferrer">
-            <app-icon [name]="link.icon" [size]="15" /> {{ 'donate.links.' + link.id | translate }}
+          <a appButton class="w-full" [variant]="$first ? 'primary' : 'secondary'" [href]="link.url" target="_blank" rel="noopener noreferrer">
+            <app-icon [name]="link.icon" size="md" /> {{ 'donate.links.' + link.id | translate }}
           </a>
         }
       </div>
@@ -27,6 +27,6 @@
   </div>
 
   <div footer class="contents">
-    <button type="button" class="btn" (click)="closed.emit()">{{ 'buttons.close' | translate }}</button>
+    <button appButton type="button" (click)="closed.emit()">{{ 'buttons.close' | translate }}</button>
   </div>
 </app-modal>

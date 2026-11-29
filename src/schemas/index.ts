@@ -4,3 +4,4 @@ export * from './games.ts';
 export * from './csv.ts';
 export * from './add.ts';
 export * from './emulator.ts';
+export * from './covers.ts';

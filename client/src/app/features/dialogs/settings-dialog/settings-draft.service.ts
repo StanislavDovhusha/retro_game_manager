@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import type { CsvPreviewResponse } from '@shared/api';
+import { DEFAULT_TILE_SIZE, THEMES } from '@shared/constants';
 import { defaultDonate } from '@shared/donate';
 import type { PublicSettings } from '@shared/models';
 import { ApiService } from '../../../core/api/api.service';
@@ -10,13 +11,15 @@ import type { CsvColumnName, CsvSettingsPatch } from '../csv-settings-form/csv-s
 
 const PREVIEW_DELAY_MS = 250;
 
+const isTheme = (value: string): value is (typeof THEMES)[number] => (THEMES as readonly string[]).includes(value);
+
 /** Value used until `start()`: input values are not available yet in field initializers. */
 const blankSettings = (): PublicSettings => ({
   gamesDir: '', imagesDir: '', csvPath: '', sdRoot: '', platform: '',
   csv: { delimiter: ',', encoding: 'utf8', hasHeader: true, pathPrefix: '', columns: { path: '', name: '', short: '', tags: '' } },
-  extensions: [], emulatorPath: '', theme: 'dark', ui: { columnWidths: {}, foldersShare: 0.5, hiddenPanels: { left: false, games: false, right: false }, language: 'en', donate: defaultDonate(), compressZip: false, tourDone: false },
+  extensions: [], emulatorPath: '', theme: 'system', ui: { columnWidths: {}, foldersShare: 0.5, hiddenPanels: { left: false, games: false, right: false }, language: 'en', donate: defaultDonate(), compressZip: false, tourDone: false, libraryView: 'list', tileSize: DEFAULT_TILE_SIZE },
   device: '',
-  updates: { checkOnStartup: true, lastCheckAt: 0, latestVersion: '', latestUrl: '', latestName: '', dismissedVersion: '' }, lastSync: null,
+  updates: { checkOnStartup: true, lastCheckAt: 0, latestVersion: '', latestUrl: '', latestName: '', dismissedVersion: '' }, covers: { autoDownload: true }, lastSync: null,
 });
 
 /** Draft of the settings being edited in the dialog, the CSV preview and saving. */
@@ -98,6 +101,16 @@ export class SettingsDraftService {
   }
 
   /** The console model (a profile id). */
+  /** The colour theme: applied when the settings are saved. */
+  setTheme(theme: string): void {
+    if (isTheme(theme)) this.draft.update((draft) => ({ ...draft, theme }));
+  }
+
+  /** "Download covers automatically". */
+  setAutoCovers(autoDownload: boolean): void {
+    this.draft.update((draft) => ({ ...draft, covers: { autoDownload } }));
+  }
+
   setDevice(device: string): void {
     this.draft.update((draft) => ({ ...draft, device }));
   }

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ApiService } from '../../../core/api/api.service';
-import { IconComponent } from '../icon/icon.component';
+import { IconComponent, type IconSize } from '../icon/icon.component';
 
 /** Game cover; a placeholder is shown when the game has no image. */
 @Component({
@@ -20,7 +20,11 @@ export class GameThumbComponent {
   readonly size = input(32);
 
   protected readonly failed = signal(false);
-  protected readonly iconSize = computed(() => Math.round(this.size() * 0.55));
+  /** The placeholder icon: about half the thumbnail, rounded to a size of the design system. */
+  protected readonly iconSize = computed<IconSize>(() => {
+    const size = this.size();
+    return size >= 72 ? '2xl' : size >= 44 ? 'xl' : size >= 32 ? 'lg' : size >= 24 ? 'sm' : 'xs';
+  });
   protected readonly url = computed(() => this.api.imageUrl(this.rel(), this.version()));
 
   constructor() {

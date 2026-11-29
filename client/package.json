@@ -1,6 +1,6 @@
 {
   "name": "game-manager-client",
-  "version": "1.0.0",
+  "version": "1.1.0-rc.1",
   "private": true,
   "description": "Web interface of Retro Game Manager (Angular, standalone components)",
   "scripts": {

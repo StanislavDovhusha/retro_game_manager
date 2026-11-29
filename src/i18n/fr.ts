@@ -347,4 +347,19 @@ export const fr: Readonly<Record<string, string>> = {
     'Le titre ne peut contenir que des lettres anglaises, des chiffres, des espaces et les signes - _ ( ) [ ] . & # :',
   'The short name can contain only English letters, digits and the signs - _ ( ) [ ] . & # :':
     'Le nom court ne peut contenir que des lettres anglaises, des chiffres et les signes - _ ( ) [ ] . & # :',
+  'Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes':
+    'Format d’image non pris en charge : la taille de {file} ({size} octets) n’est pas un multiple de 2352 ni de 2048 octets',
+  'The game could not be prepared for {emulator}: {message}': 'Impossible de préparer le jeu pour {emulator} : {message}',
+  'Prepared for {emulator}: {rel}': 'Préparé pour {emulator} : {rel}',
+  'Emulator files removed: {name} ({size} MB, last used {date})':
+    'Fichiers de l’émulateur supprimés : {name} ({size} Mo, dernière utilisation {date})',
+  'Prepared emulator files cleared: {count} folders, {size} MB freed':
+    'Fichiers préparés de l’émulateur effacés : {count} dossiers, {size} Mo libérés',
+  'saving a cover': 'enregistrement d’une jaquette',
+  'Cover found online for “{title}”': 'Jaquette trouvée en ligne pour « {title} »',
+  'No cover found online for “{title}” — a cover was drawn':
+    'Aucune jaquette trouvée en ligne pour « {title} » : une jaquette a été dessinée',
+  'No cover found online for “{title}”': 'Aucune jaquette trouvée en ligne pour « {title} »',
+  'The OpenVGDB database was downloaded ({version})': 'Base OpenVGDB téléchargée ({version})',
+  'The OpenVGDB database could not be downloaded: {message}': 'Impossible de télécharger la base OpenVGDB : {message}',
 };

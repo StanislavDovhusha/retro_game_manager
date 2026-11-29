@@ -9,6 +9,9 @@ import { HighlightComponent } from '../../../shared/components/highlight/highlig
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import type { ActiveEdit, EditField } from '../../library/entry-edit.logic';
 import { type InlineCommit, InlineInputComponent } from '../inline-input/inline-input.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
+import { BadgeComponent } from '../../../shared/ui/badge/badge.component';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
 
 const HINT_KEYS: Record<EditField, string> = {
   name: 'inlineEdit.hints.name',
@@ -24,7 +27,7 @@ const LABEL_KEYS: Record<EditField, string> = {
 /** One row of the game table. Presentational: the title, the short name and the tags can be edited in place. */
 @Component({
   selector: 'app-game-row',
-  imports: [IconComponent, GameThumbComponent, HighlightComponent, InlineInputComponent, TranslatePipe],
+  imports: [SpinnerComponent, BadgeComponent, TooltipDirective, IconComponent, GameThumbComponent, HighlightComponent, InlineInputComponent, TranslatePipe],
   templateUrl: './game-row.component.html',
   styleUrl: './game-row.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,7 +38,11 @@ export class GameRowComponent {
 
   readonly game = input.required<LibraryFile>();
   readonly gridTemplate = input.required<string>();
+  /** The id of the row (the table points at the selected row with `aria-activedescendant`). */
+  readonly rowId = input<string | null>(null);
   readonly selected = input(false);
+  /** The cover is being looked for online: a spinner in place of the thumbnail. */
+  readonly coverPending = input(false);
   readonly checked = input(false);
   readonly csvReady = input.required<boolean>();
   readonly version = input.required<number>();
@@ -54,9 +61,9 @@ export class GameRowComponent {
   readonly editCancel = output<void>();
 
   protected readonly tone = computed(() => {
-    if (this.selected()) return 'bg-btn-500/15';
-    if (this.checked()) return 'bg-shell-100 dark:bg-shell-900';
-    return 'hover:bg-shell-100 dark:hover:bg-shell-900';
+    if (this.selected()) return 'bg-accent/15';
+    if (this.checked()) return 'bg-sunken';
+    return 'hover:bg-tint';
   });
 
   protected readonly csvTitle = computed(() => {

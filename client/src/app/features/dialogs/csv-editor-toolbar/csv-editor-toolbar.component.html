@@ -1,21 +1,21 @@
 <div class="relative w-64 max-w-full">
-  <app-icon name="search" [size]="14" class="muted absolute left-2.5 top-1/2 -translate-y-1/2" />
-  <input class="input pl-8 pr-8" [placeholder]="'csvEditor.filterPlaceholder' | translate" [value]="filter()" (input)="filterChange.emit(valueOf($event))" />
+  <app-icon name="search" size="sm" class="text-fg-secondary absolute left-2.5 top-1/2 -translate-y-1/2" />
+  <input class="ui-input pl-8 pr-8" [placeholder]="'csvEditor.filterPlaceholder' | translate" [value]="filter()" (input)="filterChange.emit(valueOf($event))" />
   @if (filter()) {
-    <button type="button" class="muted absolute right-2 top-1/2 -translate-y-1/2" (click)="filterChange.emit('')" [attr.aria-label]="'buttons.clear' | translate"><app-icon name="x" [size]="14" /></button>
+    <button type="button" class="text-fg-secondary absolute right-2 top-1/2 -translate-y-1/2" (click)="filterChange.emit('')" [attr.aria-label]="'buttons.clear' | translate"><app-icon name="x" size="sm" /></button>
   }
 </div>
-<button type="button" class="btn" (click)="addRow.emit()"><app-icon name="plus" [size]="15" /> {{ 'csvEditor.addRow' | translate }}</button>
-<button type="button" class="btn" (click)="removeDuplicates.emit()" [disabled]="duplicateCount() === 0"
-  [title]="'csvEditor.duplicatesHint' | translate: { column: keyName() }">
-  <app-icon name="copy-minus" [size]="15" />
+<button appButton type="button" (click)="addRow.emit()"><app-icon name="plus" size="md" /> {{ 'csvEditor.addRow' | translate }}</button>
+<button appButton type="button" (click)="removeDuplicates.emit()" [disabled]="duplicateCount() === 0"
+  [appTooltip]="'csvEditor.duplicatesHint' | translate: { column: keyName() }">
+  <app-icon name="copy-minus" size="md" />
   {{ duplicateCount() > 0 ? ('csvEditor.removeDuplicatesCount' | translate: { count: duplicateCount() }) : ('csvEditor.removeDuplicates' | translate) }}
 </button>
-<button type="button" class="btn" (click)="removeMissing.emit()" [disabled]="dirty() || checking() || removing()"
-  [title]="(dirty() ? 'csvEditor.removeMissingDirty' : 'csvEditor.removeMissingHint') | translate">
-  <app-icon [name]="checking() ? 'loader' : 'file-x'" [size]="15" [class.animate-spin]="checking()" /> {{ 'csvEditor.removeMissing' | translate }}
+<button appButton variant="danger" type="button" (click)="removeMissing.emit()" [disabled]="dirty() || checking() || removing()"
+  [appTooltip]="(dirty() ? 'csvEditor.removeMissingDirty' : 'csvEditor.removeMissingHint') | translate" [loading]="checking()">
+  <app-icon name="file-x" size="md" /> {{ 'csvEditor.removeMissing' | translate }}
 </button>
-<span class="muted ml-auto text-xs">
+<span class="text-fg-secondary ml-auto text-xs">
   @if (filter().trim()) {
     {{ 'csvEditor.summaryFiltered' | translate: { count: rowCount(), shown: shownCount(), column: keyName() } }}
   } @else {

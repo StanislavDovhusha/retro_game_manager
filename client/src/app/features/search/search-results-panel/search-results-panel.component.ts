@@ -4,6 +4,9 @@ import type { SearchGame } from '@shared/models';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { VirtualListComponent } from '../../../shared/components/virtual-list/virtual-list.component';
 import { SearchResultComponent } from '../search-result/search-result.component';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
 
 const ROW_HEIGHT = 48;
 
@@ -13,7 +16,7 @@ const ROW_HEIGHT = 48;
  */
 @Component({
   selector: 'app-search-results-panel',
-  imports: [IconComponent, TranslatePipe, VirtualListComponent, SearchResultComponent],
+  imports: [SpinnerComponent, TooltipDirective, ButtonComponent, IconComponent, TranslatePipe, VirtualListComponent, SearchResultComponent],
   templateUrl: './search-results-panel.component.html',
   styleUrl: './search-results-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

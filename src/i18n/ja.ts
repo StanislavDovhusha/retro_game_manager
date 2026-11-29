@@ -331,4 +331,19 @@ export const ja: Readonly<Record<string, string>> = {
     'タイトルに使えるのは英字、数字、スペースと記号 - _ ( ) [ ] . & # : だけです',
   'The short name can contain only English letters, digits and the signs - _ ( ) [ ] . & # :':
     '短い名前に使えるのは英字、数字と記号 - _ ( ) [ ] . & # : だけです',
+  'Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes':
+    '対応していないイメージ形式です：{file} のサイズ（{size} バイト）が 2352 バイトでも 2048 バイトでも割り切れません',
+  'The game could not be prepared for {emulator}: {message}': '{emulator} 用にゲームを準備できませんでした：{message}',
+  'Prepared for {emulator}: {rel}': '{emulator} 用に準備しました：{rel}',
+  'Emulator files removed: {name} ({size} MB, last used {date})':
+    'エミュレーター用ファイルを削除しました：{name}（{size} MB、最終使用 {date}）',
+  'Prepared emulator files cleared: {count} folders, {size} MB freed':
+    'エミュレーター用の準備済みファイルを消去しました：{count} 個のフォルダー、{size} MB を解放',
+  'saving a cover': 'カバー画像の保存',
+  'Cover found online for “{title}”': '「{title}」のカバー画像をオンラインで見つけました',
+  'No cover found online for “{title}” — a cover was drawn':
+    '「{title}」のカバー画像はオンラインで見つかりませんでした — カバー画像を描きました',
+  'No cover found online for “{title}”': '「{title}」のカバー画像はオンラインで見つかりませんでした',
+  'The OpenVGDB database was downloaded ({version})': 'OpenVGDB データベースをダウンロードしました（{version}）',
+  'The OpenVGDB database could not be downloaded: {message}': 'OpenVGDB データベースをダウンロードできませんでした：{message}',
 };

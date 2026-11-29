@@ -4,15 +4,16 @@ import type { LibraryFile } from '@shared/models';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { FormatService } from '../../../core/services/format.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
-import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { inputChecked } from '../../../shared/utils/dom.utils';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
 
 const LISTED_LIMIT = 50;
 
 /** Confirmation of deleting all checked games. Presentational: the operation runs in the parent. */
 @Component({
   selector: 'app-delete-games-dialog',
-  imports: [ModalComponent, IconComponent, TranslatePipe],
+  imports: [ButtonComponent, ModalComponent, IconComponent, TranslatePipe],
   templateUrl: './delete-games-dialog.component.html',
   styleUrl: './delete-games-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

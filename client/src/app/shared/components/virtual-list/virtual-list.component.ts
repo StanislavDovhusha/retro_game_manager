@@ -42,7 +42,12 @@ export class VirtualListComponent {
 
   private readonly top = signal(0);
   private readonly height = signal(600);
+  /** The inner width of the scrolled area (without the scrollbar); 0 until it is measured. */
+  readonly width = signal(0);
   private frame = 0;
+
+  /** The row at the top edge of the visible area (under the sticky header). */
+  readonly topIndex = computed(() => Math.max(0, Math.min(this.count() - 1, Math.floor(this.top() / this.rowHeight()))));
 
   protected readonly indices = computed(() => {
     const rowHeight = this.rowHeight();
@@ -58,8 +63,12 @@ export class VirtualListComponent {
     afterNextRender(() => {
       const el = this.scroller()?.nativeElement;
       if (!el) return;
-      const measure = () => this.height.set(el.clientHeight);
+      const measure = () => {
+        this.height.set(el.clientHeight);
+        this.width.set(el.clientWidth);
+      };
       measure();
+      // The window, a side panel or the scrollbar coming and going: all of them change the content box.
       const observer = new ResizeObserver(measure);
       observer.observe(el);
       destroyRef.onDestroy(() => observer.disconnect());
@@ -85,15 +94,26 @@ export class VirtualListComponent {
     });
   }
 
-  /** Scrolls so that the row is fully visible. */
-  scrollToIndex(index: number): void {
+  /**
+   * Scrolls to a row: `nearest` only as far as needed to show it fully (nothing moves when it is on screen),
+   * `start` puts it at the top edge of the visible area.
+   */
+  scrollToIndex(index: number, align: 'nearest' | 'start' = 'nearest'): void {
     const el = this.scroller()?.nativeElement;
     if (!el || index < 0) return;
     const header = this.headerHeight();
     const itemTop = header + index * this.rowHeight();
     const itemBottom = itemTop + this.rowHeight();
-    if (itemTop < el.scrollTop + header) el.scrollTop = itemTop - header;
+    if (align === 'start') el.scrollTop = itemTop - header;
+    else if (itemTop < el.scrollTop + header) el.scrollTop = itemTop - header;
     else if (itemBottom > el.scrollTop + el.clientHeight) el.scrollTop = itemBottom - el.clientHeight;
     this.top.set(el.scrollTop);
+  }
+
+  /** How many whole rows fit into the visible area (read from the page, so it is right before the first measure too). */
+  visibleRows(): number {
+    const el = this.scroller()?.nativeElement;
+    const height = (el?.clientHeight ?? this.height()) - this.headerHeight();
+    return Math.max(1, Math.floor(height / this.rowHeight()));
   }
 }

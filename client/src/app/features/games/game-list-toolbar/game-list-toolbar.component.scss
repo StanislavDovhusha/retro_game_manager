@@ -1,3 +1,60 @@
 :host {
   display: block;
 }
+
+.divider {
+  width: 1px;
+  height: 1.25rem;
+  background: rgb(var(--c-line));
+}
+
+/* Two joined icon buttons; the chosen view is filled. */
+.view-switch {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid rgb(var(--c-control-border));
+  border-radius: var(--radius-md);
+
+  button {
+    position: relative;
+    display: inline-flex;
+    width: var(--space-8);
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    color: rgb(var(--c-fg-secondary));
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+
+    /* The click area is 32 px high (WCAG target size); the drawn button stays 28 px. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -2px 0;
+    }
+
+    & + button {
+      border-left: 1px solid rgb(var(--c-control-border));
+    }
+
+    &:hover {
+      color: rgb(var(--c-fg));
+      background-color: rgb(var(--c-strong));
+    }
+
+    &.is-active {
+      color: rgb(var(--c-on-accent));
+      background-color: rgb(var(--c-accent));
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
+.tile-size {
+  width: 5.5rem;
+  accent-color: rgb(var(--c-accent));
+}

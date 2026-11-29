@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, input, output, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
-import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { inputChecked } from '../../../shared/utils/dom.utils';
 import type { DeleteRequest } from '../../library/library.models';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
 
 /** Confirmation of deleting one game file or its image. Presentational: the operation runs in the parent. */
 @Component({
   selector: 'app-delete-game-dialog',
-  imports: [ModalComponent, IconComponent, TranslatePipe],
+  imports: [ButtonComponent, ModalComponent, IconComponent, TranslatePipe],
   templateUrl: './delete-game-dialog.component.html',
   styleUrl: './delete-game-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

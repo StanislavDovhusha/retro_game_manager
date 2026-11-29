@@ -4,6 +4,7 @@
  * message, `code` is a stable machine-readable identifier (VALIDATION_ERROR, NOT_FOUND, ...).
  */
 import type {
+  CoverSettings,
   CsvColumnNames,
   CsvSettings,
   FileKind,
@@ -48,6 +49,7 @@ export interface SettingsPatch {
   theme?: Theme;
   /** Only the switch and the closed notice come from the UI; the results of the checks are written by the server. */
   updates?: Partial<Pick<UpdateSettings, 'checkOnStartup' | 'dismissedVersion'>>;
+  covers?: Partial<CoverSettings>;
   ui?: Partial<Omit<UiSettings, 'hiddenPanels' | 'donate'>> & {
     hiddenPanels?: Partial<UiSettings['hiddenPanels']>;
     donate?: Partial<UiSettings['donate']>;
@@ -161,6 +163,8 @@ export interface EmulatorGameCheck {
   note: string | null;
   /** The RetroArch core that would run it (null for OpenEmu). */
   core: string | null;
+  /** The game is prepared before it starts (a PlayStation .img for OpenEmu): the button says "Preparing…". */
+  prepares: boolean;
 }
 export interface EmulatorStatusResponse {
   /** false — the web version: games are not started from here. */
@@ -184,6 +188,24 @@ export interface EmulatorLaunchRequest {
 export interface EmulatorLaunchResponse {
   emulator: 'OpenEmu' | 'RetroArch';
   core: string | null;
+}
+/** The preparation of a game for the emulator (`GET /api/emulator/progress`), polled while "Preparing…" is shown. */
+export interface EmulatorProgressResponse {
+  preparing: boolean;
+  /** 0…100 while the image is copied (no symbolic link could be made); null otherwise. */
+  percent: number | null;
+}
+/** The games prepared for the emulator in `<data>/temp/emulator` (`GET /api/emulator/cache`). */
+export interface EmulatorCacheResponse {
+  bytes: number;
+  games: number;
+}
+/** `POST /api/emulator/cache/clear`: what was removed and what had to stay (a game that is running). */
+export interface EmulatorCacheClearResponse {
+  removed: number;
+  freedBytes: number;
+  kept: number;
+  keptBytes: number;
 }
 
 // ── Global search ────────────────────────────────────────────────────────────
@@ -362,6 +384,11 @@ export interface AddGameResponse {
   imageName: string | null;
   /** true — no image was chosen and the cover was generated (platform name and title on a colored box). */
   imageGenerated: boolean;
+  /**
+   * true — no image was chosen: the cover is being looked for online in the background (OpenVGDB); a cover is drawn
+   * when none is found. The client shows "Looking for cover…" while `GET /api/covers/status` lists the game.
+   */
+  coverLookup: boolean;
   mode: PlanMode;
   /** true — the game file was packed into a .zip (`rel` ends with .zip). */
   compressed: boolean;
@@ -369,6 +396,22 @@ export interface AddGameResponse {
   /** true — the extension of the game file (.img, .zip) was added to the list of game extensions. */
   extensionsChanged: boolean;
   csv: { mode: 'added' | 'updated'; backupPath: string | null };
+}
+
+// ── Covers found online (OpenVGDB) ────────────────────────────────────────────────────────────
+/** `GET /api/covers/status`: the games of the open folder whose cover is being looked for. */
+export interface CoverStatusResponse {
+  pending: string[];
+}
+/** `POST /api/covers/find`: "Find cover online" for a game of the open folder. */
+export interface CoverFindRequest {
+  rel: string;
+  /** The title of the game (its CSV title), tried after the file name. */
+  title?: string;
+}
+export interface CoverFindResponse {
+  /** A cover was found and saved; false — nothing was found (the cover there is stays, or one was drawn). */
+  found: boolean;
 }
 
 // ── Editing a game in the table ────────────────────────────────────────────────────────────

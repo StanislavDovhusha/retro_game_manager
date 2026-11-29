@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+/* The ellipsis goes to the start: the box is laid out right to left, the path itself stays left to right (<bdi>). */
+.path {
+  display: block;
+  overflow: hidden;
+  direction: rtl;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  border-radius: var(--radius-sm);
+}

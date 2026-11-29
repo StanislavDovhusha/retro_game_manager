@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AUTO_LANG, CSV_DELIMITERS, ENCODINGS, LANGS, THEMES } from '../../shared/constants.ts';
+import { AUTO_LANG, CSV_DELIMITERS, ENCODINGS, LANGS, LIBRARY_VIEWS, THEMES, TILE_SIZE_COUNT } from '../../shared/constants.ts';
 import type { SettingsPatch } from '../models/index.ts';
 import { defineInput } from '../middlewares/validate.ts';
 import { diskPath } from './common.ts';
@@ -34,6 +34,7 @@ export const settingsPatchSchema = z.object({
     .object({ checkOnStartup: z.boolean(), dismissedVersion: z.string().max(64) })
     .partial()
     .optional(),
+  covers: z.object({ autoDownload: z.boolean() }).partial().optional(),
   ui: z
     .object({
       columnWidths: z
@@ -55,6 +56,12 @@ export const settingsPatchSchema = z.object({
         .partial(),
       tourDone: z.boolean(),
       compressZip: z.boolean(),
+      libraryView: z.enum(LIBRARY_VIEWS),
+      tileSize: z
+        .number()
+        .int()
+        .min(0)
+        .max(TILE_SIZE_COUNT - 1),
     })
     .partial()
     .optional(),

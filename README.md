@@ -51,18 +51,38 @@ The app is not signed with a paid developer certificate, so the system asks once
    - a game file of that platform (for example `.nes`, `.sfc`, `.gba` or `.md`), or a `.zip`;
    - a CD image: `.bin` + `.cue`, a CloneCD set (`.ccd` + `.img` + `.sub`) or `.ecm`. The app turns it into a single file the console can read.
 
-   Add a cover picture (PNG, JPG or WEBP), or let the app draw a cover for you. Tags are added afterwards in the table.
+   Add a cover picture (PNG, JPG or WEBP), or leave it out: the app looks for the cover online (see [Privacy](#privacy)) and draws one in the platform's colours when none is found. **Find cover online** in **Details** looks again later. Tags are added afterwards in the table.
 4. **Edit or delete a game.** Double-click a game's title, short name or tags in the table to change them. **Rename game** in the **Details** panel renames the game together with its cover and saves. **Delete game file** removes the game from the card. Its cover and saves stay; remove the cover separately with **Delete image**.
 5. **Search.** Type in the search box at the top to look through the games of all platforms at once.
+6. **List or tiles.** The **View** switch above the games shows them as a table or as tiles with covers; a slider sets the tile size. In the tiles, a game's title, short name and tags are changed in **Details**. Arrow keys move between games, Enter opens **Details**.
+7. **Play on the computer.** **Play in emulator** in **Details** starts the game in OpenEmu (macOS) or RetroArch (Windows, Linux), if one is installed.
+
+The colours follow the light or dark mode of your computer; choose a theme in **Settings → Appearance**.
 
 When you start the app for the first time, a short tour shows these steps. You can start it again in **Settings → Restart tour**.
 
-## Support the project
+## Privacy
 
-If Retro Game Manager saves you time, you can support it on [Ko-fi](https://ko-fi.com/stanislav31259). Each donation brings support for the next console a little closer.
+The app collects no data about you: no accounts, analytics or crash reports, and its logs stay on your computer. It goes online only for:
 
-A ⭐ star on [GitHub](https://github.com/StanislavDovhusha/retro_game_manager) helps other players find the project too.
+- **the update check**: at start, at most once a day, it asks GitHub for the latest release. Turn it off in **Settings → Updates**;
+- **the cover search**: when a game is added without a picture (or with **Find cover online**), it downloads the OpenVGDB game database from GitHub once (then checks it weekly) and the cover from libretro-thumbnails on GitHub or from GameTDB. The picture addresses contain the game names, so these sites learn which games you look covers up for. Turn it off in **Settings → Covers**.
+
+Links (Ko-fi, GitHub, the tips) open in your browser only when you click them.
+
+## Disclaimer
+
+- Use only games and BIOS files you legally own. The app does not download, share or include any games, BIOS or firmware.
+- Covers and screenshots are not part of the app. At the user's command they are downloaded from third-party sources (for example, libretro-thumbnails) and saved only on the user's device. The rights to the images belong to their copyright holders.
+- This project is not affiliated with, endorsed by or sponsored by any console manufacturer. All trademarks belong to their respective owners; console and platform names are used only to describe compatibility.
+- The app comes with ABSOLUTELY NO WARRANTY. Back up your SD card before changing it: the app keeps backups of the game lists it changes, not of the games.
 
 ## License
 
-Retro Game Manager is free software under the GNU General Public License v3.0 (GPL-3.0). See [LICENSE.md](LICENSE.md).
+Retro Game Manager is free software under the GNU General Public License v3.0 or later (GPL-3.0-or-later). See [LICENSE.md](LICENSE.md). The third-party components and their licenses are listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+## Support the project
+
+If Retro Game Manager saves you time, you can support it on [Ko-fi](https://ko-fi.com/stanislav31259). Donations are voluntary and help me spend more time on the project. They do not buy features, support or deadlines.
+
+A ⭐ star on [GitHub](https://github.com/StanislavDovhusha/retro_game_manager) helps other players find the project too.

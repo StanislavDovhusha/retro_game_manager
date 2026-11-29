@@ -4,6 +4,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '../../shared/components/icon/icon.component';
 import { linkedText, pageLink, tipLinks } from './start-tips.links';
+import { BadgeComponent } from '../../shared/ui/badge/badge.component';
 
 type TipId = 'sdCard' | 'firmware';
 
@@ -16,7 +17,7 @@ let instances = 0;
  */
 @Component({
   selector: 'app-start-tips',
-  imports: [IconComponent, NgTemplateOutlet, TranslatePipe],
+  imports: [BadgeComponent, IconComponent, NgTemplateOutlet, TranslatePipe],
   templateUrl: './start-tips.component.html',
   styleUrl: './start-tips.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

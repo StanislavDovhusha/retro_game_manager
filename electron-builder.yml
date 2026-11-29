@@ -27,7 +27,24 @@ files:
   - '!**/node_modules/**/{test,tests,__tests__,spec,example,examples,benchmark,benchmarks,docs}/**'
   - '!**/node_modules/**/*.{ts,mts,cts,tsx}'
   - '!**/node_modules/**/{README,Readme,readme,HISTORY,History,CHANGELOG,Changelog,changelog,SECURITY}*'
+  # Only the sharp binaries of the system that builds (${platform}: darwin, win32 or linux; each system is built on its
+  # own, and a Mac keeps both of its CPUs). A build machine may have those of every system, see the macOS step of the
+  # release workflow. Note: a platform section (win/mac/linux) must not have its own `files`: electron-builder 26 uses
+  # it instead of this list, not in addition, and a list of exclusions only would then pack the whole project.
+  - '!**/node_modules/@img/sharp-*/**'
+  - '**/node_modules/@img/sharp-${platform}-*/**'
+  - '**/node_modules/@img/sharp-libvips-${platform}-*/**'
 asar: true
+# The license texts also lie next to the program (resources/), where the user can open them without unpacking app.asar:
+# the GPL-3.0, the list of third-party components and the texts of the libraries bundled in libvips (licenses/).
+extraResources:
+  - { from: LICENSE.md, to: LICENSE.md }
+  - { from: THIRD_PARTY_LICENSES.md, to: THIRD_PARTY_LICENSES.md }
+  - { from: licenses, to: licenses }
+  # The README of libvips is that package's only list of the bundled libraries and their licenses. The README exclusion
+  # above cannot be undone for one package inside node_modules, so it goes here. Windows has no separate libvips package
+  # (sharp-win32 bundles it): electron-builder then only warns that the file is missing.
+  - { from: 'node_modules/@img/sharp-libvips-${platform}-${arch}/README.md', to: licenses/sharp-libvips-README.md }
 # The only native module is sharp (cover conversion to PNG). It ships prebuilt binaries for every system as separate
 # packages (@img/sharp-<system>-<cpu>, @img/sharp-libvips-<system>-<cpu>), so nothing is compiled here.
 # The binaries cannot be loaded from inside app.asar: they are unpacked next to it (app.asar.unpacked).
@@ -41,8 +58,6 @@ artifactName: Retro-Game-Manager-${version}-${os}-${arch}.${ext}
 
 win:
   icon: resources/icon.ico
-  # Only the sharp binaries of this system (a build machine may have those of every system, see the macOS step of the release workflow).
-  files: ['!**/node_modules/@img/sharp-{darwin,linux,linuxmusl}-*/**', '!**/node_modules/@img/sharp-libvips-{darwin,linux,linuxmusl}-*/**']
   target:
     - { target: nsis, arch: [x64] }
     - { target: portable, arch: [x64] }
@@ -55,8 +70,6 @@ portable:
   artifactName: Retro-Game-Manager-${version}-portable.${ext}
 
 mac:
-  # Both Mac architectures stay (x64 and arm64 builds share the file list); Windows and Linux binaries go.
-  files: ['!**/node_modules/@img/sharp-{win32,linux,linuxmusl}-*/**', '!**/node_modules/@img/sharp-libvips-{linux,linuxmusl}-*/**']
   # Every size from 16 to 1024 px, made by scripts/build-mac-icon.ts (npm run icons).
   icon: resources/icon.icns
   category: public.app-category.utilities
@@ -73,7 +86,6 @@ dmg:
 
 linux:
   icon: resources/icon.png
-  files: ['!**/node_modules/@img/sharp-{darwin,win32}-*/**', '!**/node_modules/@img/sharp-libvips-darwin-*/**']
   category: Utility
   synopsis: Game library manager for the SD cards of retro handheld consoles
   # The .deb format requires a maintainer: the contact shown in the package information.

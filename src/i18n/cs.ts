@@ -323,4 +323,18 @@ export const cs: Readonly<Record<string, string>> = {
     'Název smí obsahovat jen anglická písmena, číslice, mezery a znaky - _ ( ) [ ] . & # :',
   'The short name can contain only English letters, digits and the signs - _ ( ) [ ] . & # :':
     'Krátký název smí obsahovat jen anglická písmena, číslice a znaky - _ ( ) [ ] . & # :',
+  'Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes':
+    'Nepodporovaný formát obrazu: velikost {file} ({size} B) není násobkem 2352 ani 2048 bajtů',
+  'The game could not be prepared for {emulator}: {message}': 'Hru se nepodařilo připravit pro {emulator}: {message}',
+  'Prepared for {emulator}: {rel}': 'Připraveno pro {emulator}: {rel}',
+  'Emulator files removed: {name} ({size} MB, last used {date})':
+    'Soubory emulátoru odstraněny: {name} ({size} MB, naposledy použito {date})',
+  'Prepared emulator files cleared: {count} folders, {size} MB freed':
+    'Připravené soubory emulátoru vymazány: složek: {count}, uvolněno {size} MB',
+  'saving a cover': 'ukládání obalu',
+  'Cover found online for “{title}”': 'Obal pro „{title}“ nalezen online',
+  'No cover found online for “{title}” — a cover was drawn': 'Obal pro „{title}“ se online nenašel – byl nakreslen',
+  'No cover found online for “{title}”': 'Obal pro „{title}“ se online nenašel',
+  'The OpenVGDB database was downloaded ({version})': 'Databáze OpenVGDB stažena ({version})',
+  'The OpenVGDB database could not be downloaded: {message}': 'Databázi OpenVGDB se nepodařilo stáhnout: {message}',
 };

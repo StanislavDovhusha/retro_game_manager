@@ -1,0 +1,140 @@
+:host {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--button-height);
+  padding: 0 var(--button-padding);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-md);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font: inherit;
+  gap: var(--space-2);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+
+  /* secondary (default) */
+  --button-bg: rgb(var(--c-control));
+  --button-bg-hover: rgb(var(--c-control-hover));
+  --button-bg-active: rgb(var(--c-strong));
+  --button-border: rgb(var(--c-control-border));
+  --button-fg: rgb(var(--c-fg));
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────── */
+:host(.is-sm) {
+  --button-height: 28px;
+  --button-padding: var(--space-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+:host(.is-md) {
+  --button-height: var(--space-8);
+  --button-padding: var(--space-3);
+}
+:host(.is-lg) {
+  --button-height: 40px;
+  --button-padding: var(--space-4);
+  font-size: var(--text-md);
+}
+:host(.is-icon-only) {
+  width: var(--button-height);
+  padding: 0;
+}
+/* A small button keeps a 32 × 32 click area (WCAG target size). */
+:host(.is-sm)::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  min-width: 32px;
+}
+
+/* ── Variants ──────────────────────────────────────────────────────── */
+:host(.is-primary) {
+  --button-bg: rgb(var(--c-accent));
+  --button-bg-hover: rgb(var(--c-accent-hover));
+  --button-bg-active: rgb(var(--c-accent-hover));
+  --button-border: rgb(var(--c-accent));
+  --button-fg: rgb(var(--c-on-accent));
+}
+:host(.is-ghost) {
+  --button-bg: transparent;
+  --button-bg-hover: rgb(var(--c-tint));
+  --button-bg-active: rgb(var(--c-strong));
+  --button-border: transparent;
+  --button-fg: inherit;
+}
+:host(.is-danger) {
+  --button-bg: transparent;
+  --button-bg-hover: rgb(var(--c-danger) / 0.1);
+  --button-bg-active: rgb(var(--c-danger) / 0.18);
+  --button-border: rgb(var(--c-danger) / 0.6);
+  --button-fg: rgb(var(--c-danger));
+}
+:host(.is-danger-solid) {
+  --button-bg: rgb(var(--c-danger-solid));
+  --button-bg-hover: rgb(var(--c-danger-solid-hover));
+  --button-bg-active: rgb(var(--c-danger-solid-hover));
+  --button-border: rgb(var(--c-danger-solid));
+  --button-fg: rgb(var(--c-on-accent));
+}
+
+/* ── States ────────────────────────────────────────────────────────── */
+:host(:hover:not([disabled])) {
+  background: var(--button-bg-hover);
+}
+:host(.is-danger:hover:not([disabled])),
+:host(.is-primary:hover:not([disabled])),
+:host(.is-danger-solid:hover:not([disabled])) {
+  border-color: var(--button-bg-hover);
+}
+:host(.is-danger:hover:not([disabled])) {
+  border-color: rgb(var(--c-danger));
+}
+:host(:active:not([disabled])) {
+  background: var(--button-bg-active);
+  transform: translateY(1px);
+}
+/* Disabled: the same neutral look for every variant, so a disabled main action never reads as the active one. */
+:host([disabled]:not(.is-loading)) {
+  cursor: not-allowed;
+  background: rgb(var(--c-tint));
+  border-color: rgb(var(--c-line));
+  color: rgb(var(--c-fg-secondary));
+}
+:host(.is-ghost[disabled]:not(.is-loading)) {
+  background: transparent;
+  border-color: transparent;
+}
+:host(.is-loading) {
+  cursor: progress;
+}
+
+.content {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+:host(.is-sm),
+:host(.is-sm) .content {
+  gap: calc(var(--space-1) * 1.5);
+}
+/* Loading: the spinner takes the place of the leading icon, the text stays (the width does not change). */
+:host(.is-loading) .content > app-icon:first-child {
+  display: none;
+}
+/* A disabled link cannot be clicked either. */
+:host(a[aria-disabled='true']) {
+  pointer-events: none;
+}

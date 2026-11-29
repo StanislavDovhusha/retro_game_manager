@@ -2,6 +2,12 @@ import fsp from 'node:fs/promises';
 import { t } from '../../i18n/index.ts';
 import { ValidationError } from '../../utils/errors.ts';
 
+/*
+ * Based on unecm (ECM 1.0), Copyright (C) 2002 Neill Corlett, licensed under the GNU General Public License version 2
+ * or (at your option) any later version; used here under GPL-3.0-or-later, the license of this project. The lookup
+ * tables, the ECC/EDC computation and the record format follow unecm.c (see THIRD_PARTY_LICENSES.md).
+ */
+
 /**
  * ECM ("Error Code Modeler", Neill Corlett) packs a raw CD image by dropping what can be recomputed: the sync
  * pattern, the mode byte, the EDC checksum and the ECC parity of every data sector. Unpacking rebuilds the sectors

@@ -6,7 +6,7 @@ import type { TourSide } from './tour.logic';
  */
 export interface TourStep {
   /** Names the texts: `tour.steps.<id>.*`. */
-  readonly id: 'sdCard' | 'platform' | 'addGame' | 'edit' | 'delete' | 'search';
+  readonly id: 'sdCard' | 'platform' | 'addGame' | 'viewMode' | 'edit' | 'delete' | 'search';
   /**
    * Elements to highlight, most wanted first: the first one that is on screen is used. When none is (the table is not
    * shown yet, no game is selected…), the tooltip is shown in the middle of the window over the dimmed screen.
@@ -23,7 +23,10 @@ export const TOUR_STEPS: readonly TourStep[] = [
   // The platform cards of the main screen while no platform is open, otherwise the platform choice of the left panel.
   { id: 'platform', targets: ['[data-tour="platform-cards"]', '[data-tour="platform"]'], needsCard: true, side: 'bottom' },
   { id: 'addGame', targets: ['[data-tour="add-game"]'], needsCard: true, side: 'bottom' },
-  { id: 'edit', targets: ['app-game-list app-game-row', 'app-game-list'], needsCard: true, side: 'bottom' },
+  // The List / Tiles switch above the games (shown once a platform is open).
+  { id: 'viewMode', targets: ['[data-tour="view-mode"]'], needsCard: true, side: 'bottom' },
+  // A row of the table; in the tiles the title, short name and tags are edited in Details.
+  { id: 'edit', targets: ['app-game-list-table app-game-row', 'app-game-list-table', 'app-game-details'], needsCard: true, side: 'bottom' },
   { id: 'delete', targets: ['[data-tour="delete-selected"]', '[data-tour="delete-game"]'], needsCard: true, side: 'bottom' },
   { id: 'search', targets: ['[data-tour="search"]'], needsCard: true, side: 'bottom' },
 ];

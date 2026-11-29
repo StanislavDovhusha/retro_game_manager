@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
 
 /**
  * Desktop-style frame: a top bar, three columns and a status bar.
@@ -10,7 +11,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
  */
 @Component({
   selector: 'app-shell',
-  imports: [IconComponent, TranslatePipe],
+  imports: [TooltipDirective, IconComponent, TranslatePipe],
   templateUrl: './app-shell.component.html',
   styleUrl: './app-shell.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

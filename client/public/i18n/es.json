@@ -48,14 +48,15 @@
     "titleHint": "Se rellena a partir del nombre del archivo; puedes cambiarlo. El título debe ser único.",
     "titleLabel": "Título del juego",
     "titlePipe": "El título no puede contener el carácter «|»: la consola lo usa para separar los campos de sus listas de juegos.",
-    "titlePlaceholder": "Por ejemplo: The Legend of Zelda",
+    "titlePlaceholder": "Por ejemplo: Crystal Quest II",
     "cloneCdTarget": "El .img del conjunto CloneCD se guardará como",
     "ecmTarget": "El archivo ECM se descomprimirá en",
     "compressZip": "Comprimir en .zip",
     "compressZipHint": "El archivo del juego se empaqueta en un archivo comprimido con el nombre del juego; dentro, el archivo conserva su nombre.",
     "zipAlready": "El archivo ya es un ZIP: no hay nada que comprimir.",
     "zipTarget": "Se empaquetará en",
-    "zipInside": "que contiene"
+    "zipInside": "que contiene",
+    "legalNote": "Usa solo juegos y archivos BIOS que poseas legalmente."
   },
   "buttons": {
     "add": "Añadir",
@@ -156,7 +157,7 @@
     },
     "dev": {
       "1": "Cada donación suma +1 a la velocidad de desarrollo del proyecto.",
-      "2": "Ayuda al proyecto a subir de nivel: en la siguiente fase esperan nuevas funciones.",
+      "2": "Ayuda al proyecto a subir de nivel: todo apoyo cuenta.",
       "3": "Los bugs temen las donaciones. Cada una financia otro combate contra el jefe del código.",
       "4": "Guardando partida… Tu apoyo mantiene este proyecto lejos del Game Over."
     },
@@ -180,6 +181,11 @@
     "server": "Error del servidor ({{status}})",
     "upload": "Error al subir el archivo ({{status}})"
   },
+  "findCover": {
+    "confirm": "Buscar carátula",
+    "text": "Si se encuentra en internet una carátula de «{{title}}», sustituirá a la actual.",
+    "title": "¿Buscar una carátula en internet?"
+  },
   "fields": {
     "shortName": "Nombre corto"
   },
@@ -194,7 +200,10 @@
       "deleteImage": "Eliminar imagen",
       "play": "Jugar en el emulador",
       "rename": "Renombrar juego",
-      "replaceImage": "Cambiar imagen"
+      "replaceImage": "Cambiar imagen",
+      "preparing": "Preparando…",
+      "preparingPercent": "Preparando… {{percent}} %",
+      "findCover": "Buscar carátula en internet"
     },
     "coverAlt": "Carátula: {{title}}",
     "csv": {
@@ -225,7 +234,9 @@
       "auto": "encontrada automáticamente",
       "manual": "elegida manualmente",
       "none": "ninguna"
-    }
+    },
+    "coverLooking": "Buscando carátula…",
+    "findCoverHint": "Buscar la carátula de este juego en la base de datos OpenVGDB"
   },
   "gameList": {
     "ascending": "ascendente",
@@ -243,6 +254,7 @@
     "empty": "(vacío)",
     "entryWithoutTitles": "Entrada sin títulos",
     "folder": "Carpeta:",
+    "gridLabel": "Juegos",
     "hiddenByFilter": " (ocultos por el filtro: {{count}})",
     "noData": "sin datos",
     "noGames": "No se han encontrado juegos. Cambia el filtro o elige otra carpeta.",
@@ -255,8 +267,28 @@
     "selected": "Seleccionados:",
     "showAll": "Mostrar todo",
     "sort": "Ordenar",
+    "sortBy": "Ordenar por",
+    "sortFields": {
+      "csv": "Entrada CSV",
+      "name": "Título",
+      "size": "Tamaño"
+    },
     "sortTitle": "Orden: {{direction}}; haz clic para cambiarlo",
-    "unsupportedTitle": "El título contiene caracteres no admitidos. Cambia el nombre del juego."
+    "tileSize": "Tamaño de los mosaicos",
+    "tileSizes": {
+      "huge": "Muy grande",
+      "large": "Grande",
+      "medium": "Mediano",
+      "small": "Pequeño"
+    },
+    "unsupportedTitle": "El título contiene caracteres no admitidos. Cambia el nombre del juego.",
+    "view": {
+      "grid": "Mosaico",
+      "gridHint": "Mosaico: carátulas en cuadrícula",
+      "label": "Vista",
+      "list": "Lista",
+      "listHint": "Lista: una tabla con columnas"
+    }
   },
   "gameThumb": {
     "noImage": "Sin imagen"
@@ -393,6 +425,11 @@
     "title": "Renombrar juego",
     "willBeRenamed": "Se renombrará"
   },
+  "replaceImage": {
+    "confirm": "Elegir una imagen nueva",
+    "text": "La carátula actual de «{{title}}» se eliminará y se sustituirá por la imagen que elijas a continuación. No se puede deshacer.",
+    "title": "¿Reemplazar la carátula?"
+  },
   "sdCard": {
     "choosePlatform": "— elige una plataforma —",
     "contents": "Contenido de la tarjeta",
@@ -416,7 +453,11 @@
     "about": {
       "license": "Licencia:",
       "source": "Código fuente:",
-      "title": "Acerca de"
+      "title": "Acerca de",
+      "thirdParty": "Licencias de terceros",
+      "warranty": "Este programa se ofrece SIN NINGUNA GARANTÍA. Es software libre: puedes redistribuirlo según los términos de su licencia.",
+      "legalCopies": "Usa solo juegos y archivos BIOS que poseas legalmente.",
+      "trademarks": "Este proyecto no está afiliado, respaldado ni patrocinado por ningún fabricante de consolas. Todas las marcas pertenecen a sus respectivos propietarios."
     },
     "columns": {
       "auto": {
@@ -452,6 +493,20 @@
       "label": "Modelo de consola",
       "title": "Consola"
     },
+    "appearance": {
+      "dark": "Oscuro",
+      "hint": "«Igual que el sistema» sigue el modo claro u oscuro de tu ordenador. El botón del sol / la luna de la barra superior cambia entre claro y oscuro.",
+      "light": "Claro",
+      "system": "Igual que el sistema",
+      "theme": "Tema",
+      "title": "Apariencia"
+    },
+    "covers": {
+      "autoDownload": "Descargar carátulas automáticamente",
+      "hint": "Cuando se añade un juego sin imagen, su carátula se busca en la base de datos OpenVGDB (por el hash del archivo, el número de serie del disco o el nombre del archivo), y se descarga del sitio al que apunta la base. Si no se encuentra ninguna, se dibuja una carátula con los colores de la plataforma. La base (unos 40 MB) se descarga en la carpeta de datos de la aplicación la primera vez y se comprueba si hay actualizaciones una vez por semana.",
+      "title": "Carátulas",
+      "notice": "Las portadas y las capturas de pantalla no forman parte de la aplicación. Por orden del usuario se descargan de fuentes de terceros (por ejemplo, libretro-thumbnails) y se guardan solo en su dispositivo. Los derechos sobre las imágenes pertenecen a sus titulares. La búsqueda envía los nombres de tus juegos a esos sitios; desactívala si no lo deseas."
+    },
     "donate": {
       "title": "Ventana de apoyo",
       "autoShow": "Mostrar de vez en cuando la ventana de apoyo automáticamente, después de acciones con juegos (añadir, eliminar, editar)"
@@ -462,7 +517,9 @@
       "hint": "Déjalo vacío para encontrar {{emulator}} automáticamente. Elígelo aquí si está instalado en otro lugar.",
       "label": "Ruta del emulador ({{emulator}})",
       "placeholder": "Se encuentra automáticamente",
-      "title": "Emulador"
+      "title": "Emulador",
+      "cache": "Discos preparados: {{count}}, {{size}}",
+      "cacheHint": "Los discos de PlayStation en formato .img se preparan para OpenEmu en la carpeta de datos de la aplicación: un archivo .cue y un enlace a la imagen de la tarjeta (una copia solo si no se puede crear el enlace). Las carpetas sin usar durante 24 horas se eliminan, y entre todas no superan los 5 GB."
     },
     "extensions": {
       "hint": "Separadas por comas. Una lista vacía significa todos los archivos excepto las imágenes.",
@@ -615,7 +672,12 @@
     "syncCsvCreated": "Se ha creado el archivo CSV",
     "syncTagsColumn": "Columna de etiquetas añadida (filas: {{count}})",
     "sdRootUnavailable": "La tarjeta SD seleccionada anteriormente no está disponible. Vuelve a seleccionarla.",
-    "sdRootMacAccess": " Permite el acceso en Ajustes del Sistema → Privacidad y seguridad → Archivos y carpetas."
+    "sdRootMacAccess": " Permite el acceso en Ajustes del Sistema → Privacidad y seguridad → Archivos y carpetas.",
+    "emulatorCacheCleared": "Archivos preparados borrados: {{count}} eliminados, {{size}} liberados.",
+    "emulatorCacheKept": " Se conservan {{count}}: el juego está en marcha.",
+    "coverFound": "Carátula de «{{title}}» encontrada en internet.",
+    "coverNotFound": "No se encontró en internet ninguna carátula de «{{title}}».",
+    "gameAddedCoverLookup": " Buscando su carátula en internet…"
   },
   "tour": {
     "back": "Atrás",
@@ -647,6 +709,10 @@
       "search": {
         "text": "El campo de búsqueda recorre todas las carpetas de plataforma de la tarjeta: títulos, nombres cortos, nombres de archivo y etiquetas. Con ↑ / ↓ eliges un resultado, y Enter abre su plataforma y selecciona el juego.",
         "title": "Busca en todas las plataformas"
+      },
+      "viewMode": {
+        "text": "Aquí cambias entre la tabla y el mosaico de carátulas; la elección se recuerda. En el mosaico, el control deslizante ajusta el tamaño y la lista de al lado ordena los juegos. Haz clic en un juego o pulsa Enter para abrirlo en «Detalles», donde editas su título, nombre corto y etiquetas. Las flechas recorren los juegos y Supr borra el seleccionado.",
+        "title": "Lista o mosaico"
       }
     },
     "waitingForCard": "El recorrido continuará cuando elijas la tarjeta SD."

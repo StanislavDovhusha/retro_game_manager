@@ -11,7 +11,7 @@
 }
 
 .joke-body {
-  transition: opacity 300ms ease;
+  transition: opacity var(--duration-slow) var(--ease-standard);
 }
 
 .joke-hidden {

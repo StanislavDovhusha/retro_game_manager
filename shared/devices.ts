@@ -29,6 +29,11 @@ export interface PlatformInfo {
   zip: boolean;
   /** The system of the platform for the computer's emulators (FC, SFC, GBA, PS, …: see services/emulator/catalog.ts). */
   system: string;
+  /**
+   * The systems of the OpenVGDB database (`SYSTEMS.systemOEID`, e.g. `openemu.system.psx`) whose games the cover
+   * search looks among; absent or empty — no cover is looked for (one is drawn).
+   */
+  openvgdb?: string[];
   cover: CoverPalette;
 }
 

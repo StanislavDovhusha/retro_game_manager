@@ -32,8 +32,47 @@ test('sharp (cover conversion) is a run-time dependency, unpacked from the asar 
   assert.ok(config.includes('node_modules/sharp/'), 'the module itself');
   assert.ok(config.includes('node_modules/@img/'), 'its prebuilt libvips binaries');
   const workflow = read('.github/workflows/release.yml');
-  assert.ok(workflow.includes('for cpu in x64 arm64'), 'both Mac architectures');
-  assert.ok(workflow.includes('--os=darwin --cpu="$cpu" "sharp@$version"'), 'the sharp binaries of each one');
+  // Both Mac architectures are installed in a loop (each into its own folder) and must both end up in node_modules/@img.
+  assert.match(workflow, /for cpu in x64 arm64; do/);
+  assert.match(workflow, /--os=darwin --cpu="\$cpu" "sharp@\$version"/);
+  assert.ok(workflow.includes('test -d node_modules/@img/sharp-darwin-x64 && test -d node_modules/@img/sharp-darwin-arm64'));
+});
+
+test('license texts: shipped next to the program, with the texts of the libraries bundled in libvips', () => {
+  const config = read('electron-builder.yml');
+  for (const file of ['LICENSE.md', 'THIRD_PARTY_LICENSES.md', 'licenses'])
+    assert.ok(config.includes(`{ from: ${file}, to: ${file} }`), `${file} in extraResources`);
+  assert.ok(
+    config.includes("from: 'node_modules/@img/sharp-libvips-${platform}-${arch}/README.md', to: licenses/sharp-libvips-README.md"),
+    'the license table of libvips',
+  );
+  // The licenses of the libraries inside @img/sharp-libvips-* that the package does not ship as files.
+  for (const file of [
+    'LGPL-3.0.txt',
+    'MPL-1.1.txt',
+    'FreeType-FTL.txt',
+    'fontconfig.txt',
+    'libpng.txt',
+    'libtiff.md',
+    'aom-BSD-2-Clause.txt',
+    'aom-PATENT-LICENSE.txt',
+    'mozjpeg.md',
+    'zlib-ng.md',
+    'libimagequant.txt',
+    'Lucide-ISC.txt',
+  ]) {
+    assert.ok(fs.existsSync(path.join(root, 'licenses', file)), `licenses/${file}`);
+    assert.ok(read('licenses/README.md').includes(`\`${file}\``), `licenses/README.md names ${file}`);
+  }
+  const notices = read('THIRD_PARTY_LICENSES.md');
+  // The source link names the libvips build sharp installs (it changes with a sharp update).
+  const sharpPkg = JSON.parse(read('node_modules/sharp/package.json')) as { optionalDependencies: Record<string, string> };
+  const libvips = sharpPkg.optionalDependencies['@img/sharp-libvips-linux-x64'];
+  assert.ok(libvips, 'sharp names its libvips build');
+  for (const file of ['THIRD_PARTY_LICENSES.md', 'licenses/README.md'])
+    assert.ok(read(file).includes(`lovell/sharp-libvips/releases/tag/v${libvips}`), `${file}: the source of libvips ${libvips}`);
+  assert.ok(notices.includes('Neill Corlett'), 'the ECM decoder credits unecm');
+  assert.ok(notices.includes('Lucide'), 'the interface icons credit Lucide');
 });
 
 test('the main process compiles to the file named in package.json', () => {
@@ -53,6 +92,11 @@ test('electron-builder.yml: formats, icons and packaged files', () => {
   // Everything the main process loads at run time has to be in the package.
   for (const entry of ['build/electron/', 'build/src/', 'build/shared/', 'electron/preload.cjs', 'dist/', 'devices/*.json', 'LICENSE.md'])
     assert.ok(config.includes(entry), entry);
+  // electron-builder 26 uses a platform's own `files` instead of the top-level list: one holding only exclusions packed
+  // the whole project (sources, tests, internal documents) into the 1.0.0 installers.
+  for (const section of ['win', 'mac', 'linux'])
+    assert.doesNotMatch(config.match(new RegExp(`^${section}:\\n((?:[ #].*\\n|\\n)*)`, 'm'))?.[1] ?? '', /^ {2}files:/m, section);
+  assert.ok(config.includes("'**/node_modules/@img/sharp-${platform}-*/**'"), 'only the sharp binaries of the building system');
   assert.ok(!/^version:/m.test(config), 'the version comes from package.json');
   assert.equal(
     config.match(/^productName: (.+)$/m)?.[1],

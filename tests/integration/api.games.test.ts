@@ -347,6 +347,32 @@ test('the "Compress to .zip" choice is remembered in the settings', async () => 
   await api('PUT', '/api/settings', { body: { ui: { compressZip: false } } });
 });
 
+test('the colour theme can follow the system, or be light or dark', async () => {
+  const before = (await api('GET', '/api/settings')).body?.settings as { theme: string };
+  for (const theme of ['system', 'light', 'dark']) {
+    assert.equal((await api('PUT', '/api/settings', { body: { theme } })).status, 200, theme);
+    assert.equal(((await api('GET', '/api/settings')).body?.settings as { theme: string }).theme, theme);
+  }
+  assert.equal((await api('PUT', '/api/settings', { body: { theme: 'blue' } })).status, 400, 'an unknown theme is refused');
+  await api('PUT', '/api/settings', { body: { theme: before.theme } });
+});
+
+test('the view of the games (list or tiles) and the tile size are remembered in the settings', async () => {
+  type Ui = { ui: { libraryView: string; tileSize: number; compressZip: boolean } };
+  const defaults = (await api('GET', '/api/settings')).body?.settings as Ui;
+  assert.equal(defaults.ui.libraryView, 'list', 'the table is the default view');
+  assert.equal(defaults.ui.tileSize, 1);
+  assert.equal((await api('PUT', '/api/settings', { body: { ui: { libraryView: 'grid', tileSize: 3 } } })).status, 200);
+  const saved = (await api('GET', '/api/settings')).body?.settings as Ui;
+  assert.equal(saved.ui.libraryView, 'grid');
+  assert.equal(saved.ui.tileSize, 3);
+  assert.equal(saved.ui.compressZip, defaults.ui.compressZip, 'the other ui settings are kept');
+  for (const ui of [{ libraryView: 'table' }, { tileSize: 4 }, { tileSize: -1 }, { tileSize: 1.5 }]) {
+    assert.equal((await api('PUT', '/api/settings', { body: { ui } })).status, 400, JSON.stringify(ui));
+  }
+  await api('PUT', '/api/settings', { body: { ui: { libraryView: 'list', tileSize: 1 } } });
+});
+
 test('an incomplete set and a damaged archive are refused; nothing is left on the card', async () => {
   await resetCard();
   const dir = path.join(work, 'broken');

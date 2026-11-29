@@ -27,7 +27,8 @@ async function resetCard(): Promise<void> {
   await write(p('SFC', 'filelist.csv'), 'Mario.zip,Mario,mario\n');
   assert.equal((await api('PUT', '/api/sd/root', { body: { root: sd } })).status, 200);
   assert.equal((await api('PUT', '/api/sd/platform', { body: { name: 'SFC' } })).status, 200);
-  assert.equal((await api('PUT', '/api/settings', { body: { extensions: ['zip'] } })).status, 200);
+  // The cover drawn right away, as with "Download covers automatically" off (the online search: api.coverSearch.test.ts).
+  assert.equal((await api('PUT', '/api/settings', { body: { extensions: ['zip'], covers: { autoDownload: false } } })).status, 200);
 }
 
 const setCover = (rel: string, imagePath: string) => api('PUT', '/api/games/image', { body: { rel, imagePath } });

@@ -1,12 +1,9 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
 import type { UpdateRelease, UpdateStatusResponse } from '../../shared/api.ts';
 import { RELEASES_URL as RELEASES_PAGE_URL } from '../../shared/app-info.ts';
-import { config } from '../config/index.ts';
 import type { Settings } from '../models/index.ts';
+import { currentVersion, userAgent } from '../utils/appVersion.ts';
 import { errorMessage } from '../utils/guards.ts';
 import { logger } from '../utils/logger.ts';
-import { findProjectRoot } from '../utils/projectRoot.ts';
 import { getSettings, patchInternal } from './settingsService.ts';
 import { isNewer, releaseVersion } from './update/version.ts';
 
@@ -33,24 +30,6 @@ export function setUpdateFetcher(replacement: UpdateFetcher | null): void {
   fetcher = replacement ?? realFetch;
 }
 
-let packageVersion: string | null = null;
-
-/** The version of this application: the desktop shell's app.getVersion(), or package.json. */
-export async function currentVersion(): Promise<string> {
-  if (config.appVersion) return config.appVersion;
-  if (packageVersion === null) {
-    try {
-      const root = await findProjectRoot(import.meta.url);
-      const pkg = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8')) as { version?: unknown };
-      packageVersion = typeof pkg.version === 'string' ? pkg.version : '0.0.0';
-    } catch (err) {
-      logger.warn({ err: errorMessage(err) }, 'Update check: the application version could not be read');
-      packageVersion = '0.0.0';
-    }
-  }
-  return packageVersion;
-}
-
 type FetchResult = { ok: true; release: UpdateRelease | null } | { ok: false };
 
 const text = (value: unknown): string => (typeof value === 'string' ? value : '');
@@ -70,7 +49,7 @@ async function fetchLatest(): Promise<FetchResult> {
   let response: Response;
   try {
     response = await fetcher(RELEASES_URL, {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'retro-game-manager', 'X-GitHub-Api-Version': '2022-11-28' },
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': await userAgent(), 'X-GitHub-Api-Version': '2022-11-28' },
       signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
     });
   } catch (err) {

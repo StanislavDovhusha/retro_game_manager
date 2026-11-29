@@ -36,6 +36,10 @@ const platformSchema = z
     name: z.string().min(1).max(128),
     zip: z.boolean().default(true),
     system: z.string().min(1).max(32).optional(),
+    openvgdb: z
+      .array(z.string().regex(/^openemu\.system\.[a-z0-9]+$/))
+      .max(8)
+      .optional(),
     cover: z.object({ from: color, to: color, accent: color, text: color.default('#ffffff') }).strict(),
   })
   .strict();

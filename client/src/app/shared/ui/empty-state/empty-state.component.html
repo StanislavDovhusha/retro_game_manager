@@ -1,0 +1,11 @@
+@if (icon(); as name) {
+  <span class="icon"><app-icon [name]="name" [size]="compact() ? 'xl' : '2xl'" /></span>
+}
+@if (heading()) {
+  <p class="heading">{{ heading() }}</p>
+}
+@if (description()) {
+  <p class="description">{{ description() }}</p>
+}
+<ng-content />
+<div class="actions"><ng-content select="[actions]" /></div>

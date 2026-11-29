@@ -48,14 +48,15 @@
     "titleHint": "Filled in from the file name; you can change it. The title must be unique.",
     "titleLabel": "Game title",
     "titlePipe": "The title cannot contain the “|” character: the console uses it to separate the fields of its game lists.",
-    "titlePlaceholder": "For example: The Legend of Zelda",
+    "titlePlaceholder": "For example: Crystal Quest II",
     "cloneCdTarget": "The .img of the CloneCD set will be saved as",
     "ecmTarget": "The ECM archive will be unpacked into",
     "compressZip": "Compress to .zip",
     "compressZipHint": "The game file is packed into an archive named after the game; inside it the file keeps its name.",
     "zipAlready": "The file is already a ZIP archive — there is nothing to compress.",
     "zipTarget": "It will be packed into",
-    "zipInside": "containing"
+    "zipInside": "containing",
+    "legalNote": "Use only games and BIOS files you legally own."
   },
   "buttons": {
     "add": "Add",
@@ -156,7 +157,7 @@
     },
     "dev": {
       "1": "Every donation adds +1 to the project’s development speed.",
-      "2": "Help the project level up: new features are waiting on the next stage.",
+      "2": "Help the project level up: every bit of support counts.",
       "3": "Bugs fear donations. Each one funds another boss fight with the code.",
       "4": "Saving progress... Your support keeps this project away from Game Over."
     },
@@ -180,6 +181,11 @@
     "server": "Server error ({{status}})",
     "upload": "Upload error ({{status}})"
   },
+  "findCover": {
+    "confirm": "Find cover",
+    "text": "If a cover of “{{title}}” is found online, it replaces the current one.",
+    "title": "Look for a cover online?"
+  },
   "fields": {
     "shortName": "Short name"
   },
@@ -194,7 +200,10 @@
       "deleteImage": "Delete image",
       "play": "Play in emulator",
       "rename": "Rename game",
-      "replaceImage": "Replace image"
+      "replaceImage": "Replace image",
+      "preparing": "Preparing…",
+      "preparingPercent": "Preparing… {{percent}}%",
+      "findCover": "Find cover online"
     },
     "coverAlt": "Cover: {{title}}",
     "csv": {
@@ -225,7 +234,9 @@
       "auto": "found automatically",
       "manual": "chosen manually",
       "none": "none"
-    }
+    },
+    "coverLooking": "Looking for cover…",
+    "findCoverHint": "Find this game’s cover in the OpenVGDB database"
   },
   "gameList": {
     "ascending": "ascending",
@@ -243,6 +254,7 @@
     "empty": "(empty)",
     "entryWithoutTitles": "Entry without titles",
     "folder": "Folder:",
+    "gridLabel": "Games",
     "hiddenByFilter": " (hidden by filter: {{count}})",
     "noData": "no data",
     "noGames": "No games found. Change the filter or choose another folder.",
@@ -255,8 +267,28 @@
     "selected": "Selected:",
     "showAll": "Show all",
     "sort": "Sort",
+    "sortBy": "Sort by",
+    "sortFields": {
+      "csv": "CSV entry",
+      "name": "Title",
+      "size": "Size"
+    },
     "sortTitle": "Sorting: {{direction}} — click to change",
-    "unsupportedTitle": "Title contains unsupported characters. Please rename the game."
+    "tileSize": "Tile size",
+    "tileSizes": {
+      "huge": "Extra large",
+      "large": "Large",
+      "medium": "Medium",
+      "small": "Small"
+    },
+    "unsupportedTitle": "Title contains unsupported characters. Please rename the game.",
+    "view": {
+      "grid": "Tiles",
+      "gridHint": "Tiles: covers in a grid",
+      "label": "View",
+      "list": "List",
+      "listHint": "List: a table with columns"
+    }
   },
   "gameThumb": {
     "noImage": "No image"
@@ -393,6 +425,11 @@
     "title": "Rename game",
     "willBeRenamed": "Will be renamed"
   },
+  "replaceImage": {
+    "confirm": "Choose a new picture",
+    "text": "The current cover of “{{title}}” will be deleted and replaced with the picture you choose next. This cannot be undone.",
+    "title": "Replace the cover?"
+  },
   "sdCard": {
     "choosePlatform": "— choose a platform —",
     "contents": "Card contents",
@@ -416,7 +453,11 @@
     "about": {
       "license": "License:",
       "source": "Source code:",
-      "title": "About"
+      "title": "About",
+      "thirdParty": "Third-party licenses",
+      "warranty": "This program comes with ABSOLUTELY NO WARRANTY. It is free software: you may redistribute it under the terms of its license.",
+      "legalCopies": "Use only games and BIOS files you legally own.",
+      "trademarks": "This project is not affiliated with, endorsed by or sponsored by any console manufacturer. All trademarks belong to their respective owners."
     },
     "columns": {
       "auto": {
@@ -452,6 +493,20 @@
       "label": "Console model",
       "title": "Console"
     },
+    "appearance": {
+      "dark": "Dark",
+      "hint": "“Same as system” follows the light or dark mode of your computer. The sun / moon button in the top bar switches between light and dark.",
+      "light": "Light",
+      "system": "Same as system",
+      "theme": "Theme",
+      "title": "Appearance"
+    },
+    "covers": {
+      "autoDownload": "Download covers automatically",
+      "hint": "When a game is added without a picture, its cover is looked for in the OpenVGDB database (by the file’s hash, the disc serial or the file name), and downloaded from the site the database points to. If none is found, a cover is drawn in the platform’s colors. The database (about 40 MB) is downloaded into the app’s data folder on first use and checked for updates once a week.",
+      "title": "Covers",
+      "notice": "Covers and screenshots are not part of the app. At the user's command they are downloaded from third-party sources (for example, libretro-thumbnails) and saved only on the user's device. The rights to the images belong to their copyright holders. The search sends the names of your games to these sites; turn it off if you do not want that."
+    },
     "donate": {
       "title": "Support popup",
       "autoShow": "Show the support popup automatically now and then, after actions with games (adding, deleting, editing)"
@@ -462,7 +517,9 @@
       "hint": "Leave empty to find {{emulator}} automatically. Choose it here if it is installed somewhere else.",
       "label": "Emulator path ({{emulator}})",
       "placeholder": "Found automatically",
-      "title": "Emulator"
+      "title": "Emulator",
+      "cache": "Prepared discs: {{count}}, {{size}}",
+      "cacheHint": "PlayStation .img discs are prepared for OpenEmu in the app’s data folder: a .cue file and a link to the image on the card (a copy only when no link can be made). Folders not used for 24 hours are removed, and all of them together stay under 5 GB."
     },
     "extensions": {
       "hint": "Comma-separated. An empty list means all files except images.",
@@ -615,7 +672,12 @@
     "syncCsvCreated": "The CSV file was created",
     "syncTagsColumn": "Tags column added to {{count}} row(s)",
     "sdRootUnavailable": "The previously selected SD card is not available. Please select it again.",
-    "sdRootMacAccess": " Allow access in System Settings → Privacy & Security → Files and Folders."
+    "sdRootMacAccess": " Allow access in System Settings → Privacy & Security → Files and Folders.",
+    "emulatorCacheCleared": "Prepared files cleared: {{count}} removed, {{size}} freed.",
+    "emulatorCacheKept": " {{count}} kept: the game is running.",
+    "coverFound": "Cover of “{{title}}” found online.",
+    "coverNotFound": "No cover of “{{title}}” was found online.",
+    "gameAddedCoverLookup": " Looking for its cover online…"
   },
   "tour": {
     "back": "Back",
@@ -647,6 +709,10 @@
       "search": {
         "text": "The search field looks through every platform folder of the card: titles, short names, file names and tags. ↑ / ↓ choose a result, Enter opens its platform and selects the game.",
         "title": "Search all platforms"
+      },
+      "viewMode": {
+        "text": "Switch between the table and tiles with covers here; your choice is remembered. In the tiles, the slider sets their size and the list next to it sorts them. Click a tile or press Enter to open it in Details, where you edit its title, short name and tags. The arrow keys move between games, and Delete deletes the selected one.",
+        "title": "List or tiles"
       }
     },
     "waitingForCard": "The tour will go on once you choose the SD card."

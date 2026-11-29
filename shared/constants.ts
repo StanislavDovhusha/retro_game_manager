@@ -30,11 +30,18 @@ export function matchLang(preferred: readonly string[]): (typeof LANGS)[number] 
   return DEFAULT_LANG;
 }
 
-export const THEMES = ['dark', 'light'] as const;
+/** Colour themes: `system` follows the light or dark mode of the operating system (the default of a fresh install). */
+export const THEMES = ['system', 'light', 'dark'] as const;
 
 /** CSV encodings that can be chosen in the settings. */
 export const ENCODINGS = ['utf8', 'windows-1251', 'cp866', 'windows-1252', 'utf16le', 'shift_jis'] as const;
 export const CSV_DELIMITERS = [',', ';', '\t'] as const;
+
+/** How the games of a platform are shown: a table with columns, or tiles with covers. */
+export const LIBRARY_VIEWS = ['list', 'grid'] as const;
+/** The tile sizes of the grid (`ui.tileSize` is an index into them): small, medium, large, extra large. */
+export const TILE_SIZE_COUNT = 4;
+export const DEFAULT_TILE_SIZE = 1;
 
 /** Columns of the main table (except the checkbox). */
 export const COLUMN_KEYS = ['name', 'path', 'size', 'csv', 'tags'] as const;

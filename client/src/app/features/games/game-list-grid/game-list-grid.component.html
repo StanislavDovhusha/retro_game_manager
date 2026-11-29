@@ -1,0 +1,17 @@
+<app-virtual-list className="[scrollbar-gutter:stable]" [count]="rows().length" [rowHeight]="layout().rowHeight" [overscan]="2"
+  [resetKey]="resetKey()" [itemKey]="rowKey">
+  <ng-template #empty>
+    <app-empty-state icon="search" [description]="'gameList.noGames' | translate" />
+  </ng-template>
+
+  <ng-template #row let-i>
+    <div class="grid h-full content-start justify-center" role="presentation" [style.grid-template-columns]="template()"
+      [style.column-gap.px]="gap" [style.padding-top.px]="gap" [style.padding-left.px]="padding" [style.padding-right.px]="padding">
+      @for (game of rows()[i]; track game.rel; let j = $index) {
+        <app-game-card [game]="game" [optionId]="optionId(i * columns() + j)" [selected]="game.rel === selectedRel()" [coverPending]="coverPending().has(game.rel)"
+          [checked]="checked().has(game.rel)" [version]="version()" [coverHeight]="layout().coverHeight" [palette]="palette()"
+          (pick)="pick($event)" />
+      }
+    </div>
+  </ng-template>
+</app-virtual-list>

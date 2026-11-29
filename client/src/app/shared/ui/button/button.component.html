@@ -1,0 +1,4 @@
+@if (loading()) {
+  <app-spinner [size]="size() === 'lg' ? 'lg' : size() === 'sm' ? 'sm' : 'md'" />
+}
+<span class="content"><ng-content /></span>

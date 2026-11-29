@@ -1,0 +1,27 @@
+:host {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  max-width: min(22rem, calc(100vw - var(--space-4)));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: rgb(var(--c-fg-strong));
+  color: rgb(var(--c-surface));
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+:host(.is-below) {
+  transform: translateY(-2px);
+}
+:host(.is-visible) {
+  opacity: 1;
+  transform: none;
+}

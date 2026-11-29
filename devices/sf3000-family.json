@@ -72,6 +72,7 @@
       "folder": "FC",
       "name": "Nintendo (NES / Famicom)",
       "zip": true,
+      "openvgdb": ["openemu.system.nes", "openemu.system.fds"],
       "cover": {
         "from": "#c0392b",
         "to": "#4a1410",
@@ -83,6 +84,7 @@
       "folder": "SFC",
       "name": "Super Nintendo (SNES)",
       "zip": true,
+      "openvgdb": ["openemu.system.snes"],
       "cover": {
         "from": "#5b3fa0",
         "to": "#1f1240",
@@ -94,6 +96,7 @@
       "folder": "GBA",
       "name": "Game Boy Advance",
       "zip": true,
+      "openvgdb": ["openemu.system.gba"],
       "cover": {
         "from": "#3b3fb6",
         "to": "#121452",
@@ -105,6 +108,7 @@
       "folder": "GB",
       "name": "Game Boy",
       "zip": true,
+      "openvgdb": ["openemu.system.gb"],
       "cover": {
         "from": "#5f7d2a",
         "to": "#1f2b0c",
@@ -116,6 +120,7 @@
       "folder": "GBC",
       "name": "Game Boy Color",
       "zip": true,
+      "openvgdb": ["openemu.system.gb"],
       "cover": {
         "from": "#0f8a8a",
         "to": "#0a2f38",
@@ -127,6 +132,7 @@
       "folder": "MD",
       "name": "Sega Mega Drive / Genesis",
       "zip": true,
+      "openvgdb": ["openemu.system.sg", "openemu.system.32x"],
       "cover": {
         "from": "#1f3c88",
         "to": "#080d20",
@@ -138,6 +144,7 @@
       "folder": "PS",
       "name": "PlayStation",
       "zip": false,
+      "openvgdb": ["openemu.system.psx"],
       "cover": {
         "from": "#4a5568",
         "to": "#141820",
@@ -149,6 +156,7 @@
       "folder": "PCE",
       "name": "PC Engine / TurboGrafx-16",
       "zip": true,
+      "openvgdb": ["openemu.system.pce"],
       "cover": {
         "from": "#c75a1a",
         "to": "#4a1c05",
@@ -160,6 +168,7 @@
       "folder": "SMS",
       "name": "Sega Master System",
       "zip": true,
+      "openvgdb": ["openemu.system.sms", "openemu.system.sg1000"],
       "cover": {
         "from": "#2e2e2e",
         "to": "#0b0b0b",
@@ -171,6 +180,7 @@
       "folder": "GG",
       "name": "Sega Game Gear",
       "zip": true,
+      "openvgdb": ["openemu.system.gg"],
       "cover": {
         "from": "#11698e",
         "to": "#04263a",
@@ -182,6 +192,7 @@
       "folder": "NGPC",
       "name": "Neo Geo Pocket Color",
       "zip": true,
+      "openvgdb": ["openemu.system.ngp"],
       "cover": {
         "from": "#55647f",
         "to": "#191f2d",
@@ -193,6 +204,7 @@
       "folder": "WSC",
       "name": "WonderSwan Color",
       "zip": true,
+      "openvgdb": ["openemu.system.ws"],
       "cover": {
         "from": "#a4307a",
         "to": "#3a0e29",
@@ -204,6 +216,7 @@
       "folder": "ATARI",
       "name": "Atari",
       "zip": true,
+      "openvgdb": ["openemu.system.2600", "openemu.system.5200", "openemu.system.7800", "openemu.system.lynx"],
       "cover": {
         "from": "#8b5a2b",
         "to": "#341d09",
@@ -215,6 +228,7 @@
       "folder": "MAME",
       "name": "Arcade (MAME)",
       "zip": true,
+      "openvgdb": ["openemu.system.arcade"],
       "cover": {
         "from": "#2a1a5e",
         "to": "#05030f",

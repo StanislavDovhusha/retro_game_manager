@@ -6,7 +6,7 @@ import type {
   DeleteGameRequest, DeleteGameResponse, DeleteGamesRequest, DeleteGamesResponse, DeleteImageRequest, DeleteImageResponse,
   DialogFileKind, DevicesResponse, UpdateStatusResponse, InspectRequest, InspectResponse, InspectSetRequest, LibraryResponse, PlanDescription, LogResponse, MissingApplyRequest,
   MissingApplyResponse, MissingPreviewResponse, OkResponse, OpenBackupsResponse, PathResponse, PathsResponse, PickFileRequest, SdPlatformRequest,
-  SdPlatformResponse, SdRootRequest, SdRootResponse, SdStateResponse, SdVerifyResponse, SdPlatformsResponse, SdPlatformClearResponse, SdTreeResponse, SearchIndexResponse, EmulatorStatusResponse, EmulatorLaunchRequest, EmulatorLaunchResponse, SetImageRequest, SetImageResponse,
+  SdPlatformResponse, SdRootRequest, SdRootResponse, SdStateResponse, SdVerifyResponse, SdPlatformsResponse, SdPlatformClearResponse, SdTreeResponse, SearchIndexResponse, EmulatorStatusResponse, EmulatorLaunchRequest, EmulatorLaunchResponse, EmulatorProgressResponse, EmulatorCacheResponse, EmulatorCacheClearResponse, CoverStatusResponse, CoverFindRequest, CoverFindResponse, SetImageRequest, SetImageResponse,
   RenameGameRequest, RenameGameResponse, UpdateEntryRequest, UpdateEntryResponse, RenamePlanResponse, RenamePreviewRequest, SettingsPatch, SettingsResponse, SettingsSavedResponse, SyncApplyRequest, SyncApplyResponse, SyncPreviewResponse, UploadResponse,
 } from '@shared/api';
 import type { FileKind } from '@shared/models';
@@ -108,6 +108,18 @@ export class ApiService {
   launchGame(rel: string): Observable<EmulatorLaunchResponse> {
     const body: EmulatorLaunchRequest = { rel };
     return this.request('POST', '/api/emulator/launch', body);
+  }
+  /** The preparation of a game for the emulator (a PlayStation .img for OpenEmu), polled during the launch. */
+  emulatorProgress(): Observable<EmulatorProgressResponse> { return this.request('GET', '/api/emulator/progress'); }
+  /** The games prepared for the emulator in the data folder (the settings). */
+  emulatorCache(): Observable<EmulatorCacheResponse> { return this.request('GET', '/api/emulator/cache'); }
+  clearEmulatorCache(): Observable<EmulatorCacheClearResponse> { return this.request('POST', '/api/emulator/cache/clear', {}); }
+  /** The games whose cover is being looked for online ("Looking for cover…"). */
+  coverStatus(): Observable<CoverStatusResponse> { return this.request('GET', '/api/covers/status'); }
+  /** "Find cover online": waits for the search; a found cover replaces the one there is. */
+  findCover(rel: string, title: string): Observable<CoverFindResponse> {
+    const body: CoverFindRequest = { rel, title };
+    return this.request('POST', '/api/covers/find', body);
   }
   /** The games of every platform folder of the card (the global search). */
   searchIndex(): Observable<SearchIndexResponse> { return this.request('GET', '/api/search/index'); }

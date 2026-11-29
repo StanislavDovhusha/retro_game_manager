@@ -49,6 +49,11 @@ export class PanelLayoutService {
     this.scheduleSave();
   }
 
+  /** Shows Details (a tile was opened); nothing changes when it is shown already. */
+  showRight(): void {
+    if (this.rightHidden()) this.toggleRight();
+  }
+
   toggleRight(): void {
     this.rightHidden.update((hidden) => !hidden);
     this.scheduleSave();

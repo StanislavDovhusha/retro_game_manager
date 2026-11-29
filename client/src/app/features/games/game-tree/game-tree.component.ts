@@ -7,6 +7,8 @@ import { HighlightComponent } from '../../../shared/components/highlight/highlig
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { VirtualListComponent } from '../../../shared/components/virtual-list/virtual-list.component';
 import type { SearchScope, TreeNode } from '../../../shared/models/ui.models';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
+import { BadgeComponent } from '../../../shared/ui/badge/badge.component';
 
 type TreeRow =
   | { kind: 'dir'; node: TreeNode; depth: number; open: boolean }
@@ -17,7 +19,7 @@ const ROW_HEIGHT = 30;
 /** Folder tree of the games (a flat, virtualized list of visible rows). Presentational. */
 @Component({
   selector: 'app-game-tree',
-  imports: [IconComponent, GameThumbComponent, HighlightComponent, VirtualListComponent, TranslatePipe],
+  imports: [BadgeComponent, TooltipDirective, IconComponent, GameThumbComponent, HighlightComponent, VirtualListComponent, TranslatePipe],
   templateUrl: './game-tree.component.html',
   styleUrl: './game-tree.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

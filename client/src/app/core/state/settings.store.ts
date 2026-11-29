@@ -1,7 +1,10 @@
-import { Injectable, effect, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import type { SettingsPatch } from '@shared/api';
 import type { PublicSettings } from '@shared/models';
+
+/** The theme actually shown: `system` resolved to the light or dark mode of the operating system. */
+export type ShownTheme = 'light' | 'dark';
 import { toErrorMessage } from '../../shared/utils/error.utils';
 import { ApiService } from '../api/api.service';
 
@@ -14,10 +17,24 @@ export class SettingsStore {
   readonly encodings = signal<readonly string[]>(['utf8']);
   readonly error = signal<string | null>(null);
 
+  /** The operating system is in dark mode (followed live: the theme changes with it while `theme` is `system`). */
+  private readonly systemDark = signal(false);
+  readonly shownTheme = computed<ShownTheme>(() => {
+    const theme = this.settings()?.theme ?? 'system';
+    return theme === 'system' ? (this.systemDark() ? 'dark' : 'light') : theme;
+  });
+
   constructor() {
+    const media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+    if (media) {
+      this.systemDark.set(media.matches);
+      const follow = (event: MediaQueryListEvent) => this.systemDark.set(event.matches);
+      media.addEventListener('change', follow);
+      inject(DestroyRef).onDestroy(() => media.removeEventListener('change', follow));
+    }
+    // The tokens of tokens.css switch with the `dark` class (Tailwind's `dark:` variants too).
     effect(() => {
-      const settings = this.settings();
-      if (settings) document.documentElement.classList.toggle('dark', settings.theme === 'dark');
+      if (this.settings()) document.documentElement.classList.toggle('dark', this.shownTheme() === 'dark');
     });
   }
 

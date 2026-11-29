@@ -2,11 +2,14 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { TranslatePipe } from '@ngx-translate/core';
 import type { CsvPreviewResponse } from '@shared/api';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
 
 /** First rows of the CSV file with the "Edit CSV" button. Presentational. */
 @Component({
   selector: 'app-csv-preview',
-  imports: [IconComponent, TranslatePipe],
+  imports: [SpinnerComponent, TooltipDirective, ButtonComponent, IconComponent, TranslatePipe],
   templateUrl: './csv-preview.component.html',
   styleUrl: './csv-preview.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

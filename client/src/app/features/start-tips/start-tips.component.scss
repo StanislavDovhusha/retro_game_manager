@@ -6,7 +6,7 @@
 .details {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 200ms ease-out;
+  transition: grid-template-rows var(--duration-base) var(--ease-out);
 
   > div {
     min-height: 0;
@@ -19,7 +19,7 @@
 }
 
 .chevron {
-  transition: transform 200ms ease-out;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .open-chevron {
@@ -32,7 +32,7 @@
   > li {
     counter-increment: step;
     position: relative;
-    padding-left: 1.75rem;
+    padding-left: calc(var(--space-6) + var(--space-1));
 
     &::before {
       content: counter(step);
@@ -43,10 +43,10 @@
       place-items: center;
       width: 1.25rem;
       height: 1.25rem;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: rgb(127 127 127 / 0.15);
+      border-radius: var(--radius-full);
+      font-size: var(--text-2xs);
+      font-weight: var(--weight-semibold);
+      background: rgb(var(--c-strong));
     }
   }
 }

@@ -2,7 +2,7 @@
  * Data models shared by the client and the server: settings, games, platforms, the journal.
  * Types only (except the constants in ./constants.ts) — the file is safe to import in both Node and Angular.
  */
-import type { AUTO_LANG, COLUMN_KEYS, CSV_DELIMITERS, ENCODINGS, LANGS, LOG_LEVELS, THEMES } from './constants.js';
+import type { AUTO_LANG, COLUMN_KEYS, CSV_DELIMITERS, ENCODINGS, LANGS, LIBRARY_VIEWS, LOG_LEVELS, THEMES } from './constants.js';
 import type { DonateSettings } from './donate.js';
 
 // ── Simple enumerations ────────────────────────────────────────────────────────────
@@ -13,6 +13,7 @@ export type Theme = (typeof THEMES)[number];
 export type CsvEncoding = (typeof ENCODINGS)[number];
 export type CsvDelimiter = (typeof CSV_DELIMITERS)[number];
 export type ColumnKey = (typeof COLUMN_KEYS)[number];
+export type LibraryView = (typeof LIBRARY_VIEWS)[number];
 export type LogLevel = (typeof LOG_LEVELS)[number];
 
 // ── Settings ────────────────────────────────────────────────────────────
@@ -49,6 +50,10 @@ export interface UiSettings {
   compressZip: boolean;
   /** The start-up tour was finished or skipped: it is not shown by itself any more ("Restart tour" in the settings). */
   tourDone: boolean;
+  /** The games of a platform as a table (`list`, the default) or as tiles with covers (`grid`). */
+  libraryView: LibraryView;
+  /** The size of the tiles: an index from 0 (small) to `TILE_SIZE_COUNT - 1`. */
+  tileSize: number;
 }
 
 export interface SyncReportOk {
@@ -114,7 +119,14 @@ export interface PublicSettings {
   theme: Theme;
   ui: UiSettings;
   updates: UpdateSettings;
+  covers: CoverSettings;
   lastSync: SyncReport | null;
+}
+
+/** The cover search of added games (OpenVGDB, as OpenEmu does it). */
+export interface CoverSettings {
+  /** A game added without a picture gets its cover from the internet when one is found (otherwise one is drawn). */
+  autoDownload: boolean;
 }
 
 // ── Games and the library ────────────────────────────────────────────────────────────

@@ -1,0 +1,11 @@
+<div class="pointer-events-none fixed bottom-10 right-4 z-toast flex w-96 max-w-[calc(100vw-2rem)] flex-col gap-2">
+  @for (toast of toasts(); track toast.id) {
+    <div class="pointer-events-auto flex items-start gap-2 rounded-lg border border-l-4 border-line bg-surface py-2 pl-3 pr-1 shadow-lg {{ tone[toast.kind] }}"
+      [attr.role]="toast.kind === 'error' ? 'alert' : 'status'">
+      <app-icon [name]="icon[toast.kind]" class="mt-1.5" />
+      <p class="min-w-0 flex-1 break-words py-1 text-fg">{{ toast.text }}</p>
+      <button appButton variant="ghost" size="sm" iconOnly type="button" class="text-fg-secondary" (click)="service.dismiss(toast.id)"
+        [attr.aria-label]="'buttons.dismiss' | translate"><app-icon name="x" size="sm" /></button>
+    </div>
+  }
+</div>

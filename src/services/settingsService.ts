@@ -1,7 +1,7 @@
 import semver from 'semver';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { AUTO_LANG, COLUMN_KEYS } from '../../shared/constants.ts';
+import { AUTO_LANG, COLUMN_KEYS, DEFAULT_TILE_SIZE, TILE_SIZE_COUNT } from '../../shared/constants.ts';
 import { normalizeDonate } from '../../shared/donate.ts';
 import { config } from '../config/index.ts';
 import { createDefaultSettings } from '../config/defaultSettings.ts';
@@ -17,6 +17,12 @@ import { assertAbsoluteInside, assertDirectory, assertNotProtected, statOrNull }
 const SETTINGS_FILE = path.join(config.dataDir, 'settings.json');
 
 let cache: Settings | null = null;
+
+/** A tile size outside the known ones (an old or hand-edited settings file) becomes the nearest one. */
+const clampTileSize = (value: unknown): number => {
+  const size = Number(value);
+  return Number.isFinite(size) ? Math.min(TILE_SIZE_COUNT - 1, Math.max(0, Math.round(size))) : DEFAULT_TILE_SIZE;
+};
 
 /** The share of the left column taken by the Folders panel: a number from 0.1 to 0.9 (a damaged value means half). */
 const clampShare = (value: unknown): number => {
@@ -132,12 +138,16 @@ export async function updateSettings(patch: SettingsPatch): Promise<Settings> {
     donate: normalizeDonate(next.ui.donate),
     compressZip: next.ui.compressZip === true,
     tourDone: next.ui.tourDone === true,
+    libraryView: next.ui.libraryView === 'grid' ? 'grid' : 'list',
+    tileSize: clampTileSize(next.ui.tileSize),
   };
 
   // The console model: an unknown id (a removed profile) falls back to the default model.
   if (!isDeviceId(next.device)) next.device = DEFAULT_DEVICE_ID;
 
   // The update check: the switch and the closed notice (a version, or nothing); the rest is written by the check itself.
+  next.covers = { autoDownload: next.covers?.autoDownload !== false };
+
   next.updates = {
     ...next.updates,
     checkOnStartup: next.updates.checkOnStartup !== false,

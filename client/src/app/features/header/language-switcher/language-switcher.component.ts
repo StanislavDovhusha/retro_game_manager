@@ -14,6 +14,8 @@ import {
   type MenuGroup,
   type MenuPlacement,
 } from './language-menu.logic';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
 
 /** The menu groups with the description of each language (languages without a description are left out). */
 const GROUPS: readonly MenuGroup<LangMeta>[] = LANGUAGE_GROUPS.map((group) =>
@@ -28,7 +30,7 @@ const GROUPS: readonly MenuGroup<LangMeta>[] = LANGUAGE_GROUPS.map((group) =>
  */
 @Component({
   selector: 'app-language-switcher',
-  imports: [IconComponent, TranslatePipe],
+  imports: [TooltipDirective, ButtonComponent, IconComponent, TranslatePipe],
   templateUrl: './language-switcher.component.html',
   styleUrl: './language-switcher.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,7 +54,7 @@ export class LanguageSwitcherComponent {
   protected readonly placement = signal<MenuPlacement | null>(null);
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
+  private readonly trigger = viewChild.required('trigger', { read: ElementRef<HTMLButtonElement> });
   private readonly menu = viewChild<ElementRef<HTMLElement>>('menu');
   private readonly items = viewChildren<ElementRef<HTMLButtonElement>>('item');
 

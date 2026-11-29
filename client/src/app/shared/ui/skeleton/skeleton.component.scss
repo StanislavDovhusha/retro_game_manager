@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  background: linear-gradient(100deg, rgb(var(--c-tint)) 30%, rgb(var(--c-strong)) 50%, rgb(var(--c-tint)) 70%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: none;
+    background: rgb(var(--c-strong));
+  }
+}

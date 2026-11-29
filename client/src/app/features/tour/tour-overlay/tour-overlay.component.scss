@@ -1,7 +1,7 @@
-// Above the page and the header menus, below the toasts (z-50): "the tour goes on once you choose a card" stays readable.
-$z: 45;
-$dim: rgb(0 0 0 / 0.6);
-$move: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+// Above the page, the header menus and the dialogs, below the toasts: "the tour goes on once you choose a card" stays readable.
+$z: var(--z-tour);
+$dim: rgb(var(--c-backdrop) / 0.6);
+$move: var(--duration-slow) var(--ease-out);
 
 :host {
   display: contents;
@@ -25,10 +25,10 @@ $move: 250ms cubic-bezier(0.16, 1, 0.3, 1);
 .spotlight {
   position: fixed;
   z-index: $z;
-  border-radius: 8px;
-  // A ring in the accent colour (btn-500), then the dimming.
+  border-radius: var(--radius-lg);
+  // A ring in the accent colour, then the dimming.
   box-shadow:
-    0 0 0 2px rgb(207 47 98 / 0.95),
+    0 0 0 2px rgb(var(--c-accent) / 0.95),
     0 0 0 100vmax $dim;
   pointer-events: none;
   transition:
@@ -40,13 +40,13 @@ $move: 250ms cubic-bezier(0.16, 1, 0.3, 1);
 
 .tip {
   position: fixed;
-  z-index: $z + 1;
+  z-index: calc(#{$z} + 1);
   width: 20rem;
-  max-width: calc(100vw - 16px);
+  max-width: calc(100vw - var(--space-4));
   border-width: 1px;
-  border-radius: 0.5rem;
-  padding: 0.75rem 0.875rem;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-lg);
   opacity: 0;
 }
 

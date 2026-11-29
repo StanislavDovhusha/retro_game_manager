@@ -1,18 +1,18 @@
 <div class="flex h-9 shrink-0 items-center gap-2 border-b border-inherit px-3">
-  <app-icon [name]="loading() ? 'loader' : 'search'" [size]="13" class="muted shrink-0" [class.animate-spin]="loading()" />
+  @if (loading()) { <app-spinner size="sm" class="text-fg-secondary" /> } @else { <app-icon name="search" size="sm" class="text-fg-secondary shrink-0" /> }
   <span class="min-w-0 flex-1 truncate text-xs" role="status">{{ 'searchResults.title' | translate: { query: term(), count: results().length } }}</span>
-  <button type="button" class="btn btn-icon h-6 w-6 shrink-0 border-transparent bg-transparent dark:bg-transparent" (click)="closed.emit()"
-    [title]="'searchResults.close' | translate" [attr.aria-label]="'searchResults.close' | translate"><app-icon name="x" [size]="14" /></button>
+  <button appButton variant="ghost" size="sm" iconOnly type="button" class="shrink-0" (click)="closed.emit()"
+    [appTooltip]="'searchResults.close' | translate" [attr.aria-label]="'searchResults.close' | translate"><app-icon name="x" size="sm" /></button>
 </div>
 <app-virtual-list [count]="results().length" [rowHeight]="rowHeight" className="px-1 pb-2" [resetKey]="term()" [itemKey]="itemKey">
   <ng-template #empty>
-    <p class="muted p-4 text-center">{{ (loading() ? 'header.search.searching' : 'header.search.nothing') | translate }}</p>
+    <p class="text-fg-secondary p-4 text-center">{{ (loading() ? 'header.search.searching' : 'header.search.nothing') | translate }}</p>
   </ng-template>
   <ng-template #row let-i>
     @let game = results()[i];
     @if (game) {
-      <button type="button" (click)="openResult.emit(game)" [title]="game.folder + '/' + game.rel"
-        class="flex h-full w-full items-center rounded px-2 text-left {{ selectedKey() === keyOf(game) ? 'bg-btn-500/15 ring-1 ring-btn-500/60' : 'hover:bg-shell-100 dark:hover:bg-shell-800' }}">
+      <button type="button" (click)="openResult.emit(game)" [appTooltip]="game.folder + '/' + game.rel"
+        class="flex h-full w-full items-center rounded px-2 text-left {{ selectedKey() === keyOf(game) ? 'bg-accent/15 ring-1 ring-accent/60' : 'hover:bg-tint' }}">
         <app-search-result [game]="game" [term]="term()" />
       </button>
     }

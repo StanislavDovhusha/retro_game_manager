@@ -5,11 +5,13 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import type { IconName } from '../../../shared/components/icon/icons';
 import type { SdRow } from '../sd-card.models';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
 
 /** Folder tree of the SD card (a flat list of visible rows). Platform folders can be chosen. Presentational. */
 @Component({
   selector: 'app-sd-card-tree',
-  imports: [IconComponent, TranslatePipe],
+  imports: [SpinnerComponent, TooltipDirective, IconComponent, TranslatePipe],
   templateUrl: './sd-card-tree.component.html',
   styleUrl: './sd-card-tree.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

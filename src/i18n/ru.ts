@@ -328,4 +328,18 @@ export const ru: Readonly<Record<string, string>> = {
     'Название может содержать только английские буквы, цифры, пробелы и знаки - _ ( ) [ ] . & # :',
   'The short name can contain only English letters, digits and the signs - _ ( ) [ ] . & # :':
     'Краткое название может содержать только английские буквы, цифры и знаки - _ ( ) [ ] . & # :',
+  'Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes':
+    'Неподдерживаемый формат образа: размер {file} ({size} байт) не кратен 2352 или 2048 байтам',
+  'The game could not be prepared for {emulator}: {message}': 'Не удалось подготовить игру для {emulator}: {message}',
+  'Prepared for {emulator}: {rel}': 'Подготовлено для {emulator}: {rel}',
+  'Emulator files removed: {name} ({size} MB, last used {date})':
+    'Удалены файлы эмулятора: {name} ({size} МБ, последнее использование {date})',
+  'Prepared emulator files cleared: {count} folders, {size} MB freed':
+    'Подготовленные файлы эмулятора очищены: папок — {count}, освобождено {size} МБ',
+  'saving a cover': 'сохранение обложки',
+  'Cover found online for “{title}”': 'Обложка для «{title}» найдена в интернете',
+  'No cover found online for “{title}” — a cover was drawn': 'Обложка для «{title}» в интернете не найдена — она нарисована',
+  'No cover found online for “{title}”': 'Обложка для «{title}» в интернете не найдена',
+  'The OpenVGDB database was downloaded ({version})': 'База OpenVGDB загружена ({version})',
+  'The OpenVGDB database could not be downloaded: {message}': 'Не удалось загрузить базу OpenVGDB: {message}',
 };

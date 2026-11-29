@@ -1,0 +1,37 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  padding: 2px calc(var(--space-1) * 1.5);
+  font-size: var(--text-2xs);
+  line-height: var(--leading-2xs);
+  white-space: nowrap;
+  background: rgb(var(--badge-color) / 0.12);
+  color: rgb(var(--badge-text));
+  --badge-color: var(--c-fg-secondary);
+  --badge-text: var(--c-fg-secondary);
+}
+:host(.is-mono) {
+  font-family: var(--font-mono);
+}
+:host(.is-neutral) {
+  background: rgb(var(--c-tint));
+}
+:host(.is-accent) {
+  --badge-color: var(--c-accent);
+  --badge-text: var(--c-accent-text);
+}
+:host(.is-success) {
+  --badge-color: var(--c-success);
+  --badge-text: var(--c-success);
+}
+:host(.is-warning) {
+  --badge-color: var(--c-warning);
+  --badge-text: var(--c-warning);
+}
+:host(.is-danger) {
+  --badge-color: var(--c-danger);
+  --badge-text: var(--c-danger);
+}

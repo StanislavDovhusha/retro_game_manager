@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, outp
 import { TranslatePipe } from '@ngx-translate/core';
 import type { UpdateRelease } from '@shared/api';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
 
 /**
  * "Version 1.0.1 is available": a strip at the very top of the window. It takes its own height and pushes the
@@ -10,7 +12,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
  */
 @Component({
   selector: 'app-update-banner',
-  imports: [IconComponent, TranslatePipe],
+  imports: [TooltipDirective, ButtonComponent, IconComponent, TranslatePipe],
   templateUrl: './update-banner.component.html',
   styleUrl: './update-banner.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inject, input, output, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { PlatformCardComponent } from '../platform-card/platform-card.component';
 import { columnsOf, gridMove, isGridKey, type PlatformCardItem } from '../platforms.logic';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
 
 /**
  * The platform folders of the card as a grid of cards that fits the width of the window. The arrow keys (and Home,
@@ -11,7 +11,7 @@ import { columnsOf, gridMove, isGridKey, type PlatformCardItem } from '../platfo
  */
 @Component({
   selector: 'app-platform-list',
-  imports: [PlatformCardComponent, TranslatePipe, IconComponent],
+  imports: [SpinnerComponent, PlatformCardComponent, TranslatePipe],
   templateUrl: './platform-list.component.html',
   styleUrl: './platform-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

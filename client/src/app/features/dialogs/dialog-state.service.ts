@@ -11,12 +11,16 @@ export class DialogStateService {
   readonly libraryPaths = signal(false);
   readonly deleteMany = signal(false);
   readonly deleteRequest = signal<DeleteRequest | null>(null);
+  /** "Replace image" of a game that has a cover: the old cover is deleted, so it is confirmed first. */
+  readonly replaceImage = signal(false);
+  /** "Find cover online" for a game that has a cover: a found one replaces it, so it is confirmed first. */
+  readonly findCover = signal(false);
   /** The tips window (the light-bulb button of the status bar). */
   readonly tips = signal(false);
 
   /** Any of the dialogs is open. */
   readonly anyOpen = computed(
-    () => this.settings() || this.sync() || this.addGame() || this.renameGame() || this.libraryPaths() || this.deleteMany() || this.deleteRequest() !== null || this.tips(),
+    () => this.settings() || this.sync() || this.addGame() || this.renameGame() || this.libraryPaths() || this.deleteMany() || this.deleteRequest() !== null || this.replaceImage() || this.findCover() || this.tips(),
   );
 
   requestDelete(request: DeleteRequest): void {

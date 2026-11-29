@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, outpu
 import { TranslatePipe } from '@ngx-translate/core';
 import { DONATE_ROTATE_MS, advanceCursor, donateTextKey, startCursor } from '@shared/donate';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
-import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { prefersReducedMotion } from '../../../shared/utils/dom.utils';
 import { CryptoSliderComponent } from '../crypto-slider/crypto-slider.component';
 import { DonateIconComponent } from '../donate-icon/donate-icon.component';
 import { withAddress } from '../crypto-slider/crypto-slider.logic';
 import { DONATE_CRYPTO, DONATE_LINKS } from '../donate.config';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
 
 /** Length of the fade (keep in sync with the transition in the stylesheet). */
 const FADE_MS = 300;
@@ -18,7 +19,7 @@ const FADE_MS = 300;
  */
 @Component({
   selector: 'app-donate-popup',
-  imports: [ModalComponent, IconComponent, DonateIconComponent, TranslatePipe, CryptoSliderComponent],
+  imports: [ButtonComponent, ModalComponent, IconComponent, DonateIconComponent, TranslatePipe, CryptoSliderComponent],
   templateUrl: './donate-popup.component.html',
   styleUrl: './donate-popup.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

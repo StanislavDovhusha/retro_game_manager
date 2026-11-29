@@ -1,0 +1,237 @@
+/*
+ * Form controls of the design system. Native <input>, <select> and <textarea> are void or replaced elements: they
+ * cannot carry the styles of an Angular component, so these rules are global — the one exception to "only tokens,
+ * reset and typography in global styles". Values come from the tokens only. Imported by src/styles.css.
+ *
+ *   <label class="ui-label" for="x">…</label>
+ *   <input id="x" class="ui-input" aria-describedby="x-hint" />   (also <select class="ui-input">, <textarea>)
+ *   <p id="x-hint" class="ui-hint">…</p>   <p class="ui-error" role="alert">…</p>
+ *   <input type="checkbox" />   <input type="checkbox" role="switch" />   <input type="range" />
+ * States: :hover, :focus-visible, :disabled, [readonly] (a value, not a field to type into), [aria-invalid="true"].
+ */
+
+/* ── Labels, hints and errors ─────────────────────────────────────── */
+.ui-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: rgb(var(--c-fg-secondary));
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: var(--weight-medium);
+}
+.ui-hint {
+  margin: var(--space-1) 0 0;
+  color: rgb(var(--c-fg-secondary));
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+.ui-error {
+  margin: var(--space-1) 0 0;
+  color: rgb(var(--c-danger));
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+/* ── Text fields and selects ──────────────────────────────────────── */
+.ui-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--space-8);
+  padding: 0 calc(var(--space-2) + 2px);
+  border: 1px solid rgb(var(--c-control-border));
+  border-radius: var(--radius-md);
+  background: rgb(var(--c-field));
+  color: rgb(var(--c-fg));
+  font: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+.ui-input::placeholder {
+  color: rgb(var(--c-fg-secondary));
+  opacity: 1;
+}
+.ui-input:hover:not(:disabled):not([readonly]) {
+  border-color: rgb(var(--c-fg-secondary));
+}
+.ui-input:focus-visible {
+  outline-offset: 0;
+  border-color: rgb(var(--c-focus));
+}
+.ui-input:disabled {
+  cursor: not-allowed;
+  background: rgb(var(--c-tint));
+  border-color: rgb(var(--c-line));
+  color: rgb(var(--c-fg-secondary));
+}
+/* Read-only: a value shown in the shape of a field (a path set elsewhere, a generated name) — not a field to type in. */
+.ui-input[readonly] {
+  background: rgb(var(--c-sunken));
+  border-style: dashed;
+  border-color: rgb(var(--c-control-border) / 0.6);
+  color: rgb(var(--c-fg-secondary));
+  cursor: default;
+}
+.ui-input[aria-invalid='true'] {
+  border-color: rgb(var(--c-danger));
+}
+.ui-input.is-sm {
+  height: 28px;
+  font-size: var(--text-xs);
+}
+.ui-input.is-mono {
+  font-family: var(--font-mono);
+}
+textarea.ui-input {
+  height: auto;
+  min-height: calc(var(--space-8) * 2);
+  padding: var(--space-2) calc(var(--space-2) + 2px);
+  resize: vertical;
+}
+/* Selects: the same box with the chevron of the icon set. */
+/* The chevron is a data URI (it cannot read a CSS variable): its mid grey keeps 3:1 against the field in both themes. */
+select.ui-input {
+  appearance: none;
+  padding-right: var(--space-8);
+  cursor: pointer;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808799' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right var(--space-2) center / var(--icon-md),
+    rgb(var(--c-field));
+}
+select.ui-input:disabled {
+  background-color: rgb(var(--c-tint));
+}
+
+/* ── Checkboxes and switches ──────────────────────────────────────── */
+input[type='checkbox'] {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  margin: 0;
+  border: 1px solid rgb(var(--c-control-border));
+  border-radius: var(--radius-sm);
+  background: rgb(var(--c-field));
+  cursor: pointer;
+  vertical-align: middle;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+/* The click area of a lone checkbox (in a table row) is 32 × 32. */
+input[type='checkbox']::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+input[type='checkbox']:hover:not(:disabled) {
+  border-color: rgb(var(--c-fg-secondary));
+}
+input[type='checkbox']:checked,
+input[type='checkbox']:indeterminate {
+  border-color: rgb(var(--c-accent));
+  background: rgb(var(--c-accent));
+}
+input[type='checkbox']:checked::after,
+input[type='checkbox']:indeterminate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--c-on-accent));
+  -webkit-mask: var(--checkbox-mark) center / 12px no-repeat;
+  mask: var(--checkbox-mark) center / 12px no-repeat;
+  --checkbox-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+input[type='checkbox']:indeterminate::after {
+  --checkbox-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+}
+input[type='checkbox']:disabled {
+  cursor: not-allowed;
+  background: rgb(var(--c-tint));
+  border-color: rgb(var(--c-line));
+}
+/* A switch: a checkbox with role="switch" (on / off settings). */
+input[type='checkbox'][role='switch'] {
+  width: 28px;
+  height: var(--icon-md);
+  border-radius: var(--radius-full);
+  background: rgb(var(--c-strong));
+}
+input[type='checkbox'][role='switch']::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: rgb(var(--c-surface));
+  box-shadow: var(--shadow-sm);
+  -webkit-mask: none;
+  mask: none;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+input[type='checkbox'][role='switch']:checked {
+  background: rgb(var(--c-accent));
+}
+input[type='checkbox'][role='switch']:checked::after {
+  background: rgb(var(--c-on-accent));
+  transform: translateX(12px);
+}
+
+/* ── Range sliders ────────────────────────────────────────────────── */
+input[type='range'] {
+  appearance: none;
+  height: var(--space-8); /* the click area; the track is drawn thinner */
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: rgb(var(--c-control-border));
+}
+input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: rgb(var(--c-control-border));
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  margin-top: -6px;
+  border: 2px solid rgb(var(--c-surface));
+  border-radius: var(--radius-full);
+  background: rgb(var(--c-accent));
+  box-shadow: var(--shadow-sm);
+}
+input[type='range']::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgb(var(--c-surface));
+  border-radius: var(--radius-full);
+  background: rgb(var(--c-accent));
+}
+input[type='range']:focus-visible {
+  outline-offset: 0;
+}
+
+/* The note of LatinInputDirective under a title field (placed by the directive on <body>, above dialogs). */
+.latin-hint {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  max-width: 20rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid rgb(var(--c-warning) / 0.5);
+  border-radius: var(--radius-md);
+  background: rgb(var(--c-surface));
+  color: rgb(var(--c-warning));
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  pointer-events: none;
+}

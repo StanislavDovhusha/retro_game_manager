@@ -3,15 +3,17 @@ import { TranslatePipe } from '@ngx-translate/core';
 import type { RenameGameResponse } from '@shared/api';
 import type { LibraryFile } from '@shared/models';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
-import { ModalComponent } from '../../../shared/components/modal/modal.component';
+import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { LatinInputDirective } from '../../../shared/directives/latin-input.directive';
 import { inputValue } from '../../../shared/utils/dom.utils';
 import { RenameGameService } from './rename-game.service';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
 
 /** Game rename: the game file, cover, CSV entry, saves and cubegm lists. */
 @Component({
   selector: 'app-rename-game-dialog',
-  imports: [ModalComponent, IconComponent, TranslatePipe, LatinInputDirective],
+  imports: [SpinnerComponent, ButtonComponent, ModalComponent, IconComponent, TranslatePipe, LatinInputDirective],
   providers: [RenameGameService],
   templateUrl: './rename-game-dialog.component.html',
   styleUrl: './rename-game-dialog.component.scss',

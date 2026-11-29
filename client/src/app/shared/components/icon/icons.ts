@@ -2,7 +2,11 @@ const p = (d: string) => `<path d="${d}"/>`;
 const FILE = 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z';
 const FILE_FOLD = 'M14 2v4a2 2 0 0 0 2 2h4';
 
-/** Icon set (Lucide-style outlines, 24×24). The strings are our own constants, never user input. */
+/**
+ * Icon set: outlines of Lucide icons (https://lucide.dev, ISC License, Copyright (c) Lucide Icons and Contributors;
+ * some of them come from Feather, MIT License, Copyright (c) Cole Bemis). The license texts are in
+ * licenses/Lucide-ISC.txt and the notice in THIRD_PARTY_LICENSES.md. 24×24; the strings are constants, never user input.
+ */
 export const ICONS = {
   x: p('M18 6 6 18') + p('m6 6 12 12'),
   check: p('M20 6 9 17l-5-5'),
@@ -48,6 +52,11 @@ export const ICONS = {
   star: p('M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'),
   download: p('M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4') + p('m7 10 5 5 5-5') + p('M12 15V3'),
   lightbulb: p('M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5') + p('M9 18h6') + p('M10 22h4'),
+  list: p('M3 6h.01') + p('M3 12h.01') + p('M3 18h.01') + p('M8 6h13') + p('M8 12h13') + p('M8 18h13'),
+  'layout-grid':
+    '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>'
+    + '<rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/>' + p('m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'),
   'external-link': p('M15 3h6v6') + p('M10 14 21 3') + p('M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'),
 } as const;
 

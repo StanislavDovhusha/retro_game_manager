@@ -1,0 +1,10 @@
+<app-modal [title]="heading()" (closed)="cancelled.emit()">
+  <p>{{ message() }}</p>
+  <div footer class="contents">
+    <button appButton type="button" (click)="cancelled.emit()">{{ 'buttons.cancel' | translate }}</button>
+    <button appButton [variant]="danger() ? 'danger-solid' : 'primary'" type="button" (click)="confirmed.emit()">
+      @if (confirmIcon(); as icon) { <app-icon [name]="icon" /> }
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</app-modal>

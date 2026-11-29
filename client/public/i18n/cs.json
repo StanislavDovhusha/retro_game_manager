@@ -48,14 +48,15 @@
     "titleHint": "Doplní se z názvu souboru; můžeš ho změnit. Název musí být jedinečný.",
     "titleLabel": "Název hry",
     "titlePipe": "Název nesmí obsahovat znak „|“: konzole jím odděluje pole ve svých seznamech her.",
-    "titlePlaceholder": "Například: The Legend of Zelda",
+    "titlePlaceholder": "Například: Crystal Quest II",
     "cloneCdTarget": "Soubor .img ze sady CloneCD se uloží jako",
     "ecmTarget": "Archiv ECM se rozbalí do",
     "compressZip": "Komprimovat do .zip",
     "compressZipHint": "Soubor hry se zabalí do archivu pojmenovaného podle hry; uvnitř si soubor ponechá svůj název.",
     "zipAlready": "Soubor už je archiv ZIP – není co komprimovat.",
     "zipTarget": "Zabalí se do",
-    "zipInside": "obsahujícího"
+    "zipInside": "obsahujícího",
+    "legalNote": "Používejte jen hry a soubory BIOS, které legálně vlastníte."
   },
   "buttons": {
     "add": "Přidat",
@@ -156,7 +157,7 @@
     },
     "dev": {
       "1": "Každý dar přidává +1 k rychlosti vývoje projektu.",
-      "2": "Pomoz projektu na další level: nové funkce čekají až v další úrovni.",
+      "2": "Pomozte projektu na další level: počítá se každá podpora.",
       "3": "Bugy se darů bojí. Každý dar zaplatí další souboj s bossem jménem kód.",
       "4": "Ukládám postup… Díky tvé podpoře projekt nikdy neuvidí Game Over."
     },
@@ -180,6 +181,11 @@
     "server": "Chyba serveru ({{status}})",
     "upload": "Chyba nahrávání ({{status}})"
   },
+  "findCover": {
+    "confirm": "Najít obal",
+    "text": "Pokud se online najde obal hry „{{title}}“, nahradí současný.",
+    "title": "Hledat obal online?"
+  },
   "fields": {
     "shortName": "Krátký název"
   },
@@ -194,7 +200,10 @@
       "deleteImage": "Smazat obrázek",
       "play": "Hrát v emulátoru",
       "rename": "Přejmenovat hru",
-      "replaceImage": "Nahradit obrázek"
+      "replaceImage": "Nahradit obrázek",
+      "preparing": "Příprava…",
+      "preparingPercent": "Příprava… {{percent}} %",
+      "findCover": "Najít obal online"
     },
     "coverAlt": "Obal: {{title}}",
     "csv": {
@@ -225,7 +234,9 @@
       "auto": "nalezen automaticky",
       "manual": "vybrán ručně",
       "none": "žádný"
-    }
+    },
+    "coverLooking": "Hledá se obal…",
+    "findCoverHint": "Najít obal této hry v databázi OpenVGDB"
   },
   "gameList": {
     "ascending": "vzestupně",
@@ -243,6 +254,7 @@
     "empty": "(prázdné)",
     "entryWithoutTitles": "Záznam bez názvů",
     "folder": "Složka:",
+    "gridLabel": "Hry",
     "hiddenByFilter": " (skryto filtrem: {{count}})",
     "noData": "žádná data",
     "noGames": "Nebyly nalezeny žádné hry. Změň filtr nebo vyber jinou složku.",
@@ -255,8 +267,28 @@
     "selected": "Vybráno:",
     "showAll": "Zobrazit vše",
     "sort": "Seřadit",
+    "sortBy": "Seřadit podle",
+    "sortFields": {
+      "csv": "Záznamu CSV",
+      "name": "Názvu",
+      "size": "Velikosti"
+    },
     "sortTitle": "Řazení: {{direction}} – kliknutím změníš",
-    "unsupportedTitle": "Název obsahuje nepodporované znaky. Přejmenuj hru."
+    "tileSize": "Velikost dlaždic",
+    "tileSizes": {
+      "huge": "Velmi velké",
+      "large": "Velké",
+      "medium": "Střední",
+      "small": "Malé"
+    },
+    "unsupportedTitle": "Název obsahuje nepodporované znaky. Přejmenuj hru.",
+    "view": {
+      "grid": "Dlaždice",
+      "gridHint": "Dlaždice: obaly v mřížce",
+      "label": "Zobrazení",
+      "list": "Seznam",
+      "listHint": "Seznam: tabulka se sloupci"
+    }
   },
   "gameThumb": {
     "noImage": "Bez obrázku"
@@ -393,6 +425,11 @@
     "title": "Přejmenovat hru",
     "willBeRenamed": "Přejmenuje se"
   },
+  "replaceImage": {
+    "confirm": "Vybrat nový obrázek",
+    "text": "Současný obal hry „{{title}}“ se smaže a nahradí obrázkem, který vybereš v dalším kroku. Tuto akci nelze vrátit.",
+    "title": "Nahradit obal?"
+  },
   "sdCard": {
     "choosePlatform": "– vyber platformu –",
     "contents": "Obsah karty",
@@ -416,7 +453,11 @@
     "about": {
       "license": "Licence:",
       "source": "Zdrojový kód:",
-      "title": "O aplikaci"
+      "title": "O aplikaci",
+      "thirdParty": "Licence komponent třetích stran",
+      "warranty": "Tento program je poskytován ZCELA BEZ ZÁRUKY. Je to svobodný software: můžete jej šířit za podmínek jeho licence.",
+      "legalCopies": "Používejte jen hry a soubory BIOS, které legálně vlastníte.",
+      "trademarks": "Tento projekt není spojen s žádným výrobcem konzolí ani jím schválen či sponzorován. Všechny ochranné známky patří jejich vlastníkům."
     },
     "columns": {
       "auto": {
@@ -452,6 +493,20 @@
       "label": "Model konzole",
       "title": "Konzole"
     },
+    "appearance": {
+      "dark": "Tmavý",
+      "hint": "„Podle systému“ se řídí světlým nebo tmavým režimem počítače. Tlačítko se sluncem / měsícem v horní liště přepíná světlý a tmavý motiv.",
+      "light": "Světlý",
+      "system": "Podle systému",
+      "theme": "Motiv",
+      "title": "Vzhled"
+    },
+    "covers": {
+      "autoDownload": "Stahovat obaly automaticky",
+      "hint": "Když se hra přidá bez obrázku, její obal se hledá v databázi OpenVGDB (podle hashe souboru, sériového čísla disku nebo názvu souboru), a stáhne se z webu, na který databáze odkazuje. Pokud se nic nenajde, nakreslí se obal v barvách platformy. Databáze (asi 40 MB) se při prvním použití stáhne do složky dat aplikace a aktualizace se kontrolují jednou týdně.",
+      "title": "Obaly",
+      "notice": "Obaly a snímky obrazovky nejsou součástí aplikace. Na příkaz uživatele se stahují ze zdrojů třetích stran (například libretro-thumbnails) a ukládají se pouze v jeho zařízení. Práva k obrázkům patří jejich držitelům. Při hledání se těmto webům odesílají názvy vašich her; pokud to nechcete, vypněte ho."
+    },
     "donate": {
       "title": "Okno podpory",
       "autoShow": "Občas automaticky zobrazit okno podpory po akcích s hrami (přidání, smazání, úpravy)"
@@ -462,7 +517,9 @@
       "hint": "Nech prázdné a {{emulator}} se najde automaticky. Vyber ho tady, pokud je nainstalovaný jinde.",
       "label": "Cesta k emulátoru ({{emulator}})",
       "placeholder": "Najde se automaticky",
-      "title": "Emulátor"
+      "title": "Emulátor",
+      "cache": "Připravené disky: {{count}}, {{size}}",
+      "cacheHint": "Disky PlayStation ve formátu .img se pro OpenEmu připravují ve složce dat aplikace: soubor .cue a odkaz na obraz na kartě (kopie jen tehdy, když odkaz nejde vytvořit). Složky nepoužité 24 hodin se mažou a dohromady zabírají nejvýše 5 GB."
     },
     "extensions": {
       "hint": "Oddělené čárkou. Prázdný seznam znamená všechny soubory kromě obrázků.",
@@ -615,7 +672,12 @@
     "syncCsvCreated": "Soubor CSV byl vytvořen",
     "syncTagsColumn": "Sloupec štítků přidán do řádků: {{count}}",
     "sdRootUnavailable": "Dříve vybraná SD karta není dostupná. Vyber ji prosím znovu.",
-    "sdRootMacAccess": " Povol přístup v Nastavení systému → Soukromí a zabezpečení → Soubory a složky."
+    "sdRootMacAccess": " Povol přístup v Nastavení systému → Soukromí a zabezpečení → Soubory a složky.",
+    "emulatorCacheCleared": "Připravené soubory vymazány: odstraněno {{count}}, uvolněno {{size}}.",
+    "emulatorCacheKept": " Ponecháno {{count}}: hra běží.",
+    "coverFound": "Obal hry „{{title}}“ nalezen online.",
+    "coverNotFound": "Obal hry „{{title}}“ se online nenašel.",
+    "gameAddedCoverLookup": " Hledá se její obal online…"
   },
   "tour": {
     "back": "Zpět",
@@ -647,6 +709,10 @@
       "search": {
         "text": "Vyhledávací pole prohledá všechny složky platforem na kartě: názvy, krátké názvy, názvy souborů a štítky. ↑ / ↓ vyberou výsledek, Enter otevře jeho platformu a vybere hru.",
         "title": "Hledej na všech platformách"
+      },
+      "viewMode": {
+        "text": "Tady přepínáš mezi tabulkou a dlaždicemi s obaly; volba se zapamatuje. V dlaždicích posuvník mění jejich velikost a seznam vedle je řadí. Klepnutím na dlaždici nebo klávesou Enter otevřeš hru v panelu „Podrobnosti“, kde upravíš název, krátký název a štítky. Šipky přecházejí mezi hrami, Delete smaže vybranou.",
+        "title": "Seznam, nebo dlaždice"
       }
     },
     "waitingForCard": "Prohlídka bude pokračovat, až vybereš SD kartu."

@@ -48,14 +48,15 @@
     "titleHint": "Ricavato dal nome del file; puoi modificarlo. Il titolo deve essere univoco.",
     "titleLabel": "Titolo del gioco",
     "titlePipe": "Il titolo non può contenere il carattere «|»: la console lo usa per separare i campi dei suoi elenchi di giochi.",
-    "titlePlaceholder": "Ad esempio: The Legend of Zelda",
+    "titlePlaceholder": "Ad esempio: Crystal Quest II",
     "cloneCdTarget": "Il file .img del set CloneCD verrà salvato come",
     "ecmTarget": "L’archivio ECM verrà estratto in",
     "compressZip": "Comprimi in .zip",
     "compressZipHint": "Il file del gioco viene inserito in un archivio con il nome del gioco; al suo interno il file mantiene il proprio nome.",
     "zipAlready": "Il file è già un archivio ZIP: non c’è nulla da comprimere.",
     "zipTarget": "Verrà compresso in",
-    "zipInside": "contenente"
+    "zipInside": "contenente",
+    "legalNote": "Usa solo giochi e file BIOS che possiedi legalmente."
   },
   "buttons": {
     "add": "Aggiungi",
@@ -156,7 +157,7 @@
     },
     "dev": {
       "1": "Ogni donazione dà +1 alla velocità di sviluppo del progetto.",
-      "2": "Aiuta il progetto a salire di livello: nuove funzioni ti aspettano nel prossimo stage.",
+      "2": "Aiuta il progetto a salire di livello: ogni sostegno conta.",
       "3": "I bug temono le donazioni. Ognuna finanzia un’altra boss fight contro il codice.",
       "4": "Salvataggio in corso… Il tuo supporto tiene questo progetto lontano dal Game Over."
     },
@@ -180,6 +181,11 @@
     "server": "Errore del server ({{status}})",
     "upload": "Errore di caricamento ({{status}})"
   },
+  "findCover": {
+    "confirm": "Cerca copertina",
+    "text": "Se online viene trovata una copertina di «{{title}}», sostituisce quella attuale.",
+    "title": "Cercare una copertina online?"
+  },
   "fields": {
     "shortName": "Nome breve"
   },
@@ -194,7 +200,10 @@
       "deleteImage": "Elimina immagine",
       "play": "Gioca nell’emulatore",
       "rename": "Rinomina gioco",
-      "replaceImage": "Sostituisci immagine"
+      "replaceImage": "Sostituisci immagine",
+      "preparing": "Preparazione…",
+      "preparingPercent": "Preparazione… {{percent}}%",
+      "findCover": "Cerca copertina online"
     },
     "coverAlt": "Copertina: {{title}}",
     "csv": {
@@ -225,7 +234,9 @@
       "auto": "trovata automaticamente",
       "manual": "scelta manualmente",
       "none": "nessuna"
-    }
+    },
+    "coverLooking": "Ricerca della copertina…",
+    "findCoverHint": "Cerca la copertina di questo gioco nel database OpenVGDB"
   },
   "gameList": {
     "ascending": "crescente",
@@ -243,6 +254,7 @@
     "empty": "(vuoto)",
     "entryWithoutTitles": "Voce senza titoli",
     "folder": "Cartella:",
+    "gridLabel": "Giochi",
     "hiddenByFilter": " (nascosti dal filtro: {{count}})",
     "noData": "nessun dato",
     "noGames": "Nessun gioco trovato. Cambia il filtro o scegli un’altra cartella.",
@@ -255,8 +267,28 @@
     "selected": "Selezionati:",
     "showAll": "Mostra tutto",
     "sort": "Ordina",
+    "sortBy": "Ordina per",
+    "sortFields": {
+      "csv": "Voce CSV",
+      "name": "Titolo",
+      "size": "Dimensione"
+    },
     "sortTitle": "Ordinamento: {{direction}} — fai clic per cambiare",
-    "unsupportedTitle": "Il titolo contiene caratteri non supportati. Rinomina il gioco."
+    "tileSize": "Dimensione dei riquadri",
+    "tileSizes": {
+      "huge": "Molto grandi",
+      "large": "Grandi",
+      "medium": "Medi",
+      "small": "Piccoli"
+    },
+    "unsupportedTitle": "Il titolo contiene caratteri non supportati. Rinomina il gioco.",
+    "view": {
+      "grid": "Riquadri",
+      "gridHint": "Riquadri: copertine in griglia",
+      "label": "Vista",
+      "list": "Elenco",
+      "listHint": "Elenco: una tabella con colonne"
+    }
   },
   "gameThumb": {
     "noImage": "Nessuna immagine"
@@ -393,6 +425,11 @@
     "title": "Rinomina gioco",
     "willBeRenamed": "Verrà rinominato"
   },
+  "replaceImage": {
+    "confirm": "Scegli una nuova immagine",
+    "text": "La copertina attuale di «{{title}}» verrà eliminata e sostituita dall’immagine che sceglierai. L’operazione non si può annullare.",
+    "title": "Sostituire la copertina?"
+  },
   "sdCard": {
     "choosePlatform": "— scegli una piattaforma —",
     "contents": "Contenuto della scheda",
@@ -416,7 +453,11 @@
     "about": {
       "license": "Licenza:",
       "source": "Codice sorgente:",
-      "title": "Informazioni"
+      "title": "Informazioni",
+      "thirdParty": "Licenze di terze parti",
+      "warranty": "Questo programma è fornito SENZA ALCUNA GARANZIA. È software libero: puoi ridistribuirlo secondo i termini della sua licenza.",
+      "legalCopies": "Usa solo giochi e file BIOS che possiedi legalmente.",
+      "trademarks": "Questo progetto non è affiliato, approvato o sponsorizzato da alcun produttore di console. Tutti i marchi appartengono ai rispettivi proprietari."
     },
     "columns": {
       "auto": {
@@ -452,6 +493,20 @@
       "label": "Modello di console",
       "title": "Console"
     },
+    "appearance": {
+      "dark": "Scuro",
+      "hint": "«Come il sistema» segue la modalità chiara o scura del computer. Il pulsante sole / luna nella barra in alto passa dal tema chiaro a quello scuro.",
+      "light": "Chiaro",
+      "system": "Come il sistema",
+      "theme": "Tema",
+      "title": "Aspetto"
+    },
+    "covers": {
+      "autoDownload": "Scarica le copertine automaticamente",
+      "hint": "Quando un gioco viene aggiunto senza immagine, la sua copertina viene cercata nel database OpenVGDB (tramite l’hash del file, il numero di serie del disco o il nome del file), e scaricata dal sito indicato dal database. Se non si trova nulla, viene disegnata una copertina con i colori della piattaforma. Il database (circa 40 MB) viene scaricato nella cartella dati dell’app al primo utilizzo e gli aggiornamenti vengono controllati una volta alla settimana.",
+      "title": "Copertine",
+      "notice": "Le copertine e gli screenshot non fanno parte dell’app. Su comando dell’utente vengono scaricati da fonti di terze parti (ad esempio libretro-thumbnails) e salvati solo sul suo dispositivo. I diritti sulle immagini appartengono ai rispettivi titolari. La ricerca invia i nomi dei tuoi giochi a questi siti; disattivala se non lo desideri."
+    },
     "donate": {
       "title": "Finestra di supporto",
       "autoShow": "Mostra ogni tanto automaticamente la finestra di supporto, dopo le azioni sui giochi (aggiunta, eliminazione, modifica)"
@@ -462,7 +517,9 @@
       "hint": "Lascia vuoto per trovare {{emulator}} automaticamente. Sceglilo qui se è installato altrove.",
       "label": "Percorso dell’emulatore ({{emulator}})",
       "placeholder": "Trovato automaticamente",
-      "title": "Emulatore"
+      "title": "Emulatore",
+      "cache": "Dischi preparati: {{count}}, {{size}}",
+      "cacheHint": "I dischi PlayStation in formato .img vengono preparati per OpenEmu nella cartella dati dell’app: un file .cue e un collegamento all’immagine sulla scheda (una copia solo se il collegamento non si può creare). Le cartelle non usate da 24 ore vengono eliminate e nel complesso restano sotto i 5 GB."
     },
     "extensions": {
       "hint": "Separate da virgole. Un elenco vuoto significa tutti i file tranne le immagini.",
@@ -615,7 +672,12 @@
     "syncCsvCreated": "Il file CSV è stato creato",
     "syncTagsColumn": "Colonna dei tag aggiunta (righe: {{count}})",
     "sdRootUnavailable": "La scheda SD scelta in precedenza non è disponibile. Selezionala di nuovo.",
-    "sdRootMacAccess": " Consenti l’accesso in Impostazioni di Sistema → Privacy e sicurezza → File e cartelle."
+    "sdRootMacAccess": " Consenti l’accesso in Impostazioni di Sistema → Privacy e sicurezza → File e cartelle.",
+    "emulatorCacheCleared": "File preparati cancellati: {{count}} rimossi, {{size}} liberati.",
+    "emulatorCacheKept": " {{count}} mantenuti: il gioco è in esecuzione.",
+    "coverFound": "Copertina di «{{title}}» trovata online.",
+    "coverNotFound": "Nessuna copertina di «{{title}}» trovata online.",
+    "gameAddedCoverLookup": " Ricerca della sua copertina online…"
   },
   "tour": {
     "back": "Indietro",
@@ -647,6 +709,10 @@
       "search": {
         "text": "Il campo di ricerca esamina tutte le cartelle delle piattaforme sulla scheda: titoli, nomi brevi, nomi dei file e tag. ↑ / ↓ scelgono un risultato, Invio apre la sua piattaforma e seleziona il gioco.",
         "title": "Cerca in tutte le piattaforme"
+      },
+      "viewMode": {
+        "text": "Qui passi dalla tabella ai riquadri con le copertine; la scelta viene ricordata. Nei riquadri il cursore ne regola la dimensione e l’elenco accanto li ordina. Fai clic su un riquadro o premi Invio per aprirlo in «Dettagli», dove modifichi titolo, nome breve e tag. Le frecce si spostano tra i giochi, Canc elimina quello selezionato.",
+        "title": "Elenco o riquadri"
       }
     },
     "waitingForCard": "Il tour proseguirà non appena avrai scelto la scheda SD."

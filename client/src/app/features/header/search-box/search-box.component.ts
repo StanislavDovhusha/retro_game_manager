@@ -5,6 +5,9 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
 import type { SearchScope } from '../../../shared/models/ui.models';
 import { inputValue } from '../../../shared/utils/dom.utils';
 import { SearchResultComponent } from '../../search/search-result/search-result.component';
+import { TooltipDirective } from '../../../shared/ui/tooltip/tooltip.directive';
+import { SpinnerComponent } from '../../../shared/ui/spinner/spinner.component';
+import { ButtonComponent } from '../../../shared/ui/button/button.component';
 
 /** Ids of the list and its options (the field points at them through aria-controls / aria-activedescendant). */
 const LIST_ID = 'global-search-results';
@@ -18,7 +21,7 @@ const optionId = (index: number): string => `global-search-option-${index}`;
  */
 @Component({
   selector: 'app-search-box',
-  imports: [IconComponent, TranslatePipe, SearchResultComponent],
+  imports: [ButtonComponent, SpinnerComponent, TooltipDirective, IconComponent, TranslatePipe, SearchResultComponent],
   templateUrl: './search-box.component.html',
   styleUrl: './search-box.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

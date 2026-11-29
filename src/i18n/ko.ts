@@ -324,4 +324,17 @@ export const ko: Readonly<Record<string, string>> = {
     '제목에는 영문자, 숫자, 공백과 기호 - _ ( ) [ ] . & # :만 쓸 수 있어요',
   'The short name can contain only English letters, digits and the signs - _ ( ) [ ] . & # :':
     '짧은 이름에는 영문자, 숫자와 기호 - _ ( ) [ ] . & # :만 쓸 수 있어요',
+  'Unsupported image format: the size of {file} ({size} bytes) is not a multiple of 2352 or 2048 bytes':
+    '지원하지 않는 이미지 형식이에요: {file}의 크기({size}바이트)가 2352바이트나 2048바이트의 배수가 아니에요',
+  'The game could not be prepared for {emulator}: {message}': '{emulator}용으로 게임을 준비하지 못했어요: {message}',
+  'Prepared for {emulator}: {rel}': '{emulator}용으로 준비했어요: {rel}',
+  'Emulator files removed: {name} ({size} MB, last used {date})': '에뮬레이터 파일을 삭제했어요: {name}({size}MB, 마지막 사용 {date})',
+  'Prepared emulator files cleared: {count} folders, {size} MB freed':
+    '에뮬레이터용으로 준비한 파일을 지웠어요: 폴더 {count}개, {size}MB 확보',
+  'saving a cover': '커버 저장',
+  'Cover found online for “{title}”': '‘{title}’의 커버를 온라인에서 찾았어요',
+  'No cover found online for “{title}” — a cover was drawn': '‘{title}’의 커버를 온라인에서 찾지 못해 커버를 그렸어요',
+  'No cover found online for “{title}”': '‘{title}’의 커버를 온라인에서 찾지 못했어요',
+  'The OpenVGDB database was downloaded ({version})': 'OpenVGDB 데이터베이스를 내려받았어요({version})',
+  'The OpenVGDB database could not be downloaded: {message}': 'OpenVGDB 데이터베이스를 내려받지 못했어요: {message}',
 };
